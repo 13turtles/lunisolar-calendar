@@ -41,6 +41,10 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || !request.url.startsWith(self.registration.scope))
     return;
 
+  // Files such as sitemap.xml, robots.txt, llms.txt or the Search Console file are not app pages:
+  // open them from the network, never answer them with the app shell.
+  if (/\.[a-z0-9]+$/i.test(url.pathname)) return;
+
   if (request.mode === "navigate") {
     // Answer with the page's own prerendered HTML, so what the app hydrates matches it exactly.
     // Links with ?date=... and other unknown URLs fall back to the app shell.

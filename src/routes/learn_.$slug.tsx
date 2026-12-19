@@ -95,9 +95,27 @@ const TOOL_LINKS = {
   },
 } as const;
 
+/** Guides about choosing a date: their "Try it" link goes to the calendar. */
+const DATE_GUIDES = new Set([
+  "auspicious-day-to-move-house",
+  "wedding-date-day-officers",
+  "auspicious-day-to-open-a-business",
+  "auspicious-day-to-travel",
+  "auspicious-day-to-sign-a-contract",
+  "auspicious-day-for-renovation",
+  "zodiac-clash-days-by-animal",
+  "twelve-day-officers-guide",
+]);
+
 function ArticlePage() {
   const { article } = Route.useLoaderData() as { article: Article };
-  const tool = TOOL_LINKS[article.category];
+  const tool = DATE_GUIDES.has(article.slug)
+    ? {
+        to: "/calendar" as const,
+        title: "Find a good date in the calendar",
+        text: "See every day's officer, pillar and rating for the month, then open a day for its best hours.",
+      }
+    : TOOL_LINKS[article.category];
   const faq = ARTICLE_FAQ[article.slug] ?? [];
   const related = ARTICLES.filter(
     (a) => a.slug !== article.slug && a.category === article.category,

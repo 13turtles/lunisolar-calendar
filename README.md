@@ -17,7 +17,7 @@ No accounts, no tracking, no backend. Every calculation runs in your browser.
 | **Kua Calculator** `/kua`        | Your Kua number, East/West group and eight personal directions from birth year and gender.                                                                                                             |
 | **Flying Stars** `/flying-stars` | Annual and monthly Lo Shu charts with an explorer for each of the nine sectors.                                                                                                                        |
 | **About** `/about`               | How each part is calculated, what it cannot tell you and where schools disagree.                                                                                                                       |
-| **Learn** `/learn`               | 24 practice guides, each with a short FAQ: the five elements, the Bagua map, chi flow, room-by-room placement and the rhythm of the 24 solar terms.                                                    |
+| **Learn** `/learn`               | 30 practice guides, each with a short FAQ: the five elements, the Bagua map, chi flow, room-by-room placement and the rhythm of the 24 solar terms.                                                    |
 
 Also: light and dark themes (no flash on load), a responsive layout with mobile bottom navigation, offline
 support after the first visit, and an installable web manifest. Keyboard and screen-reader friendly: skip link,
