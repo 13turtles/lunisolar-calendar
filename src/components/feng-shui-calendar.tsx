@@ -1,3 +1,4 @@
+import { useToday } from "@/hooks/use-today";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -25,7 +26,7 @@ type Props = {
 };
 
 export function FengShuiCalendar({ selected = null, onSelect }: Props) {
-  const today = useMemo(() => new Date(), []);
+  const today = useToday();
   const [cursor, setCursor] = useState(() => {
     const base = selected ?? today;
     return new Date(base.getFullYear(), base.getMonth(), 1);

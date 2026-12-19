@@ -1,9 +1,9 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  ClientOnly,
   Link,
   type ErrorComponentProps,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
@@ -11,6 +11,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { SITE_URL } from "../lib/date-param";
 import { BottomNav, SiteHeader } from "../components/site-header";
 
 function NotFoundComponent() {
@@ -68,7 +69,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+const BASE = import.meta.env.BASE_URL;
+
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -81,7 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Xuan Kong Feng Shui Almanac" },
+      { name: "theme-color", content: "#ae3226" },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Xuan Kong Feng Shui Almanac" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
 
     links: [
@@ -92,7 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
-      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, type: "image/x-icon" },
+      { rel: "icon", href: `${BASE}favicon.svg`, type: "image/svg+xml" },
+      { rel: "icon", href: `${BASE}favicon.ico`, sizes: "48x48" },
+      { rel: "apple-touch-icon", href: `${BASE}apple-touch-icon.png` },
+      { rel: "manifest", href: `${BASE}manifest.webmanifest` },
     ],
   }),
   shellComponent: RootShell,
@@ -116,15 +128,16 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <div className="flex min-h-screen flex-col bg-background">
         <SiteHeader />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-24 sm:px-6 sm:pb-12">
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
+          {/* Pages render client-side only: the prerendered shell contains just the layout, so
+              mounting the Outlet after hydration avoids a server/client mismatch. */}
+          <ClientOnly fallback={null}>
+            <Outlet />
+          </ClientOnly>
         </main>
         <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted-foreground sm:px-6">
           Xuan Kong · Classical Feng Shui reference for daily practice. Calculations follow the Tong
@@ -132,6 +145,6 @@ function RootComponent() {
         </footer>
         <BottomNav />
       </div>
-    </QueryClientProvider>
+    </>
   );
 }

@@ -9,6 +9,7 @@ import {
   Sun,
 } from "lucide-react";
 import { BaguaMark } from "@/components/bagua-mark";
+import { useToday } from "@/hooks/use-today";
 import { SITE_URL } from "@/lib/date-param";
 import { currentSolarTerm, readDay } from "@/lib/fengshui";
 import { pillarCn, solarYear } from "@/lib/lunar";
@@ -126,7 +127,7 @@ const SECTIONS = [
 ] as const;
 
 function Home() {
-  const today = new Date();
+  const today = useToday();
   const r = readDay(today);
   const term = currentSolarTerm(today);
   const year = solarYear(today);

@@ -12,7 +12,7 @@ console.log("postbuild: wrote index.html, 404.html, .nojekyll");
 
 // robots.txt and sitemap.xml need absolute URLs: fill in the real site address.
 const siteUrl = (
-  process.env.VITE_SITE_URL ?? "https://YOUR-USERNAME.github.io/lunisolar-calendar"
+  process.env.VITE_SITE_URL ?? "https://13turtles.github.io/lunisolar-calendar"
 ).replace(/\/$/, "");
 for (const file of ["robots.txt", "sitemap.xml"]) {
   const path = `${dir}/${file}`;

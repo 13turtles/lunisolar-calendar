@@ -1,4 +1,5 @@
 import {
+  jdn,
   BRANCHES_CN,
   HOUR_RANGES,
   ZODIAC,
@@ -406,10 +407,31 @@ export function starGrid(center: number) {
   }));
 }
 
+/** Day number of the Jia-Zi (甲子) day nearest to a given day number (Jia-Zi days have jdn % 60 === 11). */
+function nearestJiaZi(j: number) {
+  return Math.round((j - 11) / 60) * 60 + 11;
+}
+
+/**
+ * Daily centre star (日家九星), solstice method: the Jia-Zi day nearest the winter solstice
+ * starts an ascending run (1, 2 … 9, 1 …) that lasts until the Jia-Zi day nearest the summer
+ * solstice, which starts a descending run (9, 8 … 1, 9 …) until the next winter-solstice Jia-Zi.
+ * Solstices use the app's fixed approximate dates (22 Dec, 21 Jun); the 60-day Jia-Zi grid
+ * makes the result insensitive to that approximation. Other schools (e.g. Nine Star Ki) differ.
+ */
 export function dailyCenterStar(date: Date) {
-  const p = dayPillar(date);
-  const idx = (p.stem * 12 + p.branch) % 9;
-  return idx + 1;
+  const j = jdn(date);
+  const y = date.getFullYear();
+  const turns: { start: number; ascending: boolean }[] = [];
+  for (let k = y - 1; k <= y + 1; k++) {
+    turns.push({ start: nearestJiaZi(jdn(new Date(k, 5, 21))), ascending: false });
+    turns.push({ start: nearestJiaZi(jdn(new Date(k, 11, 22))), ascending: true });
+  }
+  turns.sort((a, b) => a.start - b.start);
+  let current = turns[0]!;
+  for (const t of turns) if (t.start <= j) current = t;
+  const n = (((j - current.start) % 9) + 9) % 9;
+  return current.ascending ? n + 1 : 9 - n;
 }
 
 /* ------------------------------------------------------------------ */
@@ -547,32 +569,32 @@ export const KUA_TABLE: Record<
   },
 };
 
-function digitRoot(y: number) {
-  let n = String(y)
-    .split("")
-    .reduce((a, c) => a + Number(c), 0);
-  while (n > 9) {
-    n = String(n)
+/** Repeatedly sums digits until a single digit remains (0 stays 0). */
+function digitRoot(n: number) {
+  let v = n;
+  while (v > 9) {
+    v = String(v)
       .split("")
       .reduce((a, c) => a + Number(c), 0);
   }
-  return n;
+  return v;
 }
 
+/**
+ * Eight Mansions (Ba Zhai) Kua number. Uses the last two digits of the solar birth year:
+ *   born 1900–1999: male 10 − r, female r + 5
+ *   born 2000–2099: male  9 − r, female r + 6
+ * where r is those two digits reduced to a single digit. A result of 5 becomes 2 (male) or
+ * 8 (female). `bornBeforeLiChun` moves the birth year back one (the solar year starts ~4 Feb).
+ */
 export function kuaNumber(birthYear: number, gender: "male" | "female", bornBeforeLiChun = false) {
   const y = bornBeforeLiChun ? birthYear - 1 : birthYear;
-  const root = digitRoot(y);
-  let kua: number;
-  if (gender === "male") {
-    kua = 10 - root;
-    if (kua === 10) kua = 1;
-    if (kua === 5) kua = 2;
-  } else {
-    kua = root + 5;
-    if (kua > 9) kua -= 9;
-    if (kua === 5) kua = 8;
-  }
-  if (kua === 0) kua = 9;
+  const r = digitRoot(y % 100);
+  const after2000 = y >= 2000;
+  let kua = gender === "male" ? (after2000 ? 9 : 10) - r : r + (after2000 ? 6 : 5);
+  while (kua > 9) kua -= 9;
+  while (kua < 1) kua += 9;
+  if (kua === 5) kua = gender === "male" ? 2 : 8;
   return kua;
 }
 

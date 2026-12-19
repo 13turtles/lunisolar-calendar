@@ -1,3 +1,4 @@
+import { useToday } from "@/hooks/use-today";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, CalendarDays } from "lucide-react";
 import { AlmanacWidget } from "@/components/almanac-widget";
@@ -110,7 +111,7 @@ export const Route = createFileRoute("/today")({
 
 function TodayPage() {
   const { date: raw } = Route.useSearch();
-  const today = new Date();
+  const today = useToday();
   const date = parseDateParam(raw) ?? today;
   const viewingToday = isSameDay(date, today);
 

@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useToday } from "@/hooks/use-today";
+import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import {
   SECTORS,
@@ -25,7 +26,7 @@ const NATURE = {
 } as const;
 
 export function FlyingStarGrid() {
-  const today = useMemo(() => new Date(), []);
+  const today = useToday();
   const [mode, setMode] = useState<"annual" | "monthly">("annual");
   const [active, setActive] = useState<string>("C");
 
