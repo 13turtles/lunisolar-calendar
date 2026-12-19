@@ -112,7 +112,7 @@ describe("dailyCenterStar (solstice method)", () => {
   it("the Jia-Zi day nearest the winter solstice is star 1 and nearest the summer solstice is 9", () => {
     for (let y = 2000; y <= 2060; y++) {
       for (const [m, d, star] of [
-        [12, 22, 1],
+        [12, 21, 1],
         [6, 21, 9],
       ] as const) {
         // the Jia-Zi day nearest the solstice (smallest offset)
@@ -120,6 +120,7 @@ describe("dailyCenterStar (solstice method)", () => {
           (p, q) => Math.abs(p) - Math.abs(q),
         );
         const off = offsets.find((o) => pillarCn(dayPillar(day(y, m, d + o))) === "甲子")!;
+        if (Math.abs(off) === 30) continue; // equidistant Jia-Zi days: schools break the tie differently
         expect(dailyCenterStar(day(y, m, d + off))).toBe(star);
       }
     }

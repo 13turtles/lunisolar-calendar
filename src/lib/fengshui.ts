@@ -416,7 +416,7 @@ function nearestJiaZi(j: number) {
  * Daily centre star (日家九星), solstice method: the Jia-Zi day nearest the winter solstice
  * starts an ascending run (1, 2 … 9, 1 …) that lasts until the Jia-Zi day nearest the summer
  * solstice, which starts a descending run (9, 8 … 1, 9 …) until the next winter-solstice Jia-Zi.
- * Solstices use the app's fixed approximate dates (22 Dec, 21 Jun); the 60-day Jia-Zi grid
+ * Solstices use the app's fixed approximate dates (21 Dec, 21 Jun); the 60-day Jia-Zi grid
  * makes the result insensitive to that approximation. Other schools (e.g. Nine Star Ki) differ.
  */
 export function dailyCenterStar(date: Date) {
@@ -425,7 +425,7 @@ export function dailyCenterStar(date: Date) {
   const turns: { start: number; ascending: boolean }[] = [];
   for (let k = y - 1; k <= y + 1; k++) {
     turns.push({ start: nearestJiaZi(jdn(new Date(k, 5, 21))), ascending: false });
-    turns.push({ start: nearestJiaZi(jdn(new Date(k, 11, 22))), ascending: true });
+    turns.push({ start: nearestJiaZi(jdn(new Date(k, 11, 21))), ascending: true });
   }
   turns.sort((a, b) => a.start - b.start);
   let current = turns[0]!;
