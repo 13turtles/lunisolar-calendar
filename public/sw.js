@@ -1,7 +1,7 @@
 /* Service worker: makes the site work offline after the first visit.
  * The file list and build id below are filled in by scripts/postbuild.mjs after each build.
- * Strategy: the app shell and every build asset are precached; page loads are answered with the
- * cached shell (the app then renders the route in the browser); other same-origin files are
+ * Strategy: every prerendered page and build asset is precached; page loads are answered with
+ * that page's cached HTML (or the app shell for unknown URLs); other same-origin files are
  * served cache-first. A new deploy ships a new cache name, and old caches are deleted on activate.
  */
 const CACHE = "xuan-kong-__BUILD__";
@@ -42,7 +42,15 @@ self.addEventListener("fetch", (event) => {
     return;
 
   if (request.mode === "navigate") {
-    event.respondWith(caches.match(SHELL).then((cached) => cached || fetch(request)));
+    // Answer with the page's own prerendered HTML, so what the app hydrates matches it exactly.
+    // Links with ?date=... and other unknown URLs fall back to the app shell.
+    const page = `${url.origin}${url.pathname.replace(/\/?$/, "/")}index.html`;
+    event.respondWith(
+      caches
+        .match(page)
+        .then((cached) => cached || caches.match(SHELL))
+        .then((cached) => cached || fetch(request)),
+    );
     return;
   }
 

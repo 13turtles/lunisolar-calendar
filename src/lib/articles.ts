@@ -1,6 +1,6 @@
 import type { Article, ArticleCategory, ArticleSection } from "./article-types";
-import { ARTICLES_EXTRA } from "./articles-extra";
-import { ARTICLES_SEARCH } from "./articles-search";
+import { ARTICLES_EXTRA } from "./articles-extra.ts";
+import { ARTICLES_SEARCH } from "./articles-search.ts";
 
 export type { Article, ArticleCategory, ArticleSection };
 

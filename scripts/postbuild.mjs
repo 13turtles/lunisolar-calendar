@@ -100,6 +100,8 @@ import { createHash } from "node:crypto";
 
 const precache = [
   "404.html",
+  // Every prerendered page, so a reload or a direct visit gets that page's own HTML offline too.
+  ...paths.map((path) => (path ? `${path}/index.html` : "index.html")),
   "manifest.webmanifest",
   "favicon.svg",
   "favicon.ico",
@@ -112,7 +114,10 @@ const precache = [
     .sort()
     .map((f) => `assets/${f}`),
 ];
-const build = createHash("sha1").update(precache.join("\n")).digest("hex").slice(0, 10);
+// The cache name depends on file contents, so any change to any page starts a fresh cache.
+const hash = createHash("sha1");
+for (const file of precache) hash.update(file).update(readFileSync(`${dir}/${file}`));
+const build = hash.digest("hex").slice(0, 10);
 const swPath = `${dir}/sw.js`;
 writeFileSync(
   swPath,

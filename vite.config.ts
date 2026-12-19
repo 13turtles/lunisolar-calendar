@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { ARTICLES } from "./src/lib/articles";
+import { ARTICLES } from "./src/lib/articles.ts";
 
 // Deployed to GitHub Pages as a static single-page app.
 // BASE_PATH is "/<repo-name>/" on GitHub Pages (set in the workflow); "/" locally.
