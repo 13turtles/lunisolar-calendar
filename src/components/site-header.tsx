@@ -21,7 +21,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-lg">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 sm:px-6">
         <Link to="/" className="flex min-w-0 items-center gap-3">
-          <span className="text-cinnabar shrink-0">
+          <span className="text-cinnabar-ink shrink-0">
             <BaguaMark className="h-9 w-9" />
           </span>
           <span className="min-w-0">
@@ -42,7 +42,7 @@ export function SiteHeader() {
                   key={item.to}
                   to={item.to}
                   activeOptions={{ exact: item.to === "/" }}
-                  className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-cinnabar"
+                  className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-cinnabar-ink"
                 >
                   {item.label}
                 </Link>
@@ -61,7 +61,7 @@ export function SiteHeader() {
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors data-[status=active]:bg-secondary data-[status=active]:text-cinnabar"
+              className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors data-[status=active]:bg-secondary data-[status=active]:text-cinnabar-ink"
             >
               <item.icon className="h-3.5 w-3.5" />
               {item.label}
@@ -83,7 +83,7 @@ export function BottomNav() {
               <Link
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className="flex flex-col items-center gap-1 py-2.5 text-[0.65rem] font-medium text-muted-foreground data-[status=active]:text-cinnabar"
+                className="flex flex-col items-center gap-1 py-2.5 text-[0.65rem] font-medium text-muted-foreground data-[status=active]:text-cinnabar-ink"
               >
                 <item.icon className="h-5 w-5" />
                 <span className="truncate">{item.label.replace("Today's ", "")}</span>
@@ -93,7 +93,7 @@ export function BottomNav() {
           <li>
             <Link
               to="/flying-stars"
-              className="flex flex-col items-center gap-1 py-2.5 text-[0.65rem] font-medium text-muted-foreground data-[status=active]:text-cinnabar"
+              className="flex flex-col items-center gap-1 py-2.5 text-[0.65rem] font-medium text-muted-foreground data-[status=active]:text-cinnabar-ink"
             >
               <Sparkles className="h-5 w-5" />
               <span>Stars</span>

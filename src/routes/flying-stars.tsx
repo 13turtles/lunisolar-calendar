@@ -62,7 +62,7 @@ function FlyingStarsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="label-caps text-gold">Xuan Kong Fei Xing · 玄空飛星</p>
+        <p className="label-caps text-gold-ink">Xuan Kong Fei Xing · 玄空飛星</p>
         <h1 className="font-display text-4xl leading-tight">Flying stars & sector explorer</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           Nine stars rotate through the nine palaces of your home each year and month. Find where

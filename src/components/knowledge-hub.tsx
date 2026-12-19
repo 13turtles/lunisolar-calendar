@@ -29,12 +29,13 @@ export function KnowledgeHub() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter guides by topic" className="flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button
             key={f}
             type="button"
             onClick={() => setFilter(f)}
+            aria-pressed={filter === f}
             className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
               filter === f
                 ? "border-gold bg-gold/15 text-foreground"
@@ -53,14 +54,14 @@ export function KnowledgeHub() {
             className="surface-scroll group flex flex-col rounded-xl p-5 transition-shadow hover:shadow-[var(--shadow-lift)]"
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="label-caps text-[0.6rem] text-cinnabar">{a.category}</span>
-              <span className="font-display text-2xl text-gold/70">{a.cn}</span>
+              <span className="label-caps text-[0.6rem] text-cinnabar-ink">{a.category}</span>
+              <span className="font-display text-2xl text-gold-ink/70">{a.cn}</span>
             </div>
             <h3 className="mt-2 font-display text-xl leading-tight">
               <Link
                 to="/learn/$slug"
                 params={{ slug: a.slug }}
-                className="transition-colors group-hover:text-gold"
+                className="transition-colors group-hover:text-gold-ink"
               >
                 {a.title}
               </Link>
@@ -79,7 +80,7 @@ export function KnowledgeHub() {
               <Link
                 to="/learn/$slug"
                 params={{ slug: a.slug }}
-                className="text-xs font-semibold text-gold hover:underline"
+                className="text-xs font-semibold text-gold-ink hover:underline"
               >
                 Read article →
               </Link>
@@ -89,13 +90,13 @@ export function KnowledgeHub() {
       </div>
 
       <div className="surface-scroll rounded-xl p-5 sm:p-6">
-        <p className="label-caps text-gold">The 24 Solar Terms · 二十四節氣</p>
+        <p className="label-caps text-gold-ink">The 24 Solar Terms · 二十四節氣</p>
         <h3 className="mt-1 font-display text-2xl">The year's energetic checkpoints</h3>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {terms.map((t) => (
             <div key={t.name} className="rounded-lg bg-secondary/60 px-3 py-2">
               <p className="text-sm font-semibold">
-                <span className="text-gold">{t.cn}</span> {t.name}
+                <span className="text-gold-ink">{t.cn}</span> {t.name}
               </p>
               <p className="text-xs text-muted-foreground">
                 {t.label} · {monthNames[t.month - 1]} {t.day}

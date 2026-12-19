@@ -95,7 +95,7 @@ function CalendarPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="label-caps text-gold">Tong Shu Calendar · 通書</p>
+        <p className="label-caps text-gold-ink">Tong Shu Calendar · 通書</p>
         <h1 className="font-display text-4xl leading-tight">Interactive Feng Shui calendar</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           Each cell carries its lunar date, day pillar and Day Officer. Select a day for hourly
@@ -108,7 +108,7 @@ function CalendarPage() {
         <Link
           to="/today"
           search={{ date: formatDateParam(selected) }}
-          className="label-caps inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar hover:underline"
+          className="label-caps inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar-ink hover:underline"
         >
           Open the full reading for {longDate(selected)} <ArrowRight className="h-3.5 w-3.5" />
         </Link>

@@ -69,17 +69,17 @@ function ArticlePage() {
   return (
     <article className="space-y-8">
       <nav className="label-caps text-[0.6rem] text-muted-foreground">
-        <Link to="/learn" className="hover:text-gold">
+        <Link to="/learn" className="hover:text-gold-ink">
           Learn
         </Link>
-        <span className="px-2 text-gold">/</span>
+        <span className="px-2 text-gold-ink">/</span>
         <span>{article.category}</span>
       </nav>
 
       <header className="surface-scroll rounded-xl p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
-          <p className="label-caps text-cinnabar">{article.category}</p>
-          <span className="font-display text-4xl text-gold/70">{article.cn}</span>
+          <p className="label-caps text-cinnabar-ink">{article.category}</p>
+          <span className="font-display text-4xl text-gold-ink/70">{article.cn}</span>
         </div>
         <h1 className="mt-2 font-display text-4xl leading-tight">{article.title}</h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{article.intro}</p>
@@ -110,14 +110,14 @@ function ArticlePage() {
           ))}
 
           <section className="surface-scroll rounded-xl p-5">
-            <p className="label-caps text-gold">In one line</p>
+            <p className="label-caps text-gold-ink">In one line</p>
             <p className="mt-2 font-display text-xl leading-snug">{article.takeaway}</p>
           </section>
         </div>
 
         <aside className="space-y-6">
           <div className="surface-scroll rounded-xl p-5">
-            <p className="label-caps text-gold">Key points</p>
+            <p className="label-caps text-gold-ink">Key points</p>
             <ul className="mt-3 space-y-2">
               {article.points.map((p) => (
                 <li key={p} className="flex items-start gap-2 text-xs text-foreground/80">
@@ -130,14 +130,14 @@ function ArticlePage() {
 
           {related.length > 0 ? (
             <div className="surface-scroll rounded-xl p-5">
-              <p className="label-caps text-gold">More in {article.category}</p>
+              <p className="label-caps text-gold-ink">More in {article.category}</p>
               <ul className="mt-3 space-y-3">
                 {related.map((r) => (
                   <li key={r.slug}>
                     <Link
                       to="/learn/$slug"
                       params={{ slug: r.slug }}
-                      className="text-sm font-semibold leading-snug hover:text-gold"
+                      className="text-sm font-semibold leading-snug hover:text-gold-ink"
                     >
                       {r.title}
                     </Link>

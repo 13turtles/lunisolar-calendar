@@ -57,7 +57,7 @@ export function KuaCalculator() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
       <form onSubmit={submit} className="surface-scroll h-fit rounded-xl p-5 sm:p-6">
-        <p className="label-caps text-gold">Kua Calculator · 卦數</p>
+        <p className="label-caps text-gold-ink">Kua Calculator · 卦數</p>
         <h2 className="mt-1 font-display text-2xl">Find your personal directions</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Your Kua (Gua) number comes from your birth year in the Chinese solar calendar and reveals
@@ -70,19 +70,30 @@ export function KuaCalculator() {
         <input
           id="birth-year"
           inputMode="numeric"
+          autoComplete="off"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? "birth-year-error" : undefined}
           value={year}
           onChange={(e) => setYear(e.target.value.replace(/\D/g, "").slice(0, 4))}
           placeholder="1991"
           className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2.5 font-display text-xl tabular-nums outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
         />
 
-        <p className="label-caps mt-5 text-muted-foreground">Gender</p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <p id="gender-label" className="label-caps mt-5 text-muted-foreground">
+          Gender
+        </p>
+        <div
+          role="radiogroup"
+          aria-labelledby="gender-label"
+          className="mt-2 grid grid-cols-2 gap-2"
+        >
           {(["female", "male"] as const).map((g) => (
             <button
               key={g}
               type="button"
               onClick={() => setGender(g)}
+              role="radio"
+              aria-checked={gender === g}
               className={`rounded-md border px-3 py-2.5 text-sm font-medium capitalize transition-colors ${
                 gender === g
                   ? "border-gold bg-gold/15 text-foreground"
@@ -104,7 +115,11 @@ export function KuaCalculator() {
           I was born before Li Chun (approx. 4 February) — use the previous solar year
         </label>
 
-        {error && <p className="mt-4 text-sm text-destructive">{error}</p>}
+        {error && (
+          <p id="birth-year-error" role="alert" className="mt-4 text-sm text-destructive">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"
@@ -114,117 +129,124 @@ export function KuaCalculator() {
         </button>
       </form>
 
-      {info && result ? (
-        <div className="space-y-6">
-          <div className="paper-grain grid gap-6 rounded-xl border border-gold/30 bg-card p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-6">
-            <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full bg-imperial text-primary-foreground">
-              <div className="text-center">
-                <p className="font-display text-4xl leading-none">{result}</p>
-                <p className="label-caps text-[0.5rem] text-gold-soft">Kua</p>
+      <div aria-live="polite" className="min-w-0">
+        {info && result ? (
+          <div className="space-y-6">
+            <div className="paper-grain grid gap-6 rounded-xl border border-gold/30 bg-card p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-6">
+              <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full bg-imperial text-primary-foreground">
+                <div className="text-center">
+                  <p className="font-display text-4xl leading-none">{result}</p>
+                  <p className="label-caps text-[0.5rem] text-gold-soft">Kua</p>
+                </div>
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-2xl">
+                  {info.trigram} <span className="text-gold-ink">{info.cn}</span> · {info.element}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {info.group} Group · Born {resolvedYear}, year of the{" "}
+                  {zodiacOfYear(resolvedYear ?? 0)}
+                </p>
+                <p className="mt-3 text-sm">
+                  Sleep with your head pointing to a favourable direction, sit facing one at your
+                  desk, and place your main door within the {info.group} group sectors where
+                  possible.
+                </p>
               </div>
             </div>
-            <div className="min-w-0">
-              <h2 className="font-display text-2xl">
-                {info.trigram} <span className="text-gold">{info.cn}</span> · {info.element}
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {info.group} Group · Born {resolvedYear}, year of the{" "}
-                {zodiacOfYear(resolvedYear ?? 0)}
-              </p>
-              <p className="mt-3 text-sm">
-                Sleep with your head pointing to a favourable direction, sit facing one at your
-                desk, and place your main door within the {info.group} group sectors where possible.
-              </p>
-            </div>
-          </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="surface-scroll rounded-xl p-5">
-              <p className="label-caps text-jade-soft">Four Auspicious Directions</p>
-              <ul className="mt-3 space-y-3">
-                {GOOD_META.map((m, i) => (
-                  <li key={m.key} className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-jade-grad text-accent-foreground">
-                      <m.icon className="h-4 w-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold">
-                        {goodDirs[i]} · {m.label}
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="surface-scroll rounded-xl p-5">
+                <p className="label-caps text-jade-soft">Four Auspicious Directions</p>
+                <ul className="mt-3 space-y-3">
+                  {GOOD_META.map((m, i) => (
+                    <li key={m.key} className="flex items-center gap-3">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-jade-grad text-accent-foreground">
+                        <m.icon className="h-4 w-4" />
                       </span>
-                      <span className="block truncate text-xs text-muted-foreground">{m.sub}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="surface-scroll rounded-xl p-5">
-              <p className="label-caps text-cinnabar">Four Inauspicious Directions</p>
-              <ul className="mt-3 space-y-3">
-                {BAD_META.map((m, i) => (
-                  <li key={m.key} className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cinnabar/40 text-xs font-bold text-cinnabar">
-                      {badDirs[i]}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold">{m.label}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{m.sub}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="surface-scroll rounded-xl p-5 sm:p-6">
-            <p className="label-caps flex items-center gap-1.5 text-gold">
-              <Compass className="h-3.5 w-3.5" /> Your eight-direction guide
-            </p>
-            <div className="relative mx-auto mt-4 aspect-square w-full max-w-sm">
-              <div className="absolute inset-[14%] rounded-full border border-dashed border-border" />
-              <div className="absolute inset-[30%] grid place-items-center rounded-full border border-gold/40 text-center">
-                <span className="font-display text-lg">{info.cn}</span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold">
+                          {goodDirs[i]} · {m.label}
+                        </span>
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {m.sub}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              {(Object.keys(DIR_POS) as Dir[]).map((d) => {
-                const goodIdx = goodDirs.indexOf(d);
-                const isGood = goodIdx >= 0;
-                const badIdx = badDirs.indexOf(d);
-                return (
-                  <div
-                    key={d}
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: `${DIR_POS[d].x}%`, top: `${DIR_POS[d].y}%` }}
-                  >
+              <div className="surface-scroll rounded-xl p-5">
+                <p className="label-caps text-cinnabar-ink">Four Inauspicious Directions</p>
+                <ul className="mt-3 space-y-3">
+                  {BAD_META.map((m, i) => (
+                    <li key={m.key} className="flex items-center gap-3">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cinnabar/40 text-xs font-bold text-cinnabar-ink">
+                        {badDirs[i]}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold">{m.label}</span>
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {m.sub}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="surface-scroll rounded-xl p-5 sm:p-6">
+              <p className="label-caps flex items-center gap-1.5 text-gold-ink">
+                <Compass className="h-3.5 w-3.5" /> Your eight-direction guide
+              </p>
+              <div className="relative mx-auto mt-4 aspect-square w-full max-w-sm">
+                <div className="absolute inset-[14%] rounded-full border border-dashed border-border" />
+                <div className="absolute inset-[30%] grid place-items-center rounded-full border border-gold/40 text-center">
+                  <span className="font-display text-lg">{info.cn}</span>
+                </div>
+                {(Object.keys(DIR_POS) as Dir[]).map((d) => {
+                  const goodIdx = goodDirs.indexOf(d);
+                  const isGood = goodIdx >= 0;
+                  const badIdx = badDirs.indexOf(d);
+                  return (
                     <div
-                      className={`w-20 rounded-lg border px-2 py-1.5 text-center ${
-                        isGood ? "border-jade/50 bg-jade/10" : "border-cinnabar/40 bg-cinnabar/5"
-                      }`}
+                      key={d}
+                      className="absolute -translate-x-1/2 -translate-y-1/2"
+                      style={{ left: `${DIR_POS[d].x}%`, top: `${DIR_POS[d].y}%` }}
                     >
-                      <p className="text-sm font-bold">{d}</p>
-                      <p
-                        className={`text-[0.6rem] leading-tight ${
-                          isGood ? "text-jade-soft" : "text-cinnabar"
+                      <div
+                        className={`w-20 rounded-lg border px-2 py-1.5 text-center ${
+                          isGood ? "border-jade/50 bg-jade/10" : "border-cinnabar/40 bg-cinnabar/5"
                         }`}
                       >
-                        {isGood ? GOOD_META[goodIdx]?.label : BAD_META[badIdx]?.label}
-                      </p>
+                        <p className="text-sm font-bold">{d}</p>
+                        <p
+                          className={`text-[0.6rem] leading-tight ${
+                            isGood ? "text-jade-soft" : "text-cinnabar-ink"
+                          }`}
+                        >
+                          {isGood ? GOOD_META[goodIdx]?.label : BAD_META[badIdx]?.label}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
-      ) : (
-        <div className="surface-scroll grid place-items-center rounded-xl p-10 text-center">
-          <div>
-            <Compass className="mx-auto h-10 w-10 text-gold" />
-            <p className="mt-3 font-display text-xl">Your compass awaits</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Enter a birth year and gender to reveal your Kua number and personal directions.
-            </p>
+        ) : (
+          <div className="surface-scroll grid place-items-center rounded-xl p-10 text-center">
+            <div>
+              <Compass className="mx-auto h-10 w-10 text-gold-ink" />
+              <p className="mt-3 font-display text-xl">Your compass awaits</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Enter a birth year and gender to reveal your Kua number and personal directions.
+              </p>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

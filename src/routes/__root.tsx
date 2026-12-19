@@ -5,10 +5,11 @@ import {
   type ErrorComponentProps,
   createRootRoute,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SITE_URL } from "../lib/date-param";
@@ -16,9 +17,9 @@ import { BottomNav, SiteHeader } from "../components/site-header";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-7xl text-cinnabar">404</h1>
+        <h1 className="font-display text-7xl text-cinnabar-ink">404</h1>
         <h2 className="mt-4 font-display text-2xl">This path holds no chi</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -71,6 +72,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 const BASE = import.meta.env.BASE_URL;
 
+// Runs before first paint so dark-mode visitors never see a flash of the light theme.
+// Keep the storage key in sync with theme-toggle.tsx.
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("fs-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark")}catch(e){}})()`;
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -95,18 +100,13 @@ export const Route = createRootRoute({
 
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
-      },
       { rel: "icon", href: `${BASE}favicon.svg`, type: "image/svg+xml" },
       { rel: "icon", href: `${BASE}favicon.ico`, sizes: "48x48" },
       { rel: "apple-touch-icon", href: `${BASE}apple-touch-icon.png` },
       { rel: "manifest", href: `${BASE}manifest.webmanifest` },
     ],
   }),
+  scripts: () => [{ children: THEME_INIT_SCRIPT }],
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -115,7 +115,7 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -127,12 +127,51 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Announces the new page title to screen readers after client-side navigation. */
+function RouteAnnouncer() {
+  const href = useRouterState({ select: (s) => s.resolvedLocation?.href });
+  const [message, setMessage] = useState("");
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const id = setTimeout(() => setMessage(document.title), 100);
+    return () => clearTimeout(id);
+  }, [href]);
+  return (
+    <div aria-live="polite" aria-atomic="true" role="status" className="sr-only">
+      {message}
+    </div>
+  );
+}
+
 function RootComponent() {
+  useEffect(() => {
+    if (import.meta.env.PROD && "serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+        .catch((error) => console.warn("Service worker registration failed", error));
+    }
+  }, []);
+
   return (
     <>
       <div className="flex min-h-screen flex-col bg-background">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-24 sm:px-6 sm:pb-12">
+        <RouteAnnouncer />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-24 sm:px-6 sm:pb-12"
+        >
           {/* Pages render client-side only: the prerendered shell contains just the layout, so
               mounting the Outlet after hydration avoids a server/client mismatch. */}
           <ClientOnly fallback={null}>
@@ -140,8 +179,16 @@ function RootComponent() {
           </ClientOnly>
         </main>
         <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted-foreground sm:px-6">
-          Xuan Kong · Classical Feng Shui reference for daily practice. Calculations follow the Tong
-          Shu day-officer and Xuan Kong flying-star systems.
+          <p>
+            Xuan Kong · Classical Feng Shui reference for daily practice. Calculations follow the
+            Tong Shu day-officer and Xuan Kong flying-star systems.
+          </p>
+          <p className="mt-2">
+            This site is for cultural and educational use only. Its calculations and content may
+            contain errors, and different schools of Feng Shui disagree on some details, so nothing
+            here is guaranteed to be correct or complete. It is not professional, medical or
+            financial advice.
+          </p>
         </footer>
         <BottomNav />
       </div>

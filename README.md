@@ -18,8 +18,9 @@ No accounts, no tracking, no backend. Every calculation runs in your browser.
 | **Flying Stars** `/flying-stars` | Annual and monthly Lo Shu charts with an explorer for each of the nine sectors.                                                                                                                        |
 | **Learn** `/learn`               | 21 practice guides: the five elements, the Bagua map, chi flow, room-by-room placement and the rhythm of the 24 solar terms.                                                                           |
 
-Also: light and dark themes, a responsive layout with mobile bottom navigation, and an installable web
-manifest.
+Also: light and dark themes (no flash on load), a responsive layout with mobile bottom navigation, offline
+support after the first visit, and an installable web manifest. Keyboard and screen-reader friendly: skip link,
+labelled calendar days, announced page changes and WCAG AA text contrast.
 
 ## How the calculations work
 
@@ -113,6 +114,13 @@ The build prerenders only the page shell. `scripts/postbuild.mjs` copies it to `
 browser. As a consequence, link previews and search results show the site-wide title and description
 rather than per-page ones.
 
+## Offline support
+
+`public/sw.js` is a small service worker, registered only in production builds. `scripts/postbuild.mjs`
+stamps it with the list of build files and a build id, so each deploy gets a fresh cache and old caches are
+deleted. After the first visit, the app shell and all pages work without a connection. To reset it while
+testing, unregister it under DevTools → Application → Service Workers.
+
 ## Regenerating icons
 
 The favicon, touch icons, PWA icons and the share image are generated from SVG sources
@@ -134,8 +142,11 @@ Changes to the calendar maths should come with a test that cites an independent 
 - Solar-term times were cross-checked against open data from
   [chinesezodiac.com](https://chinesezodiac.com/data/chinese-calendar) (CC BY 4.0). No data from it is
   included in this repository.
-- Fonts: Cormorant Garamond and Manrope via Google Fonts.
+- Fonts: Cormorant Garamond and Manrope, self-hosted through [Fontsource](https://fontsource.org) (SIL Open Font License).
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved by the author.
+[MIT](LICENSE) © 2026 13turtles.
+
+The Learn guides and site copy are part of the repository and covered by the same license. The software and
+its calculations are provided as is, with no guarantee of accuracy (see the disclaimer in the site footer).

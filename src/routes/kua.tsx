@@ -79,7 +79,7 @@ function KuaPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="label-caps text-gold">Personal Chart · 本命卦</p>
+        <p className="label-caps text-gold-ink">Personal Chart · 本命卦</p>
         <h1 className="font-display text-4xl leading-tight">Kua number & zodiac calculator</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           Your Kua number places you in the East or West group and fixes eight personal directions —
