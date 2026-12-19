@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Check, ListChecks, RotateCcw } from "lucide-react";
+import { formatDateParam } from "@/lib/date-param";
 import { hourlyReadings, readDay } from "@/lib/fengshui";
 
 const ELEMENT_ACTION: Record<string, string> = {
@@ -11,7 +12,16 @@ const ELEMENT_ACTION: Record<string, string> = {
 };
 
 function storageKey(date: Date) {
-  return `fs-remedies-${date.toISOString().slice(0, 10)}`;
+  return `fs-remedies-${formatDateParam(date)}`;
+}
+
+function loadDone(key: string): string[] {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as string[]) : [];
+  } catch {
+    return [];
+  }
 }
 
 export function RemedyChecklist({ date }: { date: Date }) {
@@ -65,19 +75,14 @@ export function RemedyChecklist({ date }: { date: Date }) {
   }, [date]);
 
   const key = storageKey(date);
-  const [done, setDone] = useState<string[]>([]);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      setDone(raw ? (JSON.parse(raw) as string[]) : []);
-    } catch {
-      setDone([]);
-    }
-  }, [key]);
+  // Completed items are kept per day in localStorage. When the day changes, reload them while
+  // rendering (instead of in an effect) so we never show the previous day's ticks.
+  const [saved, setSaved] = useState(() => ({ key, done: loadDone(key) }));
+  if (saved.key !== key) setSaved({ key, done: loadDone(key) });
+  const done = saved.key === key ? saved.done : loadDone(key);
 
   const persist = (next: string[]) => {
-    setDone(next);
+    setSaved({ key, done: next });
     try {
       window.localStorage.setItem(key, JSON.stringify(next));
     } catch {

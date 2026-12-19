@@ -36,16 +36,19 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
   const controlled = Boolean(onSelect);
   const active = controlled ? selected : internal;
 
+  // When the selected date moves to another month, bring that month into view. Adjusting state
+  // during render (instead of in an effect) avoids an extra render pass.
   const selectedKey = selected ? selected.toDateString() : null;
-  useEffect(() => {
-    if (!selected) return;
-    setCursor((prev) =>
-      prev.getFullYear() === selected.getFullYear() && prev.getMonth() === selected.getMonth()
-        ? prev
-        : new Date(selected.getFullYear(), selected.getMonth(), 1),
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedKey]);
+  const [seenKey, setSeenKey] = useState(selectedKey);
+  if (selectedKey !== seenKey) {
+    setSeenKey(selectedKey);
+    if (
+      selected &&
+      (selected.getFullYear() !== cursor.getFullYear() || selected.getMonth() !== cursor.getMonth())
+    ) {
+      setCursor(new Date(selected.getFullYear(), selected.getMonth(), 1));
+    }
+  }
 
   const pick = (d: Date | null) => (onSelect ? onSelect(d) : setInternal(d));
 

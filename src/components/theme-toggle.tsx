@@ -1,24 +1,47 @@
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 const KEY = "fs-theme";
 
+// The source of truth is the `dark` class on <html>; components subscribe to changes of it.
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+const getSnapshot = () => document.documentElement.classList.contains("dark");
+const getServerSnapshot = () => false;
+
+function applyTheme(dark: boolean) {
+  document.documentElement.classList.toggle("dark", dark);
+  listeners.forEach((listener) => listener());
+}
+
+function readStoredTheme(): boolean {
+  let stored: string | null = null;
+  try {
+    stored = window.localStorage.getItem(KEY);
+  } catch {
+    /* storage unavailable */
+  }
+  return stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const dark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(KEY);
-    const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = stored ? stored === "dark" : prefers;
-    setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
+    applyTheme(readStoredTheme());
   }, []);
 
   const toggle = () => {
     const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    window.localStorage.setItem(KEY, next ? "dark" : "light");
+    applyTheme(next);
+    try {
+      window.localStorage.setItem(KEY, next ? "dark" : "light");
+    } catch {
+      /* storage unavailable */
+    }
   };
 
   return (
