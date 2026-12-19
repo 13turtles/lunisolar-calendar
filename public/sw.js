@@ -1,5 +1,5 @@
 /* Service worker: makes the site work offline after the first visit.
- * `__PRECACHE__` and `__BUILD__` are filled in by scripts/postbuild.mjs.
+ * The file list and build id below are filled in by scripts/postbuild.mjs after each build.
  * Strategy: the app shell and every build asset are precached; page loads are answered with the
  * cached shell (the app then renders the route in the browser); other same-origin files are
  * served cache-first. A new deploy ships a new cache name, and old caches are deleted on activate.
