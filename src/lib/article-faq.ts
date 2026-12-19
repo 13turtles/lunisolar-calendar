@@ -338,4 +338,88 @@ export const ARTICLE_FAQ: Record<string, Faq[]> = {
       a: "Kua 1, 3, 4 and 9. Kua 2, 6, 7 and 8 form the West group.",
     },
   ],
+  "auspicious-day-to-open-a-business": [
+    {
+      q: "Which day officers are good for opening a business?",
+      a: "Completion and Open list opening a business as a good activity. Establish suits starting a new venture.",
+    },
+    {
+      q: "Which days should I avoid for opening?",
+      a: "Remove, Initiate, Destruction and Close list opening a business as a day to avoid.",
+    },
+    {
+      q: "Whose zodiac animal should I check?",
+      a: "The owner's, or each partner's. If the day's animal is the owner's clash animal, choose another date.",
+    },
+  ],
+  "auspicious-day-to-travel": [
+    {
+      q: "Which days are good for travel?",
+      a: "Establish, Full, Completion and Open list travel as a good activity.",
+    },
+    {
+      q: "Which days should I avoid for travel?",
+      a: "Stable, Initiate, Destruction, Danger and Close list travel as a day to avoid.",
+    },
+    {
+      q: "Does the departure time matter?",
+      a: "Within the day, leaving in a favourable two-hour period is the usual refinement. The daily reading shows these periods.",
+    },
+  ],
+  "auspicious-day-to-sign-a-contract": [
+    {
+      q: "Which days are good for signing a contract?",
+      a: "Full and Completion list signing contracts as a good activity, and Stable suits long-term agreements.",
+    },
+    {
+      q: "Which days should I avoid for signing?",
+      a: "Remove avoids long-term leases, Destruction avoids contracts and Danger avoids signing deals.",
+    },
+    {
+      q: "Whose zodiac animal matters?",
+      a: "The person who signs and carries the risk. If the day clashes with their animal, choose another date or have another authorised person sign.",
+    },
+  ],
+  "auspicious-day-for-renovation": [
+    {
+      q: "Which days are good for starting a renovation?",
+      a: "Completion and Open list renovation as a good activity. Balance suits paving and flooring, and Stable suits installing furniture.",
+    },
+    {
+      q: "When should demolition happen?",
+      a: "Destruction lists demolition and removing old fixtures as good, but lists renovation as a day to avoid. Remove the old on a Destruction day and start the new on another day.",
+    },
+    {
+      q: "Which days avoid groundbreaking?",
+      a: "Establish, Balance, Receive and Open list groundbreaking as a day to avoid.",
+    },
+  ],
+  "zodiac-clash-days-by-animal": [
+    {
+      q: "Which animal clashes with mine?",
+      a: "Rat with Horse, Ox with Goat, Tiger with Monkey, Rabbit with Rooster, Dragon with Dog and Snake with Pig.",
+    },
+    {
+      q: "How often is my clash day?",
+      a: "Every twelve days, because the day's animal repeats in the same order, which is two or three times a month.",
+    },
+    {
+      q: "What should I do on a clash day?",
+      a: "Use it for routine work, repairs and administration, and move irreversible decisions to the day before or after.",
+    },
+  ],
+  "feng-shui-month-vs-lunar-month": [
+    {
+      q: "Is Li Chun the same as Chinese New Year?",
+      a: "No. Li Chun, around 4 February, starts the solar year used for pillars, stars and Kua numbers. The Lunar New Year follows the new moon and falls between about 21 January and 20 February.",
+    },
+    {
+      q: "What starts a Feng Shui month?",
+      a: "One of twelve major solar terms: Li Chun, Jing Zhe, Qing Ming, Li Xia, Mang Zhong, Xiao Shu, Li Qiu, Bai Lu, Han Lu, Li Dong, Da Xue and Xiao Han.",
+    },
+    {
+      q: "Which birth year do I use if I was born in January?",
+      a: "Use the previous year if you were born before Li Chun, because the solar year has not started yet.",
+    },
+  ],
 };
