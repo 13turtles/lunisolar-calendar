@@ -162,7 +162,7 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${DOT[r.rank]}`}
+                  className={`mt-0.5 h-2.5 w-5 shrink-0 rounded-full sm:w-7 ${DOT[r.rank]}`}
                 />
               </div>
               <p className="mt-1 truncate text-[0.6rem] text-muted-foreground">
@@ -201,7 +201,7 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
 function Legend({ dot, label }: { dot: string; label: string }) {
   return (
     <span className="flex items-center gap-1.5">
-      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${dot}`} /> {label}
+      <span aria-hidden="true" className={`h-2.5 w-6 rounded-full ${dot}`} /> {label}
     </span>
   );
 }

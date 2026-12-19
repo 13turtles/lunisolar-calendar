@@ -147,6 +147,29 @@ function RouteAnnouncer() {
   );
 }
 
+/** Routes whose content never depends on today's date or on browser storage. */
+const STATIC_ROUTE_IDS = new Set(["/learn", "/learn_/$slug", "/about"]);
+
+/**
+ * Static pages (guides, About) are rendered into the prerendered HTML, so search engines and link
+ * previews see their text. Pages that depend on the visitor's date or saved data render only in
+ * the browser: the prerendered HTML cannot know today's date, and mounting them after hydration
+ * avoids a server/client mismatch.
+ */
+function PageContent() {
+  const isStatic = useRouterState({
+    select: (s) =>
+      s.matches.length > 0 &&
+      s.matches.every((m) => m.routeId === "__root__" || STATIC_ROUTE_IDS.has(m.routeId)),
+  });
+  if (isStatic) return <Outlet />;
+  return (
+    <ClientOnly fallback={null}>
+      <Outlet />
+    </ClientOnly>
+  );
+}
+
 function RootComponent() {
   useEffect(() => {
     if (import.meta.env.PROD && "serviceWorker" in navigator) {
@@ -172,16 +195,21 @@ function RootComponent() {
           tabIndex={-1}
           className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-24 sm:px-6 sm:pb-12"
         >
-          {/* Pages render client-side only: the prerendered shell contains just the layout, so
-              mounting the Outlet after hydration avoids a server/client mismatch. */}
-          <ClientOnly fallback={null}>
-            <Outlet />
-          </ClientOnly>
+          <PageContent />
         </main>
         <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted-foreground sm:px-6">
           <p>
             Xuan Kong · Classical Feng Shui reference for daily practice. Calculations follow the
             Tong Shu day-officer and Xuan Kong flying-star systems.
+          </p>
+          <p className="mt-2">
+            <Link to="/about" className="underline hover:text-foreground">
+              About & method
+            </Link>{" "}
+            ·{" "}
+            <Link to="/learn" className="underline hover:text-foreground">
+              Practice guides
+            </Link>
           </p>
           <p className="mt-2">
             This site is for cultural and educational use only. Its calculations and content may

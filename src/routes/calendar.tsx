@@ -18,7 +18,7 @@ export const Route = createFileRoute("/calendar")({
   },
   head: ({ loaderData }) => {
     const focused = loaderData ?? null;
-    const url = focused ? `${SITE_URL}/calendar?date=${focused.key}` : `${SITE_URL}/calendar`;
+    const url = focused ? `${SITE_URL}/calendar/?date=${focused.key}` : `${SITE_URL}/calendar/`;
     const title = focused
       ? `Calendar — ${focused.pretty} Auspiciousness`
       : "Monthly Auspicious Day Calendar · Tong Shu Grid";
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/calendar")({
             name: "Feng Shui Auspicious Day Calendar",
             applicationCategory: "LifestyleApplication",
             operatingSystem: "Web",
-            url: `${SITE_URL}/calendar`,
+            url: `${SITE_URL}/calendar/`,
             description,
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           }),
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/calendar")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Calendar", item: `${SITE_URL}/calendar` },
+              { "@type": "ListItem", position: 2, name: "Calendar", item: `${SITE_URL}/calendar/` },
             ],
           }),
         },

@@ -1,5 +1,6 @@
 import { Clock, ShieldAlert, Sparkles } from "lucide-react";
 import { hourlyReadings, readDay } from "@/lib/fengshui";
+import { LearnMore } from "@/components/learn-more";
 import { RemedyChecklist } from "@/components/remedy-checklist";
 
 const RANK_COPY = {
@@ -45,6 +46,7 @@ export function DayDetail({ date }: { date: Date }) {
           Day Officer · {reading.officer.cn} {reading.officer.name}
         </p>
         <p className="mt-1.5 text-sm text-foreground/85">{reading.officer.meaning}</p>
+        <LearnMore slug="twelve-day-officers-guide" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -120,7 +122,11 @@ export function DayDetail({ date }: { date: Date }) {
           <span className="font-semibold text-jade-soft">Remedy: </span>
           {reading.dayStar.cure}
         </p>
+        <LearnMore slug="solar-terms-monthly-star-shifts" />
       </div>
+      <p className="text-xs text-muted-foreground">
+        What does the clash with {reading.clash} mean? <LearnMore slug="zodiac-clash-and-harmony" />
+      </p>
 
       <RemedyChecklist date={date} />
     </div>

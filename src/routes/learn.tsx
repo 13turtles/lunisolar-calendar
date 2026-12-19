@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { KnowledgeHub } from "@/components/knowledge-hub";
 import { SITE_URL } from "@/lib/date-param";
 
-const URL = `${SITE_URL}/learn`;
+const URL = `${SITE_URL}/learn/`;
 const TITLE = "Feng Shui Practice Library — Elements, Rooms & Jie Qi";
 const DESC =
   "Short, practical lessons on the five elements, the Bagua map and chi flow, plus bedroom and desk placement guides and what to change at each of the 24 solar terms.";

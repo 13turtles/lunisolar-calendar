@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { KuaCalculator } from "@/components/kua-calculator";
 import { SITE_URL } from "@/lib/date-param";
 
-const URL = `${SITE_URL}/kua`;
+const URL = `${SITE_URL}/kua/`;
 const TITLE = "Kua Number Calculator — Your Eight Personal Directions";
 const DESC =
   "Enter a birth year and gender to get your Kua number, trigram, East or West group membership, and the four directions that support you plus the four that drain you.";
