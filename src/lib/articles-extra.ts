@@ -112,7 +112,7 @@ export const ARTICLES_EXTRA: Article[] = [
     category: "Basics",
     cn: "十二建除",
     excerpt:
-      "Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Success, Receive, Open, Close — a working translation.",
+      "Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Completion, Receive, Open, Close — a working translation.",
     read: "8 min",
     points: [
       "Officers cycle daily and set the tone of the day",
@@ -127,12 +127,12 @@ export const ARTICLES_EXTRA: Article[] = [
       {
         heading: "The four strong days",
         paragraphs: [
-          "Establish, Full, Success and Open are the days most people should mark in a calendar. They favour beginnings, agreements, launches and anything you want to endure.",
+          "Establish, Full, Completion and Open are the days most people should mark in a calendar. They favour beginnings, agreements, launches and anything you want to endure.",
         ],
         list: [
           "Establish (建) — openings, first days, foundations; avoid digging and demolition",
           "Full (滿) — abundance, feasts, stocking up, warehousing; poor for medical procedures",
-          "Success (成) — completions, signatures, moving in, marriage; broadly safe",
+          "Completion (成) — completions, signatures, moving in, marriage; broadly safe",
           "Open (開) — new ventures, travel, study, applications; avoid burials",
         ],
       },

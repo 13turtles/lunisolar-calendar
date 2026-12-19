@@ -48,9 +48,27 @@ export const Route = createFileRoute("/today")({
         ],
       };
     }
+    // The prerendered HTML is built once per deploy, so it must not contain the build date.
+    // Visitors get the dated title once the page runs in their browser.
+    if (import.meta.env.SSR && !loaderData.isRequested) {
+      const description =
+        "Today's Tong Shu reading: day pillar, day officer, zodiac clash, flying star, best hours and a remedy checklist. Pick any date from 1901 to 2100.";
+      return {
+        meta: [
+          { title: "Today's Almanac — Tong Shu Daily Reading" },
+          { name: "description", content: description },
+          { property: "og:title", content: "Today's Almanac — Tong Shu Daily Reading" },
+          { property: "og:description", content: description },
+          { property: "og:url", content: `${SITE_URL}/today/` },
+          { name: "twitter:title", content: "Today's Almanac — Tong Shu Daily Reading" },
+          { name: "twitter:description", content: description },
+        ],
+        links: [{ rel: "canonical", href: `${SITE_URL}/today/` }],
+      };
+    }
     const url = loaderData.isRequested
-      ? `${SITE_URL}/today?date=${loaderData.key}`
-      : `${SITE_URL}/today`;
+      ? `${SITE_URL}/today/?date=${loaderData.key}`
+      : `${SITE_URL}/today/`;
     const title = `${loaderData.pretty} — Tong Shu Daily Reading`;
     const description = `${loaderData.pretty} is ${loaderData.rank}: ${loaderData.pillar} day pillar, ${loaderData.officer} officer, ${loaderData.zodiac} zodiac clashing with ${loaderData.clash}, flying star ${loaderData.star}.`;
     return {
@@ -97,7 +115,7 @@ export const Route = createFileRoute("/today")({
                 "@type": "ListItem",
                 position: 2,
                 name: "Daily almanac",
-                item: `${SITE_URL}/today`,
+                item: `${SITE_URL}/today/`,
               },
               { "@type": "ListItem", position: 3, name: loaderData.pretty, item: url },
             ],

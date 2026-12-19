@@ -16,7 +16,8 @@ No accounts, no tracking, no backend. Every calculation runs in your browser.
 | **Calendar** `/calendar`         | A month grid with lunar dates, day officers and auspicious / neutral / caution markers.                                                                                                                |
 | **Kua Calculator** `/kua`        | Your Kua number, East/West group and eight personal directions from birth year and gender.                                                                                                             |
 | **Flying Stars** `/flying-stars` | Annual and monthly Lo Shu charts with an explorer for each of the nine sectors.                                                                                                                        |
-| **Learn** `/learn`               | 21 practice guides: the five elements, the Bagua map, chi flow, room-by-room placement and the rhythm of the 24 solar terms.                                                                           |
+| **About** `/about`               | How each part is calculated, what it cannot tell you and where schools disagree.                                                                                                                       |
+| **Learn** `/learn`               | 24 practice guides, each with a short FAQ: the five elements, the Bagua map, chi flow, room-by-room placement and the rhythm of the 24 solar terms.                                                    |
 
 Also: light and dark themes (no flash on load), a responsive layout with mobile bottom navigation, offline
 support after the first visit, and an installable web manifest. Keyboard and screen-reader friendly: skip link,
@@ -89,7 +90,8 @@ src/
     fengshui.ts    day officers, flying stars, Kua, hourly readings
     articles*.ts   the Learn library content
     *.test.ts      unit tests
-public/          icons, manifest, share image, robots.txt, sitemap.xml
+public/          icons, manifest, share image, robots.txt, service worker, Search Console file
+                 (sitemap.xml and llms.txt are generated at build time)
 scripts/         postbuild.mjs (Pages fixes), generate-icons.mjs, icon sources
 .github/         deploy and CI workflows, Dependabot
 ```
@@ -109,10 +111,22 @@ For a custom domain, set `BASE_PATH: /` and `VITE_SITE_URL: https://your-domain`
 
 ### How a static host serves this app
 
-The build prerenders only the page shell. `scripts/postbuild.mjs` copies it to `index.html` and to
-`404.html`, so a direct link such as `/today?date=2026-02-17` still loads the app. Pages then render in the
-browser. As a consequence, link previews and search results show the site-wide title and description
-rather than per-page ones.
+The build prerenders every static page (home, Today, Calendar, Kua, Flying Stars, Learn and each guide) to its
+own `…/index.html`, so each has its own title, description, canonical link and share tags in the HTML that
+search engines and link previews read. The page content itself still renders in the browser. The list of pages
+is in `vite.config.ts`; add a new route there too. `scripts/postbuild.mjs` also copies the app shell to
+`404.html`, so a link such as `/today?date=2026-02-17` still loads the app, and generates `sitemap.xml` from
+the prerendered pages. The undated `/today` page is prerendered with a generic title, since the build date
+would be stale the next day.
+
+## Search and AI crawlers
+
+- `robots.txt` allows search engines and link-preview bots and asks AI model-training crawlers (GPTBot,
+  ClaudeBot, CCBot and others) not to fetch the site. It is a request, not enforcement.
+- `llms.txt` is generated from each page's own title and description.
+- Guide pages are prerendered with their full text and carry Article, FAQ and Breadcrumb structured data.
+  Pages that depend on today's date or on saved data render in the browser only.
+- Each guide's FAQ lives in `src/lib/article-faq.ts`; a test fails if a guide has fewer than three entries.
 
 ## Offline support
 

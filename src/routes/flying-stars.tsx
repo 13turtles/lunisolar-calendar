@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { FlyingStarGrid } from "@/components/flying-star-grid";
 import { SITE_URL } from "@/lib/date-param";
 
-const URL = `${SITE_URL}/flying-stars`;
+const URL = `${SITE_URL}/flying-stars/`;
 const TITLE = "Flying Star Chart Explorer — Nine Palaces of Your Home";
 const DESC =
   "Toggle annual and monthly Xuan Kong charts on a 3x3 Lo Shu grid to see which sector holds the wealth star, where the misfortune star lands, and the cure for each palace.";

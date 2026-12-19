@@ -1,5 +1,6 @@
 import type { Article, ArticleCategory, ArticleSection } from "./article-types";
 import { ARTICLES_EXTRA } from "./articles-extra";
+import { ARTICLES_SEARCH } from "./articles-search";
 
 export type { Article, ArticleCategory, ArticleSection };
 
@@ -539,7 +540,7 @@ const CORE_ARTICLES: Article[] = [
   },
 ];
 
-export const ARTICLES: Article[] = [...CORE_ARTICLES, ...ARTICLES_EXTRA];
+export const ARTICLES: Article[] = [...CORE_ARTICLES, ...ARTICLES_EXTRA, ...ARTICLES_SEARCH];
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);

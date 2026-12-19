@@ -6,7 +6,7 @@
  */
 const CACHE = "xuan-kong-__BUILD__";
 const PRECACHE = __PRECACHE__;
-const SHELL = new URL("index.html", self.registration.scope).href;
+const SHELL = new URL("404.html", self.registration.scope).href;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

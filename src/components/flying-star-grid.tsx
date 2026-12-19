@@ -1,3 +1,4 @@
+import { LearnMore } from "@/components/learn-more";
 import { useToday } from "@/hooks/use-today";
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
@@ -146,6 +147,12 @@ function SectorDetail({ sector, starNumber }: { sector: Sector; starNumber: numb
       <div className="mt-4 rounded-lg bg-secondary p-4">
         <p className="label-caps text-jade-soft">Cure / Enhancer</p>
         <p className="mt-1.5 text-sm">{star.cure}</p>
+      </div>
+
+      <div className="mt-4 space-y-1">
+        <LearnMore slug="li-chun-annual-star-reset" />
+        <br />
+        <LearnMore slug="solar-terms-monthly-star-shifts" />
       </div>
 
       <div className="mt-4 space-y-1.5 text-xs text-muted-foreground">

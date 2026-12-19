@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ARTICLES, getArticle, type Article } from "@/lib/articles";
 import { SITE_URL } from "@/lib/date-param";
+import { ARTICLE_FAQ } from "@/lib/article-faq";
 
 export const Route = createFileRoute("/learn_/$slug")({
   loader: ({ params }) => {
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/learn_/$slug")({
   head: ({ loaderData }) => {
     const article = loaderData?.article;
     if (!article) return {};
-    const url = `${SITE_URL}/learn/${article.slug}`;
+    const url = `${SITE_URL}/learn/${article.slug}/`;
     return {
       meta: [
         { title: `${article.title} — Feng Shui Practice` },
@@ -41,6 +42,22 @@ export const Route = createFileRoute("/learn_/$slug")({
             about: { "@type": "Thing", name: "Feng Shui" },
           }),
         },
+        ...(ARTICLE_FAQ[article.slug]
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: ARTICLE_FAQ[article.slug]!.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                }),
+              },
+            ]
+          : []),
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -48,7 +65,7 @@ export const Route = createFileRoute("/learn_/$slug")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Learn", item: `${SITE_URL}/learn` },
+              { "@type": "ListItem", position: 2, name: "Learn", item: `${SITE_URL}/learn/` },
               { "@type": "ListItem", position: 3, name: article.title, item: url },
             ],
           }),
@@ -60,8 +77,28 @@ export const Route = createFileRoute("/learn_/$slug")({
   component: ArticlePage,
 });
 
+const TOOL_LINKS = {
+  "Solar Terms": {
+    to: "/calendar",
+    title: "Check the dates in the calendar",
+    text: "See each day's officer, pillar and rating for the month before you plan.",
+  },
+  "Room Guides": {
+    to: "/kua",
+    title: "Find your personal directions",
+    text: "Your Kua number shows which compass directions suit your bed and desk.",
+  },
+  Basics: {
+    to: "/flying-stars",
+    title: "See this year's flying stars",
+    text: "Explore the nine sectors of the annual and monthly Lo Shu chart.",
+  },
+} as const;
+
 function ArticlePage() {
   const { article } = Route.useLoaderData() as { article: Article };
+  const tool = TOOL_LINKS[article.category];
+  const faq = ARTICLE_FAQ[article.slug] ?? [];
   const related = ARTICLES.filter(
     (a) => a.slug !== article.slug && a.category === article.category,
   ).slice(0, 3);
@@ -112,6 +149,31 @@ function ArticlePage() {
           <section className="surface-scroll rounded-xl p-5">
             <p className="label-caps text-gold-ink">In one line</p>
             <p className="mt-2 font-display text-xl leading-snug">{article.takeaway}</p>
+          </section>
+
+          {faq.length > 0 ? (
+            <section className="space-y-3">
+              <h2 className="font-display text-2xl leading-tight">Common questions</h2>
+              <dl className="space-y-4">
+                {faq.map((f) => (
+                  <div key={f.q}>
+                    <dt className="text-sm font-semibold">{f.q}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-foreground/85">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
+          <section aria-label="Try it" className="rounded-xl border border-gold/40 bg-gold/5 p-5">
+            <p className="label-caps text-gold-ink">Try it</p>
+            <Link
+              to={tool.to}
+              className="mt-2 block font-display text-xl leading-snug hover:underline"
+            >
+              {tool.title} →
+            </Link>
+            <p className="mt-1 text-sm text-muted-foreground">{tool.text}</p>
           </section>
         </div>
 

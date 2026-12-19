@@ -1,3 +1,4 @@
+import { LearnMore } from "@/components/learn-more";
 import { useState } from "react";
 import { Compass, Heart, HeartPulse, Sprout, Wallet } from "lucide-react";
 import { KUA_TABLE, kuaNumber, zodiacOfYear } from "@/lib/fengshui";
@@ -233,6 +234,7 @@ export function KuaCalculator() {
                   );
                 })}
               </div>
+              <LearnMore slug="eight-mansions-house-sitting" />
             </div>
           </div>
         ) : (

@@ -1,0 +1,341 @@
+export type Faq = { q: string; a: string };
+
+/** Short questions and answers shown at the end of each guide (and as FAQ structured data). */
+export const ARTICLE_FAQ: Record<string, Faq[]> = {
+  "five-elements-cycles": [
+    {
+      q: "What is the order of the five elements?",
+      a: "In the productive cycle, Wood feeds Fire, Fire makes Earth, Earth yields Metal, Metal holds Water and Water grows Wood. Each element also controls another, which is the controlling cycle used for remedies.",
+    },
+    {
+      q: "How do I use the five elements at home?",
+      a: "Name the element you want to work with, then decide whether to feed it or exhaust it. Express that choice through shape, colour and material together.",
+    },
+    {
+      q: "Should I fight an element I have too much of?",
+      a: "No. Do not fight an element head-on. Weaken it by adding the element that controls it.",
+    },
+  ],
+  "bagua-map-floor-plan": [
+    {
+      q: "How do I place the Bagua map on my floor plan?",
+      a: "Draw your home as a rectangle, take a compass bearing, and divide it into nine equal cells. Align the map with the compass reading, not with the front door alone.",
+    },
+    {
+      q: "What if part of my home is missing a corner?",
+      a: "A missing corner is said to weaken that life area. You can extend it visually with mirrors or light.",
+    },
+    {
+      q: "Where should the centre of the home stay?",
+      a: "The centre should stay open, calm and free of clutter.",
+    },
+  ],
+  "chi-flow-meander": [
+    {
+      q: "What does it mean for chi to meander?",
+      a: "Chi should move like a slow river. Long straight corridors speed it up, and clutter makes it stagnate, so both are corrected with placement.",
+    },
+    {
+      q: "How wide should walkways be?",
+      a: "The guide suggests keeping pathways at least 60 cm wide.",
+    },
+    {
+      q: "What should I fix before buying any cure?",
+      a: "Repair what is broken first, such as squeaks, leaks and burnt-out bulbs. They are said to leak chi, and you may find you no longer need a cure.",
+    },
+  ],
+  "bedroom-layout-deep-rest": [
+    {
+      q: "What is the command position in a bedroom?",
+      a: "It is a bed placed so you can see the door from bed without lying in line with it, with a solid headboard behind you.",
+    },
+    {
+      q: "Should there be a mirror facing the bed?",
+      a: "No. A mirror facing the bed is one of the things the guide says to avoid for deep rest.",
+    },
+    {
+      q: "What should I take out of the bedroom?",
+      a: "Remove electronics and water imagery, and keep both sides balanced with matching nightstands.",
+    },
+  ],
+  "main-entrance-mouth-of-chi": [
+    {
+      q: "Why does the front door matter in Feng Shui?",
+      a: "Everything entering your household passes through it, so a bright, unobstructed, well-kept entry sets the tone for every sector.",
+    },
+    {
+      q: "How should the front door open?",
+      a: "It should open fully inward, with no pile of shoes behind it.",
+    },
+    {
+      q: "What should I avoid seeing from the front door?",
+      a: "Avoid a direct sightline from the door to a back window. Add a healthy plant or a lamp as a welcoming beacon.",
+    },
+  ],
+  "desk-position-focus-authority": [
+    {
+      q: "Where should I sit at my desk?",
+      a: "In the command position, with a solid wall behind you and your chair facing one of your supportive Kua directions.",
+    },
+    {
+      q: "Should my back be to a door or window?",
+      a: "No. Never sit with your back to a door or a window.",
+    },
+    {
+      q: "How do I find my supportive directions?",
+      a: "Calculate your Kua number from your birth year with the Kua calculator on this site, which lists your four supportive directions.",
+    },
+  ],
+  "li-chun-annual-star-reset": [
+    {
+      q: "When do the annual flying stars change?",
+      a: "At Li Chun, the solar new year in early February, not at the lunar new year festival.",
+    },
+    {
+      q: "What should I do at Li Chun?",
+      a: "Clear the whole home before the term begins, strip old cures, and place new ones by sector. Relocate the #5 and #2 cures on this date.",
+    },
+    {
+      q: "How long do I have to update my cures?",
+      a: "The guide suggests updating them within the first fortnight after Li Chun.",
+    },
+  ],
+  "dong-zhi-winter-solstice": [
+    {
+      q: "What is the Winter Solstice in Feng Shui?",
+      a: "Dong Zhi is the peak of yin energy. The guide advises conserving and restoring energy and warming the North sector rather than launching anything new.",
+    },
+    {
+      q: "What suits the Winter Solstice?",
+      a: "Warm lighting, root foods, rest and good sleep. Avoid groundbreaking and travel where possible.",
+    },
+    {
+      q: "What is the quiet period good for?",
+      a: "It is an excellent window for planning the year ahead, which you then launch at Li Chun.",
+    },
+  ],
+  "qing-ming-gu-yu-spring-clearing": [
+    {
+      q: "What are Qing Ming and Gu Yu?",
+      a: "They are two spring solar terms. Qing Ming is the traditional window for honouring ancestors and clearing stagnant Wood chi, and Gu Yu is the time to feed growth.",
+    },
+    {
+      q: "What should I do at Qing Ming?",
+      a: "Clear the inherited and the dusty: wash windows and launder heavy textiles.",
+    },
+    {
+      q: "What should I do at Gu Yu?",
+      a: "Repot and prune plants in the East and Southeast, and commit to growth-oriented plans and agreements.",
+    },
+  ],
+  "yin-yang-balance-at-home": [
+    {
+      q: "What is yin and yang in a room?",
+      a: "Yin is dark, soft, low and quiet. Yang is bright, hard, tall and loud. Every room is a ratio of stillness to activity.",
+    },
+    {
+      q: "How do I know if a room is balanced?",
+      a: "Compare the room's lean to its job. The ratio should match what the room is for, not a universal ideal.",
+    },
+    {
+      q: "How do I correct the balance?",
+      a: "Adjust light, texture, height and sound, in that order, before moving furniture.",
+    },
+  ],
+  "eight-mansions-house-sitting": [
+    {
+      q: "What are sitting and facing?",
+      a: "Facing is the active, yang side of the house, and sitting is the solid side behind it. Other Eight Mansions calculations depend on both.",
+    },
+    {
+      q: "How do I measure the facing direction?",
+      a: "Measure from outside, standing back from the whole building. Take the reading three times, because one sweep should never be trusted alone.",
+    },
+    {
+      q: "What decides which rooms and seats suit me?",
+      a: "The house type decides the rooms, and your personal Kua number decides your seats.",
+    },
+  ],
+  "twelve-day-officers-guide": [
+    {
+      q: "What are the twelve day officers?",
+      a: "Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Completion, Receive, Open and Close. They cycle through the days and set the tone of each one.",
+    },
+    {
+      q: "Which days are for maintenance, not launches?",
+      a: "Destruction and Danger days. Use them for maintenance rather than for starting something new.",
+    },
+    {
+      q: "What if the day clashes with my zodiac animal?",
+      a: "Drop that day if you can. If time is short, fall back to a good hour of the day.",
+    },
+  ],
+  "zodiac-clash-and-harmony": [
+    {
+      q: "Why can a good day still go badly for me?",
+      a: "A day that is broadly auspicious can still clash with your own zodiac animal. Each animal has exactly one clash animal, six positions away.",
+    },
+    {
+      q: "What should I do on a clash day?",
+      a: "Keep to low-stakes work and protect big decisions from it.",
+    },
+    {
+      q: "Which days are strong for me?",
+      a: "Days of your harmony and trinity animals mark your personally strong days. Put big decisions there.",
+    },
+  ],
+  "kitchen-stove-and-nourishment": [
+    {
+      q: "Why does the stove matter?",
+      a: "The stove governs health and the family's ability to sustain itself, and its position matters more than the worktop it sits on.",
+    },
+    {
+      q: "What should not sit next to the stove?",
+      a: "Never place Fire directly beside or opposite Water. Buffer them with Earth.",
+    },
+    {
+      q: "Where should the cook stand?",
+      a: "The cook should not stand with their back to the door. Keep the stove out of the centre of the home and out of direct entry sightlines.",
+    },
+  ],
+  "bathroom-drain-and-containment": [
+    {
+      q: "Can I fix a bathroom in a bad sector?",
+      a: "You cannot move it, but you can contain its draining effect with a few cheap habits.",
+    },
+    {
+      q: "What are the three habits?",
+      a: "Keep the door closed, the toilet lid closed and the drains covered.",
+    },
+    {
+      q: "What should I add to a bathroom?",
+      a: "Add Wood and Earth to absorb excess Water, rather than more Water and mirrors.",
+    },
+  ],
+  "living-room-command-seating": [
+    {
+      q: "Where should the main sofa go?",
+      a: "Against a solid wall, with a view of the entrance.",
+    },
+    {
+      q: "How should living-room seats be arranged?",
+      a: "In a soft triangle, never in a straight line.",
+    },
+    {
+      q: "What about sharp corners?",
+      a: "Round off or screen any corner that points at a seat.",
+    },
+  ],
+  "hallway-and-staircase-flow": [
+    {
+      q: "Why are long corridors a problem?",
+      a: "Long straight runs accelerate chi past the rooms that need it. Stairs facing the front door do the same.",
+    },
+    {
+      q: "How do I slow the flow?",
+      a: "Break the line with light, texture, art and a change of level.",
+    },
+    {
+      q: "What helps stairs that face the entrance?",
+      a: "Give them a visual pause at the foot, such as a landing moment.",
+    },
+  ],
+  "childrens-room-study-support": [
+    {
+      q: "How do I set up a child's room for sleep and study?",
+      a: "Separate the sleep zone from the study zone, even in a small room.",
+    },
+    {
+      q: "Where should the child's bed go?",
+      a: "In the command position, with its back to a solid wall and out of the door line.",
+    },
+    {
+      q: "What about storage?",
+      a: "Keep storage closed and the space above the bed clear.",
+    },
+  ],
+  "li-qiu-autumn-metal-consolidation": [
+    {
+      q: "What changes at Li Qiu?",
+      a: "Beginning of Autumn shifts the year's dominant phase to Metal. It is a time for completion, editing and collecting rather than expansion.",
+    },
+    {
+      q: "Which sectors should I support?",
+      a: "Support the West and Northwest with Metal and Earth, and keep Fire out of both.",
+    },
+    {
+      q: "What should I do before the yin half of the year deepens?",
+      a: "Close open loops: finish, file and collect.",
+    },
+  ],
+  "xia-zhi-summer-solstice-peak-fire": [
+    {
+      q: "What happens at the Summer Solstice?",
+      a: "Yang peaks and then starts to decline. The guide treats it as peak Fire: maximum visibility and also maximum overreach.",
+    },
+    {
+      q: "How do I cool the South?",
+      a: "Use Earth and Water rather than more Fire.",
+    },
+    {
+      q: "When should protective work start?",
+      a: "Now, while energy is still high, rather than waiting for autumn.",
+    },
+  ],
+  "solar-terms-monthly-star-shifts": [
+    {
+      q: "When do the monthly flying stars change?",
+      a: "At the major solar term that opens each Feng Shui month, not on the 1st of the calendar month.",
+    },
+    {
+      q: "How many major terms are there?",
+      a: "Twelve. They open the twelve Feng Shui months.",
+    },
+    {
+      q: "How often should I review my remedies?",
+      a: "Within a few days of each turn. Setting a reminder at each of the twelve major terms helps.",
+    },
+  ],
+  "auspicious-day-to-move-house": [
+    {
+      q: "Which day officer is best for moving house?",
+      a: "Stable days, which the almanac lists for moving in and installing furniture.",
+    },
+    {
+      q: "Which days should I avoid for a move?",
+      a: "Establish and Initiate days list moving house as a day to avoid, and Destruction, Danger and Close days are rated as caution days.",
+    },
+    {
+      q: "Does my zodiac animal matter?",
+      a: "Yes. If the day's animal is your clash animal, choose another date, because a day can be favourable in general and still clash with you.",
+    },
+  ],
+  "wedding-date-day-officers": [
+    {
+      q: "Which day officers are good for a wedding?",
+      a: "Stable, Completion and Open days list weddings among their good activities.",
+    },
+    {
+      q: "Which days should a wedding avoid?",
+      a: "Remove, Destruction and Close days list weddings as a day to avoid.",
+    },
+    {
+      q: "How do I compare both partners' zodiac animals?",
+      a: "Check the day's animal against both. A day that clashes with either animal is normally set aside, however well the officer is rated.",
+    },
+  ],
+  "what-is-my-kua-number": [
+    {
+      q: "How do I calculate my Kua number?",
+      a: "Use your solar birth year, reduce its last two digits to one digit, then apply the male or female formula and replace a 5 with 2 for men or 8 for women.",
+    },
+    {
+      q: "Which birth year do I use if I was born in January?",
+      a: "Use the previous year if you were born before Li Chun, which falls around 4 February.",
+    },
+    {
+      q: "Which Kua numbers are in the East group?",
+      a: "Kua 1, 3, 4 and 9. Kua 2, 6, 7 and 8 form the West group.",
+    },
+  ],
+};
