@@ -84,8 +84,8 @@ export const Route = createFileRoute("/")({
 
 const RANK_TONE = {
   auspicious: "text-jade-soft",
-  neutral: "text-gold",
-  caution: "text-cinnabar",
+  neutral: "text-gold-ink",
+  caution: "text-cinnabar-ink",
 } as const;
 
 const SECTIONS = [
@@ -137,7 +137,7 @@ function Home() {
       <section className="paper-grain overflow-hidden rounded-xl border border-gold/30 bg-card shadow-[var(--shadow-lift)]">
         <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div className="min-w-0">
-            <p className="label-caps text-gold">Classical Feng Shui · 玄空</p>
+            <p className="label-caps text-gold-ink">Classical Feng Shui · 玄空</p>
             <h1 className="mt-2 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
               Time your days with the Chinese almanac
             </h1>
@@ -155,7 +155,7 @@ function Home() {
               </Link>
               <Link
                 to="/calendar"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold transition-colors hover:border-gold hover:text-gold"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold transition-colors hover:border-gold hover:text-gold-ink"
               >
                 <CalendarDays className="h-4 w-4" /> Browse the calendar
               </Link>
@@ -174,7 +174,7 @@ function Home() {
                   })}
                 </p>
               </div>
-              <span className="text-cinnabar">
+              <span className="text-cinnabar-ink">
                 <BaguaMark className="h-10 w-10" />
               </span>
             </div>
@@ -195,7 +195,7 @@ function Home() {
             </p>
             <Link
               to="/today"
-              className="label-caps mt-3 inline-flex items-center gap-1.5 text-[0.65rem] text-cinnabar hover:underline"
+              className="label-caps mt-3 inline-flex items-center gap-1.5 text-[0.65rem] text-cinnabar-ink hover:underline"
             >
               Full reading & remedy checklist <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -204,7 +204,7 @@ function Home() {
       </section>
 
       <section>
-        <p className="label-caps text-gold">Explore · 探索</p>
+        <p className="label-caps text-gold-ink">Explore · 探索</p>
         <h2 className="font-display text-3xl leading-tight">Everything in the almanac</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SECTIONS.map((s) => (
@@ -214,12 +214,12 @@ function Home() {
               className="surface-scroll group flex flex-col gap-3 rounded-xl p-5 transition-colors hover:border-gold/60"
             >
               <span className="flex items-center gap-2.5">
-                <s.icon className="h-5 w-5 shrink-0 text-cinnabar" />
+                <s.icon className="h-5 w-5 shrink-0 text-cinnabar-ink" />
                 <span className="font-display text-xl leading-none">{s.title}</span>
               </span>
-              <span className="label-caps text-[0.6rem] text-gold">{s.cn}</span>
+              <span className="label-caps text-[0.6rem] text-gold-ink">{s.cn}</span>
               <span className="text-sm text-muted-foreground">{s.copy}</span>
-              <span className="label-caps mt-auto inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar">
+              <span className="label-caps mt-auto inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar-ink">
                 Open{" "}
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
               </span>

@@ -123,7 +123,7 @@ function TodayPage() {
             to="/today"
             search={{ date: formatDateParam(shiftDay(date, -1)) }}
             aria-label="Previous day"
-            className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold hover:text-gold"
+            className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold hover:text-gold-ink"
           >
             <ChevronLeft className="h-4 w-4" />
           </Link>
@@ -131,7 +131,7 @@ function TodayPage() {
             to="/today"
             search={{ date: formatDateParam(shiftDay(date, 1)) }}
             aria-label="Next day"
-            className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold hover:text-gold"
+            className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold hover:text-gold-ink"
           >
             <ChevronRight className="h-4 w-4" />
           </Link>
@@ -139,7 +139,7 @@ function TodayPage() {
             <Link
               to="/today"
               search={{}}
-              className="label-caps rounded-full border border-border px-3 py-1.5 text-[0.6rem] transition-colors hover:border-gold hover:text-gold"
+              className="label-caps rounded-full border border-border px-3 py-1.5 text-[0.6rem] transition-colors hover:border-gold hover:text-gold-ink"
             >
               Back to today
             </Link>
@@ -148,7 +148,7 @@ function TodayPage() {
         <Link
           to="/calendar"
           search={{ date: formatDateParam(date) }}
-          className="label-caps inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar hover:underline"
+          className="label-caps inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar-ink hover:underline"
         >
           <CalendarDays className="h-3.5 w-3.5" /> See this day in the calendar
         </Link>
@@ -156,7 +156,7 @@ function TodayPage() {
 
       <AlmanacWidget date={date} headingLevel="h1" />
       <section>
-        <p className="label-caps text-gold">Full reading · 詳解</p>
+        <p className="label-caps text-gold-ink">Full reading · 詳解</p>
         <h2 className="font-display text-3xl leading-tight">
           {viewingToday ? "Today in detail" : `${longDate(date)} in detail`}
         </h2>

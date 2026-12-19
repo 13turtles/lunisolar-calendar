@@ -98,7 +98,7 @@ export function RemedyChecklist({ date }: { date: Date }) {
   return (
     <section className="rounded-lg border border-gold/40 bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="label-caps flex items-center gap-1.5 text-gold">
+        <p className="label-caps flex items-center gap-1.5 text-gold-ink">
           <ListChecks className="h-3.5 w-3.5" /> Remedy checklist · 化解
         </p>
         <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export function RemedyChecklist({ date }: { date: Date }) {
             <button
               type="button"
               onClick={() => persist([])}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-cinnabar"
+              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-cinnabar-ink"
             >
               <RotateCcw className="h-3 w-3" /> Reset
             </button>

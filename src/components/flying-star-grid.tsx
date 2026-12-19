@@ -17,10 +17,10 @@ const NATURE = {
     text: "text-jade-soft",
     label: "Auspicious",
   },
-  neutral: { cell: "border-border bg-secondary/50", text: "text-gold", label: "Neutral" },
+  neutral: { cell: "border-border bg-secondary/50", text: "text-gold-ink", label: "Neutral" },
   inauspicious: {
     cell: "border-cinnabar/40 bg-cinnabar/8 hover:bg-cinnabar/15",
-    text: "text-cinnabar",
+    text: "text-cinnabar-ink",
     label: "Afflicted",
   },
 } as const;
@@ -42,7 +42,7 @@ export function FlyingStarGrid() {
       <div className="surface-scroll rounded-xl p-5 sm:p-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
           <div className="min-w-0">
-            <p className="label-caps text-gold">Lo Shu Square · 洛書</p>
+            <p className="label-caps text-gold-ink">Lo Shu Square · 洛書</p>
             <h2 className="font-display text-2xl leading-tight">
               {mode === "annual" ? `${year} Annual Stars` : "This Month's Stars"}
             </h2>
@@ -50,12 +50,17 @@ export function FlyingStarGrid() {
               Centre star #{center} · {STARS[center]?.name}
             </p>
           </div>
-          <div className="flex shrink-0 rounded-full border border-border p-1">
+          <div
+            role="group"
+            aria-label="Chart period"
+            className="flex shrink-0 rounded-full border border-border p-1"
+          >
             {(["annual", "monthly"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
+                aria-pressed={mode === m}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition-colors ${
                   mode === m ? "bg-imperial text-primary-foreground" : "text-muted-foreground"
                 }`}
@@ -76,6 +81,8 @@ export function FlyingStarGrid() {
                 key={sector.key}
                 type="button"
                 onClick={() => setActive(sector.key)}
+                aria-pressed={isActive}
+                aria-label={`${sector.key} sector, ${sector.lifeArea}: star ${n}, ${info.element}, ${tone.label}`}
                 className={`rounded-lg border p-2.5 text-left transition-all sm:p-4 ${tone.cell} ${
                   isActive ? "ring-2 ring-gold" : ""
                 }`}
@@ -105,7 +112,7 @@ export function FlyingStarGrid() {
         </p>
       </div>
 
-      <aside className="surface-scroll h-fit rounded-xl p-5 sm:p-6">
+      <aside aria-live="polite" className="surface-scroll h-fit rounded-xl p-5 sm:p-6">
         <SectorDetail sector={current.sector} starNumber={current.star} />
       </aside>
     </div>
@@ -117,7 +124,7 @@ function SectorDetail({ sector, starNumber }: { sector: Sector; starNumber: numb
   const tone = NATURE[star.nature];
   return (
     <div>
-      <p className="label-caps text-gold">
+      <p className="label-caps text-gold-ink">
         {sector.direction} · {sector.cn}
       </p>
       <h3 className="mt-1 font-display text-2xl leading-tight">{sector.lifeArea}</h3>
@@ -125,7 +132,7 @@ function SectorDetail({ sector, starNumber }: { sector: Sector; starNumber: numb
 
       <div className={`mt-5 rounded-lg border p-4 ${tone.cell}`}>
         <p className="label-caps flex items-center gap-1.5 text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5 text-gold" /> Active star
+          <Sparkles className="h-3.5 w-3.5 text-gold-ink" /> Active star
         </p>
         <p className={`mt-1 font-display text-2xl ${tone.text}`}>
           #{star.number} {star.name}

@@ -65,7 +65,7 @@ function LearnPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="label-caps text-gold">Practices & Knowledge · 學習</p>
+        <p className="label-caps text-gold-ink">Practices & Knowledge · 學習</p>
         <h1 className="font-display text-4xl leading-tight">Learn the practice</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           Foundations, room-by-room placement and the seasonal rhythm of the 24 solar terms.

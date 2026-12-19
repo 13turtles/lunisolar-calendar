@@ -31,7 +31,7 @@ export function DayDetail({ date }: { date: Date }) {
             })}
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            {reading.pillarLabel} Day <span className="text-gold">({reading.pillarCn})</span> ·{" "}
+            {reading.pillarLabel} Day <span className="text-gold-ink">({reading.pillarCn})</span> ·{" "}
             {reading.pillarElement} · Clashes with {reading.clash}
           </p>
         </div>
@@ -41,7 +41,7 @@ export function DayDetail({ date }: { date: Date }) {
       </div>
 
       <div className="rounded-lg border border-gold/40 bg-gold/5 p-4">
-        <p className="label-caps text-gold">
+        <p className="label-caps text-gold-ink">
           Day Officer · {reading.officer.cn} {reading.officer.name}
         </p>
         <p className="mt-1.5 text-sm text-foreground/85">{reading.officer.meaning}</p>
@@ -65,7 +65,7 @@ export function DayDetail({ date }: { date: Date }) {
           </ul>
         </div>
         <div className="surface-scroll rounded-lg p-4">
-          <p className="label-caps mb-3 flex items-center gap-1.5 text-cinnabar">
+          <p className="label-caps mb-3 flex items-center gap-1.5 text-cinnabar-ink">
             <ShieldAlert className="h-3.5 w-3.5" /> Inauspicious Hours
           </p>
           <ul className="space-y-2">
@@ -95,7 +95,7 @@ export function DayDetail({ date }: { date: Date }) {
           </ul>
         </div>
         <div>
-          <p className="label-caps mb-2 text-cinnabar">Avoid Today</p>
+          <p className="label-caps mb-2 text-cinnabar-ink">Avoid Today</p>
           <ul className="space-y-1.5">
             {reading.officer.bad.map((a) => (
               <li key={a} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -109,11 +109,11 @@ export function DayDetail({ date }: { date: Date }) {
 
       <div className="rounded-lg bg-secondary p-4">
         <p className="label-caps flex items-center gap-1.5 text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5 text-gold" /> Daily Flying Star · #
+          <Sparkles className="h-3.5 w-3.5 text-gold-ink" /> Daily Flying Star · #
           {reading.dayStar.number}
         </p>
         <p className="mt-1.5 font-display text-lg">
-          {reading.dayStar.name} <span className="text-gold">{reading.dayStar.cn}</span>
+          {reading.dayStar.name} <span className="text-gold-ink">{reading.dayStar.cn}</span>
         </p>
         <p className="text-sm text-muted-foreground">{reading.dayStar.meaning}</p>
         <p className="mt-2 text-sm">

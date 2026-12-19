@@ -5,8 +5,8 @@ import { pillarCn, pillarLabel } from "@/lib/lunar";
 
 const RANK = {
   auspicious: { label: "Auspicious Day", tone: "text-jade-soft", dot: "bg-jade-soft" },
-  neutral: { label: "Neutral Day", tone: "text-gold", dot: "bg-gold" },
-  caution: { label: "Caution Day", tone: "text-cinnabar", dot: "bg-cinnabar" },
+  neutral: { label: "Neutral Day", tone: "text-gold-ink", dot: "bg-gold" },
+  caution: { label: "Caution Day", tone: "text-cinnabar-ink", dot: "bg-cinnabar" },
 } as const;
 
 export function AlmanacWidget({
@@ -85,7 +85,7 @@ export function AlmanacWidget({
           </ul>
         </div>
         <div className="p-5 sm:p-6">
-          <p className="label-caps flex items-center gap-1.5 text-cinnabar">
+          <p className="label-caps flex items-center gap-1.5 text-cinnabar-ink">
             <TrendingDown className="h-3.5 w-3.5" /> Inauspicious Activities
           </p>
           <ul className="mt-3 space-y-2">
@@ -135,7 +135,7 @@ function Chip({ label, sub }: { label: string; sub: string }) {
 
 export function StarBadge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold">
+    <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold-ink">
       <Sparkles className="h-3 w-3" />
       {children}
     </span>
