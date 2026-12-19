@@ -125,12 +125,12 @@ export const ARTICLES_EXTRA: Article[] = [
       "The twelve officers, 建除十二神, are the almanac's shortest and most usable layer. Each day carries one, the cycle repeats roughly every twelve days, and the label tells you what kind of motion the day supports.",
     sections: [
       {
-        heading: "The four strong days",
+        heading: "The four days for beginnings",
         paragraphs: [
-          "Establish, Full, Completion and Open are the days most people should mark in a calendar. They favour beginnings, agreements, launches and anything you want to endure.",
+          "Full, Completion and Open are rated auspicious and are the days most people should mark in a calendar. Establish is rated neutral: it favours beginnings, but its energy rises and is unstable, so it suits first steps better than irreversible ones. Together they favour beginnings, agreements, launches and anything you want to endure.",
         ],
         list: [
-          "Establish (建) — openings, first days, foundations; avoid digging and demolition",
+          "Establish (建) — first days and new ventures; unstable, so avoid digging, demolition and moving house",
           "Full (滿) — abundance, feasts, stocking up, warehousing; poor for medical procedures",
           "Completion (成) — completions, signatures, moving in, marriage; broadly safe",
           "Open (開) — new ventures, travel, study, applications; avoid burials",

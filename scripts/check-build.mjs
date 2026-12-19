@@ -146,6 +146,10 @@ if (precache.length < 5) fail("sw.js: precache list is empty");
 for (const file of precache) {
   if (!existsSync(`${dir}/${file}`)) fail(`sw.js: precaches a missing file: ${file}`);
 }
+for (const page of pages) {
+  const file = page ? `${page}/index.html` : "index.html";
+  if (!precache.includes(file)) fail(`sw.js: page not precached: ${file}`);
+}
 
 finish();
 

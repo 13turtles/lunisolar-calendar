@@ -10,6 +10,9 @@ updates:
       # typescript-eslint does not support TypeScript 7 yet; revisit when it does.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # The runtime is Node 22 (see .nvmrc), so keep the type definitions on 22 too.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
