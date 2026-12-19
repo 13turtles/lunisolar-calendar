@@ -1,11 +1,29 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { SOLAR_TERMS } from "@/lib/fengshui";
+import { solarTermCalendar } from "@/lib/fengshui";
+import { useToday } from "@/hooks/use-today";
 import { ARTICLES } from "@/lib/articles";
+
+const monthNames = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 const FILTERS = ["All", "Basics", "Room Guides", "Solar Terms"] as const;
 
 export function KnowledgeHub() {
+  const year = useToday().getFullYear();
+  const terms = solarTermCalendar(year);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const shown = filter === "All" ? ARTICLES : ARTICLES.filter((a) => a.category === filter);
 
@@ -74,13 +92,13 @@ export function KnowledgeHub() {
         <p className="label-caps text-gold">The 24 Solar Terms · 二十四節氣</p>
         <h3 className="mt-1 font-display text-2xl">The year's energetic checkpoints</h3>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {SOLAR_TERMS.map((t) => (
+          {terms.map((t) => (
             <div key={t.name} className="rounded-lg bg-secondary/60 px-3 py-2">
               <p className="text-sm font-semibold">
                 <span className="text-gold">{t.cn}</span> {t.name}
               </p>
               <p className="text-xs text-muted-foreground">
-                {t.label} · {t.month}/{t.day}
+                {t.label} · {monthNames[t.month - 1]} {t.day}
               </p>
             </div>
           ))}

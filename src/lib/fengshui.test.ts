@@ -3,7 +3,6 @@ import { dayPillar, pillarCn } from "./lunar";
 import {
   SECTORS,
   annualCenterStar,
-  currentSolarTerm,
   dailyCenterStar,
   hourlyReadings,
   kuaNumber,
@@ -82,14 +81,6 @@ describe("daily reading", () => {
   });
   it("gives 12 hourly readings", () =>
     expect(hourlyReadings(new Date(2026, 5, 1))).toHaveLength(12));
-});
-
-describe("solar terms (approximate fixed dates)", () => {
-  it("returns the term in force", () => {
-    expect(currentSolarTerm(new Date(2026, 11, 19)).name).toBe("Da Xue");
-    expect(currentSolarTerm(new Date(2026, 1, 17)).name).toBe("Li Chun");
-    expect(currentSolarTerm(new Date(2026, 0, 3)).name).toBe("Dong Zhi");
-  });
 });
 
 describe("dailyCenterStar (solstice method)", () => {

@@ -15,6 +15,7 @@ import {
   yearPillar,
   type Pillar,
 } from "./lunar";
+import { solarTermsOfYear, termOnOrBefore } from "./solar";
 
 /* ------------------------------------------------------------------ */
 /* Day Officer (建除十二神) — the classical Tong Shu activity system    */
@@ -650,40 +651,48 @@ export function solarYearOf(date: Date) {
 /* 24 Solar Terms (approximate Gregorian dates)                        */
 /* ------------------------------------------------------------------ */
 
+/** Names of the 24 solar terms in traditional order (from Li Chun). `index` matches `solarTermsOfYear`. */
 export const SOLAR_TERMS = [
-  { name: "Li Chun", cn: "立春", label: "Start of Spring", month: 2, day: 4 },
-  { name: "Yu Shui", cn: "雨水", label: "Rain Water", month: 2, day: 19 },
-  { name: "Jing Zhe", cn: "驚蟄", label: "Awakening of Insects", month: 3, day: 6 },
-  { name: "Chun Fen", cn: "春分", label: "Spring Equinox", month: 3, day: 21 },
-  { name: "Qing Ming", cn: "清明", label: "Clear and Bright", month: 4, day: 5 },
-  { name: "Gu Yu", cn: "穀雨", label: "Grain Rain", month: 4, day: 20 },
-  { name: "Li Xia", cn: "立夏", label: "Start of Summer", month: 5, day: 6 },
-  { name: "Xiao Man", cn: "小滿", label: "Grain Full", month: 5, day: 21 },
-  { name: "Mang Zhong", cn: "芒種", label: "Grain in Ear", month: 6, day: 6 },
-  { name: "Xia Zhi", cn: "夏至", label: "Summer Solstice", month: 6, day: 21 },
-  { name: "Xiao Shu", cn: "小暑", label: "Minor Heat", month: 7, day: 7 },
-  { name: "Da Shu", cn: "大暑", label: "Major Heat", month: 7, day: 23 },
-  { name: "Li Qiu", cn: "立秋", label: "Start of Autumn", month: 8, day: 8 },
-  { name: "Chu Shu", cn: "處暑", label: "End of Heat", month: 8, day: 23 },
-  { name: "Bai Lu", cn: "白露", label: "White Dew", month: 9, day: 8 },
-  { name: "Qiu Fen", cn: "秋分", label: "Autumn Equinox", month: 9, day: 23 },
-  { name: "Han Lu", cn: "寒露", label: "Cold Dew", month: 10, day: 8 },
-  { name: "Shuang Jiang", cn: "霜降", label: "Frost Descends", month: 10, day: 23 },
-  { name: "Li Dong", cn: "立冬", label: "Start of Winter", month: 11, day: 7 },
-  { name: "Xiao Xue", cn: "小雪", label: "Minor Snow", month: 11, day: 22 },
-  { name: "Da Xue", cn: "大雪", label: "Major Snow", month: 12, day: 7 },
-  { name: "Dong Zhi", cn: "冬至", label: "Winter Solstice", month: 12, day: 22 },
-  { name: "Xiao Han", cn: "小寒", label: "Minor Cold", month: 1, day: 6 },
-  { name: "Da Han", cn: "大寒", label: "Major Cold", month: 1, day: 20 },
+  { name: "Li Chun", cn: "立春", label: "Start of Spring", index: 2 },
+  { name: "Yu Shui", cn: "雨水", label: "Rain Water", index: 3 },
+  { name: "Jing Zhe", cn: "驚蟄", label: "Awakening of Insects", index: 4 },
+  { name: "Chun Fen", cn: "春分", label: "Spring Equinox", index: 5 },
+  { name: "Qing Ming", cn: "清明", label: "Clear and Bright", index: 6 },
+  { name: "Gu Yu", cn: "穀雨", label: "Grain Rain", index: 7 },
+  { name: "Li Xia", cn: "立夏", label: "Start of Summer", index: 8 },
+  { name: "Xiao Man", cn: "小滿", label: "Grain Full", index: 9 },
+  { name: "Mang Zhong", cn: "芒種", label: "Grain in Ear", index: 10 },
+  { name: "Xia Zhi", cn: "夏至", label: "Summer Solstice", index: 11 },
+  { name: "Xiao Shu", cn: "小暑", label: "Minor Heat", index: 12 },
+  { name: "Da Shu", cn: "大暑", label: "Major Heat", index: 13 },
+  { name: "Li Qiu", cn: "立秋", label: "Start of Autumn", index: 14 },
+  { name: "Chu Shu", cn: "處暑", label: "End of Heat", index: 15 },
+  { name: "Bai Lu", cn: "白露", label: "White Dew", index: 16 },
+  { name: "Qiu Fen", cn: "秋分", label: "Autumn Equinox", index: 17 },
+  { name: "Han Lu", cn: "寒露", label: "Cold Dew", index: 18 },
+  { name: "Shuang Jiang", cn: "霜降", label: "Frost Descends", index: 19 },
+  { name: "Li Dong", cn: "立冬", label: "Start of Winter", index: 20 },
+  { name: "Xiao Xue", cn: "小雪", label: "Minor Snow", index: 21 },
+  { name: "Da Xue", cn: "大雪", label: "Major Snow", index: 22 },
+  { name: "Dong Zhi", cn: "冬至", label: "Winter Solstice", index: 23 },
+  { name: "Xiao Han", cn: "小寒", label: "Minor Cold", index: 0 },
+  { name: "Da Han", cn: "大寒", label: "Major Cold", index: 1 },
 ];
 
-export function currentSolarTerm(date: Date) {
-  const m = date.getMonth() + 1;
-  const d = date.getDate();
-  const sorted = [...SOLAR_TERMS].sort((a, b) => a.month * 100 + a.day - (b.month * 100 + b.day));
-  let current = sorted[sorted.length - 1]!;
-  for (const t of sorted) {
-    if (t.month * 100 + t.day <= m * 100 + d) current = t;
-  }
-  return current;
+export type NamedSolarTerm = (typeof SOLAR_TERMS)[number];
+
+/** The solar term in force on a date (exact term dates, China Standard Time). */
+export function currentSolarTerm(date: Date): NamedSolarTerm {
+  const t = termOnOrBefore(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  return SOLAR_TERMS.find((x) => x.index === t.index)!;
+}
+
+/** Exact dates of all 24 terms in a Gregorian year, ordered by date, with their names. */
+export function solarTermCalendar(year: number) {
+  return solarTermsOfYear(year).map((t) => ({
+    ...SOLAR_TERMS.find((x) => x.index === t.index)!,
+    month: t.month,
+    day: t.day,
+    instant: t.instant,
+  }));
 }

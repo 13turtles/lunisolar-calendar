@@ -3,6 +3,8 @@
  * Data table covers 1900–2100.
  */
 
+import { solarTermsOfYear, termOnOrBefore } from "./solar";
+
 const LUNAR_INFO = [
   0x04bd8, 0x04ae0, 0x0a570, 0x054d5, 0x0d260, 0x0d950, 0x16554, 0x056a0, 0x09ad0, 0x055d2, 0x04ae0,
   0x0a5b6, 0x0a4d0, 0x0d250, 0x1d255, 0x0b540, 0x0d6a0, 0x0ada2, 0x095b0, 0x14977, 0x04970, 0x0a4b0,
@@ -207,7 +209,6 @@ export function jdn(date: Date) {
 }
 
 /** Approximate solar-term start day of each solar month (Jie Qi boundaries). */
-const TERM_START = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
 
 export type Pillar = { stem: number; branch: number };
 
@@ -221,12 +222,14 @@ export function pillarElement(p: Pillar) {
   return `${STEM_POLARITY[p.stem % 2]} ${STEM_ELEMENT[p.stem]}`;
 }
 
-/** Solar year used by Chinese astrology (starts at Li Chun, ~Feb 4). */
+/** Solar year used by Chinese astrology (starts at Li Chun, ~3–5 Feb; computed exactly). */
 export function solarYear(date: Date) {
   const y = date.getFullYear();
-  const m = date.getMonth() + 1;
-  const d = date.getDate();
-  return m < 2 || (m === 2 && d < 4) ? y - 1 : y;
+  const liChun = solarTermsOfYear(y)[2]!;
+  const beforeLiChun =
+    date.getMonth() + 1 < liChun.month ||
+    (date.getMonth() + 1 === liChun.month && date.getDate() < liChun.day);
+  return beforeLiChun ? y - 1 : y;
 }
 
 export function yearPillar(date: Date): Pillar {
@@ -235,12 +238,12 @@ export function yearPillar(date: Date): Pillar {
   return { stem: idx % 10, branch: idx % 12 };
 }
 
-/** Solar month branch (Li Chun starts the Tiger month). */
+/** Solar month branch: set by the latest "jie" (节) term on or before the date. */
 export function monthBranch(date: Date) {
-  const m = date.getMonth() + 1;
-  const d = date.getDate();
-  const shifted = d >= (TERM_START[m - 1] ?? 6) ? m : m - 1;
-  return ((shifted % 12) + 12) % 12;
+  const term = termOnOrBefore(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  // Jie terms have even indices: Xiao Han (0) starts the Ox month (1), Li Chun (2) the Tiger month (2) …
+  const jie = term.index % 2 === 0 ? term.index : term.index - 1;
+  return (jie / 2 + 1) % 12;
 }
 
 export function monthPillar(date: Date): Pillar {
