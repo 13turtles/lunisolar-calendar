@@ -33,13 +33,30 @@ export function AlmanacWidget({
             </Heading>
             <p className="mt-2 text-sm text-primary-foreground/80">
               Lunar {r.lunar.monthLabel}, {r.lunar.dayLabel} · Year of the{" "}
-              {["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"][r.year.branch]}{" "}
+              {
+                [
+                  "Rat",
+                  "Ox",
+                  "Tiger",
+                  "Rabbit",
+                  "Dragon",
+                  "Snake",
+                  "Horse",
+                  "Goat",
+                  "Monkey",
+                  "Rooster",
+                  "Dog",
+                  "Pig",
+                ][r.year.branch]
+              }{" "}
               ({pillarCn(r.year)})
             </p>
           </div>
           <div className="shrink-0 rounded-lg border border-gold/50 bg-black/15 px-3 py-2 text-center">
             <p className="font-display text-2xl text-gold-soft sm:text-3xl">{r.pillarCn}</p>
-            <p className="label-caps mt-0.5 text-[0.55rem] text-primary-foreground/70">Day Pillar</p>
+            <p className="label-caps mt-0.5 text-[0.55rem] text-primary-foreground/70">
+              Day Pillar
+            </p>
           </div>
         </div>
 

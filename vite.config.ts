@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Deployed to GitHub Pages as a static single-page app.
 // BASE_PATH is "/<repo-name>/" on GitHub Pages (set in the workflow); "/" locally.
-const base = process.env.BASE_PATH ?? "/";
+const base = process.env["BASE_PATH"] ?? "/";
 
 export default defineConfig({
   base,

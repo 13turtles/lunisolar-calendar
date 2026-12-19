@@ -1,29 +1,29 @@
-# Welcome to your Lovable project
+# Xuan Kong Feng Shui Almanac
 
-This project was built with [Lovable](https://lovable.dev).
+A static website: daily Tong Shu almanac readings, an auspicious-day calendar, Kua number calculator,
+flying-star charts and a small knowledge hub. No accounts, no backend — everything is calculated in the browser.
 
-## Build with Lovable
+Built with TanStack Start (SPA mode), React, TypeScript and Tailwind CSS. Hosted on GitHub Pages.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Develop
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js 20+.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build      # static site in dist/client
 ```
 
-## Built with
+## Deploy
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Pushing to `main` builds and publishes the site via `.github/workflows/deploy.yml`
+(Settings → Pages → Source must be **GitHub Actions**).
+
+The workflow sets two build variables automatically:
+
+- `BASE_PATH` — `/<repo-name>/` (GitHub Pages project sites live in a sub-folder)
+- `VITE_SITE_URL` — public URL, used for canonical links, `sitemap.xml` and `robots.txt`
+
+Using a custom domain? Set `BASE_PATH: /` and `VITE_SITE_URL: https://your-domain` in the workflow.

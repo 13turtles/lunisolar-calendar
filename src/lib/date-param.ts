@@ -1,4 +1,8 @@
-export const SITE_URL = "https://daily-lunisolar-calendar.lovable.app";
+// Public URL of the deployed site (no trailing slash), used for canonical/OG links.
+// Set VITE_SITE_URL at build time (the GitHub Actions workflow does this).
+export const SITE_URL = (
+  import.meta.env["VITE_SITE_URL"] ?? "https://YOUR-USERNAME.github.io/lunisolar-calendar"
+).replace(/\/$/, "");
 
 /** Formats a Date as a local YYYY-MM-DD string. */
 export function formatDateParam(date: Date): string {

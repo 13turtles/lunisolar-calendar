@@ -58,8 +58,7 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
     return out;
   }, [cursor]);
 
-  const shift = (n: number) =>
-    setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + n, 1));
+  const shift = (n: number) => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + n, 1));
 
   const isToday = (d: Date) => d.toDateString() === today.toDateString();
 
@@ -103,7 +102,13 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
 
       <div className="grid grid-cols-7">
         {cells.map((d, i) => {
-          if (!d) return <div key={`e${i}`} className="min-h-16 border-b border-r border-border/60 sm:min-h-24" />;
+          if (!d)
+            return (
+              <div
+                key={`e${i}`}
+                className="min-h-16 border-b border-r border-border/60 sm:min-h-24"
+              />
+            );
           const r = readDay(d);
           const isActive = active ? active.toDateString() === d.toDateString() : false;
           return (

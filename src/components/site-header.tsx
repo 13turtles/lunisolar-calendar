@@ -12,7 +12,6 @@ const NAV = [
   { to: "/learn", label: "Learn", icon: GraduationCap },
 ] as const;
 
-
 const MOBILE_NAV = NAV.slice(0, 3);
 
 export function SiteHeader() {
@@ -47,7 +46,6 @@ export function SiteHeader() {
             ))}
           </nav>
           <ThemeToggle />
-
         </div>
       </div>
 

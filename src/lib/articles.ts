@@ -4,7 +4,6 @@ import { ARTICLES_EXTRA } from "./articles-extra";
 export type { Article, ArticleCategory, ArticleSection };
 
 const CORE_ARTICLES: Article[] = [
-
   {
     slug: "five-elements-cycles",
     title: "The Five Elements and How They Cycle",
@@ -387,8 +386,7 @@ const CORE_ARTICLES: Article[] = [
       "Relocate the #5 and #2 cures on this date",
       "Set intentions in your growth (Fu Wei) direction",
     ],
-    promise:
-      "Know exactly when the Feng Shui year changes and what to move on the day it does.",
+    promise: "Know exactly when the Feng Shui year changes and what to move on the day it does.",
     intro:
       "Li Chun, the beginning of spring, falls around 4 February and marks the true start of the Feng Shui year. Annual Flying Stars, the year's animal and the annual afflictions all change here — not at Chinese New Year, which is a lunar festival on a different clock.",
     sections: [
@@ -546,4 +544,3 @@ export const ARTICLES: Article[] = [...CORE_ARTICLES, ...ARTICLES_EXTRA];
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
 }
-

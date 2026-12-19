@@ -9,10 +9,11 @@ import {
   Sun,
 } from "lucide-react";
 import { BaguaMark } from "@/components/bagua-mark";
+import { SITE_URL } from "@/lib/date-param";
 import { currentSolarTerm, readDay } from "@/lib/fengshui";
 import { pillarCn, solarYear } from "@/lib/lunar";
 
-const URL = "https://daily-lunisolar-calendar.lovable.app/";
+const URL = `${SITE_URL}/`;
 const TITLE = "Xuan Kong — Chinese Almanac & Feng Shui Companion";
 const DESC =
   "Know when to act and where to sit: today's Tong Shu snapshot, a shareable auspicious-day calendar, your Kua directions, live flying star charts and practice guides in one place.";
@@ -63,7 +64,12 @@ export const Route = createFileRoute("/")({
           name: "Sections of the Xuan Kong almanac",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Today's almanac", url: `${URL}today` },
-            { "@type": "ListItem", position: 2, name: "Interactive calendar", url: `${URL}calendar` },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Interactive calendar",
+              url: `${URL}calendar`,
+            },
             { "@type": "ListItem", position: 3, name: "Kua calculator", url: `${URL}kua` },
             { "@type": "ListItem", position: 4, name: "Flying stars", url: `${URL}flying-stars` },
             { "@type": "ListItem", position: 5, name: "Practices & knowledge", url: `${URL}learn` },
@@ -213,7 +219,8 @@ function Home() {
               <span className="label-caps text-[0.6rem] text-gold">{s.cn}</span>
               <span className="text-sm text-muted-foreground">{s.copy}</span>
               <span className="label-caps mt-auto inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar">
-                Open <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                Open{" "}
+                <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
           ))}

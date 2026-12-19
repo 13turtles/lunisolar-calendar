@@ -60,8 +60,8 @@ export function KuaCalculator() {
         <p className="label-caps text-gold">Kua Calculator · 卦數</p>
         <h2 className="mt-1 font-display text-2xl">Find your personal directions</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Your Kua (Gua) number comes from your birth year in the Chinese solar calendar and
-          reveals four supportive and four draining compass directions.
+          Your Kua (Gua) number comes from your birth year in the Chinese solar calendar and reveals
+          four supportive and four draining compass directions.
         </p>
 
         <label className="label-caps mt-6 block text-muted-foreground" htmlFor="birth-year">
@@ -196,9 +196,7 @@ export function KuaCalculator() {
                   >
                     <div
                       className={`w-20 rounded-lg border px-2 py-1.5 text-center ${
-                        isGood
-                          ? "border-jade/50 bg-jade/10"
-                          : "border-cinnabar/40 bg-cinnabar/5"
+                        isGood ? "border-jade/50 bg-jade/10" : "border-cinnabar/40 bg-cinnabar/5"
                       }`}
                     >
                       <p className="text-sm font-bold">{d}</p>

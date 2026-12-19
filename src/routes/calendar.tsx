@@ -31,7 +31,9 @@ export const Route = createFileRoute("/calendar")({
         { name: "description", content: description },
         {
           property: "og:title",
-          content: focused ? `Feng Shui month around ${focused.pretty}` : "A month of Feng Shui days",
+          content: focused
+            ? `Feng Shui month around ${focused.pretty}`
+            : "A month of Feng Shui days",
         },
         {
           property: "og:description",
@@ -43,7 +45,9 @@ export const Route = createFileRoute("/calendar")({
         { property: "og:type", content: "website" },
         {
           name: "twitter:title",
-          content: focused ? `Feng Shui month around ${focused.pretty}` : "A month of Feng Shui days",
+          content: focused
+            ? `Feng Shui month around ${focused.pretty}`
+            : "A month of Feng Shui days",
         },
         {
           name: "twitter:description",

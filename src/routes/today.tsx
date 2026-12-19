@@ -92,7 +92,12 @@ export const Route = createFileRoute("/today")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Daily almanac", item: `${SITE_URL}/today` },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Daily almanac",
+                item: `${SITE_URL}/today`,
+              },
               { "@type": "ListItem", position: 3, name: loaderData.pretty, item: url },
             ],
           }),

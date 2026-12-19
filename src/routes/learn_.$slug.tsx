@@ -83,9 +83,7 @@ function ArticlePage() {
         </div>
         <h1 className="mt-2 font-display text-4xl leading-tight">{article.title}</h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{article.intro}</p>
-        <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">
-          {article.read} read
-        </p>
+        <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">{article.read} read</p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">

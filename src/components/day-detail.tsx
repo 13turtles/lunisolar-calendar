@@ -2,7 +2,6 @@ import { Clock, ShieldAlert, Sparkles } from "lucide-react";
 import { hourlyReadings, readDay } from "@/lib/fengshui";
 import { RemedyChecklist } from "@/components/remedy-checklist";
 
-
 const RANK_COPY = {
   auspicious: { label: "Highly Auspicious", cls: "bg-jade-grad text-accent-foreground" },
   neutral: { label: "Neutral Day", cls: "bg-secondary text-secondary-foreground" },
@@ -32,9 +31,8 @@ export function DayDetail({ date }: { date: Date }) {
             })}
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            {reading.pillarLabel} Day{" "}
-            <span className="text-gold">({reading.pillarCn})</span> · {reading.pillarElement} ·
-            Clashes with {reading.clash}
+            {reading.pillarLabel} Day <span className="text-gold">({reading.pillarCn})</span> ·{" "}
+            {reading.pillarElement} · Clashes with {reading.clash}
           </p>
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${rank.cls}`}>
@@ -111,7 +109,8 @@ export function DayDetail({ date }: { date: Date }) {
 
       <div className="rounded-lg bg-secondary p-4">
         <p className="label-caps flex items-center gap-1.5 text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5 text-gold" /> Daily Flying Star · #{reading.dayStar.number}
+          <Sparkles className="h-3.5 w-3.5 text-gold" /> Daily Flying Star · #
+          {reading.dayStar.number}
         </p>
         <p className="mt-1.5 font-display text-lg">
           {reading.dayStar.name} <span className="text-gold">{reading.dayStar.cn}</span>
@@ -127,4 +126,3 @@ export function DayDetail({ date }: { date: Date }) {
     </div>
   );
 }
-

@@ -61,7 +61,6 @@ export const Route = createFileRoute("/learn")({
   component: LearnPage,
 });
 
-
 function LearnPage() {
   return (
     <div className="space-y-6">

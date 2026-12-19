@@ -10,7 +10,15 @@ export function BaguaMark({ className = "h-8 w-8" }: { className?: string }) {
         strokeWidth="1.4"
         opacity="0.55"
       />
-      <circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+      <circle
+        cx="24"
+        cy="24"
+        r="15.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        opacity="0.3"
+      />
       <path
         d="M24 8.5a7.75 7.75 0 0 0 0 15.5 7.75 7.75 0 0 1 0 15.5 15.5 15.5 0 0 0 0-31Z"
         fill="currentColor"

@@ -423,8 +423,7 @@ export const ARTICLES_EXTRA: Article[] = [
     title: "Children's Rooms: Rest, Study and Room to Grow",
     category: "Room Guides",
     cn: "兒童房",
-    excerpt:
-      "One room has to do two opposite jobs. Zoning it properly is what makes both work.",
+    excerpt: "One room has to do two opposite jobs. Zoning it properly is what makes both work.",
     read: "6 min",
     points: [
       "Separate the sleep zone from the study zone, even in a small room",
@@ -617,10 +616,8 @@ export const ARTICLES_EXTRA: Article[] = [
           "Favour bedrooms and the main door if time is short",
         ],
       },
-
     ],
     takeaway:
       "Set reminders at the twelve major solar terms and review the monthly stars within a few days of each turn.",
   },
 ];
-
