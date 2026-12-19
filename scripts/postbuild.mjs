@@ -117,7 +117,7 @@ const swPath = `${dir}/sw.js`;
 writeFileSync(
   swPath,
   readFileSync(swPath, "utf8")
-    .replace("__PRECACHE__", JSON.stringify(precache))
-    .replace("__BUILD__", build),
+    .replace("const PRECACHE = __PRECACHE__;", `const PRECACHE = ${JSON.stringify(precache)};`)
+    .replace("xuan-kong-__BUILD__", `xuan-kong-${build}`),
 );
 console.log(`postbuild: service worker ${build}, ${precache.length} files precached`);

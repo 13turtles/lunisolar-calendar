@@ -67,6 +67,7 @@ npm install
 npm run dev        # dev server with hot reload (http://localhost:5173)
 npm test           # unit tests for the calendar maths
 npm run lint       # ESLint + Prettier check
+npm run build && npm run check:build   # build, then verify pages, metadata, sitemap and service worker
 npm run build      # static site in dist/client
 npm run preview    # serve the production build locally
 ```
@@ -147,7 +148,7 @@ node scripts/generate-icons.mjs
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run `npm run lint`, `npx tsc --noEmit` and `npm test` first.
+Issues and pull requests are welcome. Please run `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build && npm run check:build` first.
 Changes to the calendar maths should come with a test that cites an independent source.
 
 ## Acknowledgements
