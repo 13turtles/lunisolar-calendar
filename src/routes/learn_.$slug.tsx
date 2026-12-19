@@ -1,0 +1,162 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ARTICLES, getArticle, type Article } from "@/lib/articles";
+import { SITE_URL } from "@/lib/date-param";
+
+export const Route = createFileRoute("/learn_/$slug")({
+  loader: ({ params }) => {
+    const article = getArticle(params.slug);
+    if (!article) throw notFound();
+    return { article };
+  },
+
+  head: ({ loaderData }) => {
+    const article = loaderData?.article;
+    if (!article) return {};
+    const url = `${SITE_URL}/learn/${article.slug}`;
+    return {
+      meta: [
+        { title: `${article.title} — Feng Shui Practice` },
+        { name: "description", content: article.excerpt },
+        { property: "og:title", content: article.title },
+        { property: "og:description", content: article.promise },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: `${article.cn} · ${article.title}` },
+        { name: "twitter:description", content: article.promise },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: article.title,
+            description: article.excerpt,
+            articleSection: article.category,
+            url,
+            inLanguage: "en",
+            mainEntityOfPage: { "@type": "WebPage", "@id": url },
+            about: { "@type": "Thing", name: "Feng Shui" },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Learn", item: `${SITE_URL}/learn` },
+              { "@type": "ListItem", position: 3, name: article.title, item: url },
+            ],
+          }),
+        },
+      ],
+    };
+  },
+
+  component: ArticlePage,
+});
+
+function ArticlePage() {
+  const { article } = Route.useLoaderData() as { article: Article };
+  const related = ARTICLES.filter(
+    (a) => a.slug !== article.slug && a.category === article.category,
+  ).slice(0, 3);
+
+  return (
+    <article className="space-y-8">
+      <nav className="label-caps text-[0.6rem] text-muted-foreground">
+        <Link to="/learn" className="hover:text-gold">
+          Learn
+        </Link>
+        <span className="px-2 text-gold">/</span>
+        <span>{article.category}</span>
+      </nav>
+
+      <header className="surface-scroll rounded-xl p-6 sm:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <p className="label-caps text-cinnabar">{article.category}</p>
+          <span className="font-display text-4xl text-gold/70">{article.cn}</span>
+        </div>
+        <h1 className="mt-2 font-display text-4xl leading-tight">{article.title}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{article.intro}</p>
+        <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">
+          {article.read} read
+        </p>
+      </header>
+
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="space-y-8">
+          {article.sections.map((section) => (
+            <section key={section.heading} className="space-y-3">
+              <h2 className="font-display text-2xl leading-tight">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p key={p} className="text-sm leading-relaxed text-foreground/85">
+                  {p}
+                </p>
+              ))}
+              {section.list ? (
+                <ul className="space-y-2 rounded-xl bg-secondary/60 p-4">
+                  {section.list.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-foreground/85">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-jade-soft" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ))}
+
+          <section className="surface-scroll rounded-xl p-5">
+            <p className="label-caps text-gold">In one line</p>
+            <p className="mt-2 font-display text-xl leading-snug">{article.takeaway}</p>
+          </section>
+        </div>
+
+        <aside className="space-y-6">
+          <div className="surface-scroll rounded-xl p-5">
+            <p className="label-caps text-gold">Key points</p>
+            <ul className="mt-3 space-y-2">
+              {article.points.map((p) => (
+                <li key={p} className="flex items-start gap-2 text-xs text-foreground/80">
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cinnabar" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {related.length > 0 ? (
+            <div className="surface-scroll rounded-xl p-5">
+              <p className="label-caps text-gold">More in {article.category}</p>
+              <ul className="mt-3 space-y-3">
+                {related.map((r) => (
+                  <li key={r.slug}>
+                    <Link
+                      to="/learn/$slug"
+                      params={{ slug: r.slug }}
+                      className="text-sm font-semibold leading-snug hover:text-gold"
+                    >
+                      {r.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          <Link
+            to="/learn"
+            className="block rounded-xl border border-border px-4 py-3 text-center text-xs font-semibold hover:border-gold/60"
+          >
+            ← All practices
+          </Link>
+        </aside>
+      </div>
+    </article>
+  );
+}

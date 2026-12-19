@@ -1,0 +1,152 @@
+import { useMemo, useState } from "react";
+import { Sparkles } from "lucide-react";
+import {
+  SECTORS,
+  STARS,
+  annualCenterStar,
+  monthlyCenterStar,
+  starGrid,
+  type Sector,
+} from "@/lib/fengshui";
+import { solarYear } from "@/lib/lunar";
+
+const NATURE = {
+  auspicious: {
+    cell: "border-jade/45 bg-jade/8 hover:bg-jade/15",
+    text: "text-jade-soft",
+    label: "Auspicious",
+  },
+  neutral: { cell: "border-border bg-secondary/50", text: "text-gold", label: "Neutral" },
+  inauspicious: {
+    cell: "border-cinnabar/40 bg-cinnabar/8 hover:bg-cinnabar/15",
+    text: "text-cinnabar",
+    label: "Afflicted",
+  },
+} as const;
+
+export function FlyingStarGrid() {
+  const today = useMemo(() => new Date(), []);
+  const [mode, setMode] = useState<"annual" | "monthly">("annual");
+  const [active, setActive] = useState<string>("C");
+
+  const year = solarYear(today);
+  const center = mode === "annual" ? annualCenterStar(year) : monthlyCenterStar(today);
+  const grid = starGrid(center);
+  const current = grid.find((g) => g.sector.key === active) ?? grid[4]!;
+  const star = STARS[current.star]!;
+  const nature = NATURE[star.nature];
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+      <div className="surface-scroll rounded-xl p-5 sm:p-6">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+          <div className="min-w-0">
+            <p className="label-caps text-gold">Lo Shu Square · 洛書</p>
+            <h2 className="font-display text-2xl leading-tight">
+              {mode === "annual" ? `${year} Annual Stars` : "This Month's Stars"}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Centre star #{center} · {STARS[center]?.name}
+            </p>
+          </div>
+          <div className="flex shrink-0 rounded-full border border-border p-1">
+            {(["annual", "monthly"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition-colors ${
+                  mode === m ? "bg-imperial text-primary-foreground" : "text-muted-foreground"
+                }`}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+          {grid.map(({ sector, star: n }) => {
+            const info = STARS[n]!;
+            const tone = NATURE[info.nature];
+            const isActive = sector.key === active;
+            return (
+              <button
+                key={sector.key}
+                type="button"
+                onClick={() => setActive(sector.key)}
+                className={`rounded-lg border p-2.5 text-left transition-all sm:p-4 ${tone.cell} ${
+                  isActive ? "ring-2 ring-gold" : ""
+                }`}
+              >
+                <div className="flex items-start justify-between gap-1">
+                  <span className="label-caps text-[0.55rem] text-muted-foreground">
+                    {sector.key}
+                  </span>
+                  <span className="font-display text-base text-muted-foreground">{sector.cn}</span>
+                </div>
+                <p className={`mt-1 font-display text-3xl leading-none sm:text-4xl ${tone.text}`}>
+                  {n}
+                </p>
+                <p className="mt-1 truncate text-[0.65rem] font-medium text-foreground/75">
+                  {info.element} · {tone.label}
+                </p>
+                <p className="hidden truncate text-[0.65rem] text-muted-foreground sm:block">
+                  {sector.lifeArea}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-4 text-xs text-muted-foreground">
+          Orient the grid with South at the top, as in classical Chinese cartography. Tap a sector
+          for its life area, active star and remedy.
+        </p>
+      </div>
+
+      <aside className="surface-scroll h-fit rounded-xl p-5 sm:p-6">
+        <SectorDetail sector={current.sector} starNumber={current.star} />
+      </aside>
+    </div>
+  );
+}
+
+function SectorDetail({ sector, starNumber }: { sector: Sector; starNumber: number }) {
+  const star = STARS[starNumber]!;
+  const tone = NATURE[star.nature];
+  return (
+    <div>
+      <p className="label-caps text-gold">
+        {sector.direction} · {sector.cn}
+      </p>
+      <h3 className="mt-1 font-display text-2xl leading-tight">{sector.lifeArea}</h3>
+      <p className="text-sm text-muted-foreground">Sector element: {sector.element}</p>
+
+      <div className={`mt-5 rounded-lg border p-4 ${tone.cell}`}>
+        <p className="label-caps flex items-center gap-1.5 text-muted-foreground">
+          <Sparkles className="h-3.5 w-3.5 text-gold" /> Active star
+        </p>
+        <p className={`mt-1 font-display text-2xl ${tone.text}`}>
+          #{star.number} {star.name}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {star.cn} · {star.element} · {tone.label}
+        </p>
+        <p className="mt-2.5 text-sm">{star.meaning}</p>
+      </div>
+
+      <div className="mt-4 rounded-lg bg-secondary p-4">
+        <p className="label-caps text-jade-soft">Cure / Enhancer</p>
+        <p className="mt-1.5 text-sm">{star.cure}</p>
+      </div>
+
+      <div className="mt-4 space-y-1.5 text-xs text-muted-foreground">
+        {SECTORS.map((s) => (
+          <p key={s.key}>
+            <span className="font-semibold text-foreground/80">{s.key}</span> — {s.lifeArea}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}

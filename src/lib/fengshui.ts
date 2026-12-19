@@ -1,0 +1,483 @@
+import {
+  BRANCHES_CN,
+  HOUR_RANGES,
+  ZODIAC,
+  clashBranch,
+  dayPillar,
+  monthBranch,
+  monthPillar,
+  pillarCn,
+  pillarElement,
+  pillarLabel,
+  solarYear,
+  toLunar,
+  yearPillar,
+  type Pillar,
+} from "./lunar";
+
+/* ------------------------------------------------------------------ */
+/* Day Officer (建除十二神) — the classical Tong Shu activity system    */
+/* ------------------------------------------------------------------ */
+
+export type DayOfficer = {
+  name: string;
+  cn: string;
+  meaning: string;
+  rank: "auspicious" | "neutral" | "caution";
+  good: string[];
+  bad: string[];
+};
+
+const OFFICERS: DayOfficer[] = [
+  {
+    name: "Establish",
+    cn: "建",
+    meaning: "Beginnings and momentum. Energy rises but is unstable.",
+    rank: "neutral",
+    good: ["Starting a new venture", "Travel", "Seeking mentors", "Praying for blessings"],
+    bad: ["Groundbreaking", "Digging wells", "Moving house", "Major surgery"],
+  },
+  {
+    name: "Remove",
+    cn: "除",
+    meaning: "Clearing away stagnant chi and obstacles.",
+    rank: "auspicious",
+    good: ["Deep cleaning", "Space clearing", "Medical treatment", "Settling debts"],
+    bad: ["Weddings", "Signing long-term leases", "Opening a business"],
+  },
+  {
+    name: "Full",
+    cn: "满",
+    meaning: "Abundance at its peak. Excess must be channelled.",
+    rank: "auspicious",
+    good: ["Signing contracts", "Banquets and celebrations", "Storing wealth", "Travel"],
+    bad: ["Litigation", "Taking medicine", "Funerals"],
+  },
+  {
+    name: "Balance",
+    cn: "平",
+    meaning: "Level, even chi. Steady but unremarkable.",
+    rank: "neutral",
+    good: ["Paving and flooring", "Routine maintenance", "Negotiation", "Planting"],
+    bad: ["Groundbreaking", "Ambitious launches", "Speculation"],
+  },
+  {
+    name: "Stable",
+    cn: "定",
+    meaning: "Anchored, fixed energy that locks intentions in.",
+    rank: "auspicious",
+    good: ["Weddings", "Moving in", "Installing furniture", "Long-term agreements"],
+    bad: ["Litigation", "Travel", "Changing direction"],
+  },
+  {
+    name: "Initiate",
+    cn: "执",
+    meaning: "Holding firm. Good for guarding what you have.",
+    rank: "neutral",
+    good: ["Hiring staff", "Acquiring assets", "Study and practice", "Catching up"],
+    bad: ["Moving house", "Opening a business", "Travel"],
+  },
+  {
+    name: "Destruction",
+    cn: "破",
+    meaning: "The clash day. Structures break down.",
+    rank: "caution",
+    good: ["Demolition", "Ending what no longer serves", "Removing old fixtures"],
+    bad: ["Weddings", "Contracts", "Opening a business", "Travel", "Renovation"],
+  },
+  {
+    name: "Danger",
+    cn: "危",
+    meaning: "Precarious chi. Restraint is the remedy.",
+    rank: "caution",
+    good: ["Quiet reflection", "Ritual offerings", "Reviewing plans"],
+    bad: ["Travel", "Water activities", "Climbing", "Risk-taking", "Signing deals"],
+  },
+  {
+    name: "Completion",
+    cn: "成",
+    meaning: "Things come to fruition. One of the finest days.",
+    rank: "auspicious",
+    good: ["Weddings", "Opening a business", "Renovation", "Travel", "Signing contracts"],
+    bad: ["Litigation", "Disputes", "Demolition"],
+  },
+  {
+    name: "Receive",
+    cn: "收",
+    meaning: "Gathering and harvesting inbound energy.",
+    rank: "auspicious",
+    good: ["Collecting payments", "Harvest", "Acquisitions", "Wealth activation"],
+    bad: ["Funerals", "Groundbreaking", "Giving things away"],
+  },
+  {
+    name: "Open",
+    cn: "开",
+    meaning: "Doors open. Bright, expansive chi.",
+    rank: "auspicious",
+    good: ["Opening a business", "Weddings", "Travel", "Interviews", "Renovation"],
+    bad: ["Funerals", "Groundbreaking", "Burials"],
+  },
+  {
+    name: "Close",
+    cn: "闭",
+    meaning: "Sealing and enclosing. Turn inward.",
+    rank: "caution",
+    good: ["Sealing walls", "Storing wealth", "Rest and recovery", "Meditation"],
+    bad: ["Weddings", "Travel", "Medical procedures", "Opening a business"],
+  },
+];
+
+export function dayOfficer(date: Date): DayOfficer {
+  const idx = (((dayPillar(date).branch - monthBranch(date)) % 12) + 12) % 12;
+  return OFFICERS[idx] ?? OFFICERS[0]!;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hourly timing                                                       */
+/* ------------------------------------------------------------------ */
+
+const SIX_HARMONY = [1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
+const SIX_HARM = [7, 6, 5, 4, 3, 2, 1, 0, 11, 10, 9, 8];
+
+export type HourReading = {
+  branch: number;
+  zodiac: string;
+  cn: string;
+  range: string;
+  quality: "auspicious" | "neutral" | "inauspicious";
+  note: string;
+};
+
+export function hourlyReadings(date: Date): HourReading[] {
+  const db = dayPillar(date).branch;
+  const clash = clashBranch(db);
+  const harmony = SIX_HARMONY[db] ?? -1;
+  const harm = SIX_HARM[db] ?? -1;
+  const trine = [(db + 4) % 12, (db + 8) % 12];
+
+  return Array.from({ length: 12 }, (_, b) => {
+    let quality: HourReading["quality"] = "neutral";
+    let note = "Steady chi — suitable for routine matters.";
+    if (b === clash) {
+      quality = "inauspicious";
+      note = "Direct clash with the day branch — avoid signing or launching.";
+    } else if (b === harm) {
+      quality = "inauspicious";
+      note = "Harm relationship — friction in negotiations and travel.";
+    } else if (b === harmony) {
+      quality = "auspicious";
+      note = "Six-harmony hour — excellent for agreements and meetings.";
+    } else if (trine.includes(b)) {
+      quality = "auspicious";
+      note = "Three-harmony hour — supportive for wealth and partnership.";
+    } else if (b === db) {
+      quality = "auspicious";
+      note = "Self-hour — strong personal energy, good for initiating.";
+    }
+    return {
+      branch: b,
+      zodiac: ZODIAC[b] ?? "",
+      cn: BRANCHES_CN[b] ?? "",
+      range: HOUR_RANGES[b] ?? "",
+      quality,
+      note,
+    };
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Flying Stars (Xuan Kong)                                            */
+/* ------------------------------------------------------------------ */
+
+export type Sector = {
+  key: string;
+  direction: string;
+  cn: string;
+  lifeArea: string;
+  element: string;
+  base: number;
+  row: number;
+  col: number;
+};
+
+export const SECTORS: Sector[] = [
+  { key: "SE", direction: "Southeast", cn: "巽", lifeArea: "Wealth & Abundance", element: "Wood", base: 4, row: 0, col: 0 },
+  { key: "S", direction: "South", cn: "離", lifeArea: "Fame & Reputation", element: "Fire", base: 9, row: 0, col: 1 },
+  { key: "SW", direction: "Southwest", cn: "坤", lifeArea: "Love & Marriage", element: "Earth", base: 2, row: 0, col: 2 },
+  { key: "E", direction: "East", cn: "震", lifeArea: "Family & Health", element: "Wood", base: 3, row: 1, col: 0 },
+  { key: "C", direction: "Center", cn: "中", lifeArea: "Overall Wellbeing", element: "Earth", base: 5, row: 1, col: 1 },
+  { key: "W", direction: "West", cn: "兌", lifeArea: "Children & Creativity", element: "Metal", base: 7, row: 1, col: 2 },
+  { key: "NE", direction: "Northeast", cn: "艮", lifeArea: "Knowledge & Study", element: "Earth", base: 8, row: 2, col: 0 },
+  { key: "N", direction: "North", cn: "坎", lifeArea: "Career & Path", element: "Water", base: 1, row: 2, col: 1 },
+  { key: "NW", direction: "Northwest", cn: "乾", lifeArea: "Mentors & Travel", element: "Metal", base: 6, row: 2, col: 2 },
+];
+
+export type StarInfo = {
+  number: number;
+  name: string;
+  cn: string;
+  element: string;
+  nature: "auspicious" | "neutral" | "inauspicious";
+  meaning: string;
+  cure: string;
+};
+
+export const STARS: Record<number, StarInfo> = {
+  1: {
+    number: 1,
+    name: "White Water Star",
+    cn: "一白貪狼",
+    element: "Water",
+    nature: "auspicious",
+    meaning: "Scholarly triumph, fresh opportunity and career advancement.",
+    cure: "Enhance with a small water feature or metal accents; keep the area clean and lit.",
+  },
+  2: {
+    number: 2,
+    name: "Black Illness Star",
+    cn: "二黑巨門",
+    element: "Earth",
+    nature: "inauspicious",
+    meaning: "Health weakness, fatigue and chronic complaints.",
+    cure: "Place a Wu Lou (calabash) or 8 pieces of jade; avoid red and bright lights here.",
+  },
+  3: {
+    number: 3,
+    name: "Jade Quarrel Star",
+    cn: "三碧祿存",
+    element: "Wood",
+    nature: "inauspicious",
+    meaning: "Arguments, gossip, lawsuits and misunderstandings.",
+    cure: "Use fire energy — a red object or steady lamp. Remove water features and plants.",
+  },
+  4: {
+    number: 4,
+    name: "Green Literary Star",
+    cn: "四綠文曲",
+    element: "Wood",
+    nature: "auspicious",
+    meaning: "Learning, writing, romance and creative flow.",
+    cure: "Enhance with four healthy green plants or a bamboo brush holder for study.",
+  },
+  5: {
+    number: 5,
+    name: "Yellow Misfortune Star",
+    cn: "五黃廉貞",
+    element: "Earth",
+    nature: "inauspicious",
+    meaning: "The most volatile star — accidents, loss and obstruction.",
+    cure: "Place a salt-water cure or 5-element pagoda. Keep quiet: no renovation or noise.",
+  },
+  6: {
+    number: 6,
+    name: "White Heavenly Star",
+    cn: "六白武曲",
+    element: "Metal",
+    nature: "auspicious",
+    meaning: "Authority, unexpected help and windfalls from mentors.",
+    cure: "Activate with 6 metal coins or a brass bell; earth tones support it.",
+  },
+  7: {
+    number: 7,
+    name: "Red Robbery Star",
+    cn: "七赤破軍",
+    element: "Metal",
+    nature: "inauspicious",
+    meaning: "Betrayal, theft, deception and cashflow leaks.",
+    cure: "Use blue or black water elements; secure valuables and fix leaking taps.",
+  },
+  8: {
+    number: 8,
+    name: "White Wealth Star",
+    cn: "八白左輔",
+    element: "Earth",
+    nature: "auspicious",
+    meaning: "The prosperity star — income, property gains and stability.",
+    cure: "Activate with crystals, a moving water feature nearby, and frequent use of the space.",
+  },
+  9: {
+    number: 9,
+    name: "Purple Future Star",
+    cn: "九紫右弼",
+    element: "Fire",
+    nature: "auspicious",
+    meaning: "Celebration, recognition, multiplication of what is already there.",
+    cure: "Enhance with bright light and 9 fresh flowers; amplify only if the sector is positive.",
+  },
+};
+
+export function annualCenterStar(year: number) {
+  return ((((4 - (year - 2023) - 1) % 9) + 9) % 9) + 1;
+}
+
+export function monthlyCenterStar(date: Date) {
+  const yb = yearPillar(date).branch;
+  const start = [0, 6, 3, 9].includes(yb) ? 8 : [4, 10, 1, 7].includes(yb) ? 5 : 2;
+  const monthsFromTiger = (((monthBranch(date) - 2) % 12) + 12) % 12;
+  return ((((start - monthsFromTiger - 1) % 9) + 9) % 9) + 1;
+}
+
+export function starGrid(center: number) {
+  const offset = center - 5;
+  return SECTORS.map((s) => ({
+    sector: s,
+    star: ((((s.base - 1 + offset) % 9) + 9) % 9) + 1,
+  }));
+}
+
+export function dailyCenterStar(date: Date) {
+  const p = dayPillar(date);
+  const idx = (p.stem * 12 + p.branch) % 9;
+  return idx + 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Kua number                                                          */
+/* ------------------------------------------------------------------ */
+
+
+export const KUA_TABLE: Record<
+  number,
+  {
+    trigram: string;
+    cn: string;
+    element: string;
+    group: "East" | "West";
+    wealth: string;
+    health: string;
+    love: string;
+    growth: string;
+    harm: string;
+    fiveGhosts: string;
+    sixKillings: string;
+    totalLoss: string;
+  }
+> = {
+  1: { trigram: "Kan", cn: "坎", element: "Water", group: "East", wealth: "SE", health: "E", love: "S", growth: "N", harm: "W", fiveGhosts: "NE", sixKillings: "NW", totalLoss: "SW" },
+  2: { trigram: "Kun", cn: "坤", element: "Earth", group: "West", wealth: "NE", health: "W", love: "NW", growth: "SW", harm: "E", fiveGhosts: "SE", sixKillings: "S", totalLoss: "N" },
+  3: { trigram: "Zhen", cn: "震", element: "Wood", group: "East", wealth: "S", health: "N", love: "SE", growth: "E", harm: "SW", fiveGhosts: "NW", sixKillings: "NE", totalLoss: "W" },
+  4: { trigram: "Xun", cn: "巽", element: "Wood", group: "East", wealth: "N", health: "S", love: "E", growth: "SE", harm: "NW", fiveGhosts: "SW", sixKillings: "W", totalLoss: "NE" },
+  6: { trigram: "Qian", cn: "乾", element: "Metal", group: "West", wealth: "W", health: "NE", love: "SW", growth: "NW", harm: "SE", fiveGhosts: "E", sixKillings: "N", totalLoss: "S" },
+  7: { trigram: "Dui", cn: "兌", element: "Metal", group: "West", wealth: "NW", health: "SW", love: "NE", growth: "W", harm: "N", fiveGhosts: "S", sixKillings: "SE", totalLoss: "E" },
+  8: { trigram: "Gen", cn: "艮", element: "Earth", group: "West", wealth: "SW", health: "NW", love: "W", growth: "NE", harm: "S", fiveGhosts: "N", sixKillings: "E", totalLoss: "SE" },
+  9: { trigram: "Li", cn: "離", element: "Fire", group: "East", wealth: "E", health: "SE", love: "N", growth: "S", harm: "NE", fiveGhosts: "W", sixKillings: "SW", totalLoss: "NW" },
+};
+
+function digitRoot(y: number) {
+  let n = String(y)
+    .split("")
+    .reduce((a, c) => a + Number(c), 0);
+  while (n > 9) {
+    n = String(n)
+      .split("")
+      .reduce((a, c) => a + Number(c), 0);
+  }
+  return n;
+}
+
+export function kuaNumber(birthYear: number, gender: "male" | "female", bornBeforeLiChun = false) {
+  const y = bornBeforeLiChun ? birthYear - 1 : birthYear;
+  const root = digitRoot(y);
+  let kua: number;
+  if (gender === "male") {
+    kua = 10 - root;
+    if (kua === 10) kua = 1;
+    if (kua === 5) kua = 2;
+  } else {
+    kua = root + 5;
+    if (kua > 9) kua -= 9;
+    if (kua === 5) kua = 8;
+  }
+  if (kua === 0) kua = 9;
+  return kua;
+}
+
+export function zodiacOfYear(year: number) {
+  return ZODIAC[(((year - 4) % 12) + 12) % 12] ?? "";
+}
+
+/* ------------------------------------------------------------------ */
+/* Daily almanac assembly                                              */
+/* ------------------------------------------------------------------ */
+
+export type DayReading = {
+  date: Date;
+  lunar: ReturnType<typeof toLunar>;
+  year: Pillar;
+  month: Pillar;
+  day: Pillar;
+  zodiac: string;
+  clash: string;
+  officer: DayOfficer;
+  rank: "auspicious" | "neutral" | "caution";
+  dayStar: StarInfo;
+  pillarLabel: string;
+  pillarCn: string;
+  pillarElement: string;
+};
+
+export function readDay(date: Date): DayReading {
+  const dp = dayPillar(date);
+  const officer = dayOfficer(date);
+  return {
+    date,
+    lunar: toLunar(date),
+    year: yearPillar(date),
+    month: monthPillar(date),
+    day: dp,
+    zodiac: ZODIAC[dp.branch] ?? "",
+    clash: ZODIAC[clashBranch(dp.branch)] ?? "",
+    officer,
+    rank: officer.rank,
+    dayStar: STARS[dailyCenterStar(date)] ?? STARS[5]!,
+    pillarLabel: pillarLabel(dp),
+    pillarCn: pillarCn(dp),
+    pillarElement: pillarElement(dp),
+  };
+}
+
+export function solarYearOf(date: Date) {
+  return solarYear(date);
+}
+
+/* ------------------------------------------------------------------ */
+/* 24 Solar Terms (approximate Gregorian dates)                        */
+/* ------------------------------------------------------------------ */
+
+export const SOLAR_TERMS = [
+  { name: "Li Chun", cn: "立春", label: "Start of Spring", month: 2, day: 4 },
+  { name: "Yu Shui", cn: "雨水", label: "Rain Water", month: 2, day: 19 },
+  { name: "Jing Zhe", cn: "驚蟄", label: "Awakening of Insects", month: 3, day: 6 },
+  { name: "Chun Fen", cn: "春分", label: "Spring Equinox", month: 3, day: 21 },
+  { name: "Qing Ming", cn: "清明", label: "Clear and Bright", month: 4, day: 5 },
+  { name: "Gu Yu", cn: "穀雨", label: "Grain Rain", month: 4, day: 20 },
+  { name: "Li Xia", cn: "立夏", label: "Start of Summer", month: 5, day: 6 },
+  { name: "Xiao Man", cn: "小滿", label: "Grain Full", month: 5, day: 21 },
+  { name: "Mang Zhong", cn: "芒種", label: "Grain in Ear", month: 6, day: 6 },
+  { name: "Xia Zhi", cn: "夏至", label: "Summer Solstice", month: 6, day: 21 },
+  { name: "Xiao Shu", cn: "小暑", label: "Minor Heat", month: 7, day: 7 },
+  { name: "Da Shu", cn: "大暑", label: "Major Heat", month: 7, day: 23 },
+  { name: "Li Qiu", cn: "立秋", label: "Start of Autumn", month: 8, day: 8 },
+  { name: "Chu Shu", cn: "處暑", label: "End of Heat", month: 8, day: 23 },
+  { name: "Bai Lu", cn: "白露", label: "White Dew", month: 9, day: 8 },
+  { name: "Qiu Fen", cn: "秋分", label: "Autumn Equinox", month: 9, day: 23 },
+  { name: "Han Lu", cn: "寒露", label: "Cold Dew", month: 10, day: 8 },
+  { name: "Shuang Jiang", cn: "霜降", label: "Frost Descends", month: 10, day: 23 },
+  { name: "Li Dong", cn: "立冬", label: "Start of Winter", month: 11, day: 7 },
+  { name: "Xiao Xue", cn: "小雪", label: "Minor Snow", month: 11, day: 22 },
+  { name: "Da Xue", cn: "大雪", label: "Major Snow", month: 12, day: 7 },
+  { name: "Dong Zhi", cn: "冬至", label: "Winter Solstice", month: 12, day: 22 },
+  { name: "Xiao Han", cn: "小寒", label: "Minor Cold", month: 1, day: 6 },
+  { name: "Da Han", cn: "大寒", label: "Major Cold", month: 1, day: 20 },
+];
+
+export function currentSolarTerm(date: Date) {
+  const m = date.getMonth() + 1;
+  const d = date.getDate();
+  const sorted = [...SOLAR_TERMS].sort((a, b) => a.month * 100 + a.day - (b.month * 100 + b.day));
+  let current = sorted[sorted.length - 1]!;
+  for (const t of sorted) {
+    if (t.month * 100 + t.day <= m * 100 + d) current = t;
+  }
+  return current;
+}
