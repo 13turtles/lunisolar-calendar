@@ -1,6 +1,7 @@
 import type { Article, ArticleCategory, ArticleSection } from "./article-types";
 import { ARTICLES_EXTRA } from "./articles-extra.ts";
 import { ARTICLES_SEARCH } from "./articles-search.ts";
+import { ARTICLES_MORE } from "./articles-more";
 
 export type { Article, ArticleCategory, ArticleSection };
 
@@ -12,7 +13,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "五行",
     excerpt:
       "Wood feeds Fire, Fire makes Earth, Earth yields Metal, Metal holds Water, Water grows Wood — and each element also controls another.",
-    read: "6 min",
     points: [
       "Productive cycle for growth, controlling cycle for remedies",
       "Match element to shape, colour and material",
@@ -78,7 +78,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "八卦",
     excerpt:
       "Overlay the eight trigrams plus centre onto your home to see which physical rooms hold wealth, career, and relationship chi.",
-    read: "8 min",
     points: [
       "Align the map with a compass reading, not the front door alone",
       "Missing corners weaken that life area — extend with mirrors or light",
@@ -145,7 +144,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "氣",
     excerpt:
       "Chi should move like a slow river. Long corridors accelerate it; clutter stagnates it. Both are corrected with placement.",
-    read: "5 min",
     points: [
       "Break straight runs with rugs, plants or art",
       "Keep pathways at least 60cm wide",
@@ -201,7 +199,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "臥室",
     excerpt:
       "The command position, a solid headboard, and no mirror facing the bed do more for sleep than any cure you can buy.",
-    read: "7 min",
     points: [
       "See the door from bed without lying in line with it",
       "Balance both sides with matching nightstands",
@@ -263,7 +260,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "大門",
     excerpt:
       "Everything entering your household passes here. A bright, unobstructed, well-maintained entry sets the tone for every sector.",
-    read: "6 min",
     points: [
       "Door should open fully inward with no shoe pile behind it",
       "Avoid a direct sightline from door to back window",
@@ -319,7 +315,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "書桌",
     excerpt:
       "Sit in the command position with a solid wall behind you, facing one of your Kua's supportive directions.",
-    read: "5 min",
     points: [
       "Never sit with your back to a door or a window",
       "Keep the space directly in front of you open for opportunity",
@@ -381,7 +376,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "立春",
     excerpt:
       "The solar new year, not the lunar festival, is when annual flying stars shift. Update cures within the first fortnight.",
-    read: "4 min",
     points: [
       "Clear the whole home before the term begins",
       "Relocate the #5 and #2 cures on this date",
@@ -435,7 +429,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "冬至",
     excerpt:
       "Yin energy is at maximum. Conserve, restore and warm the North sector rather than launching anything new.",
-    read: "4 min",
     points: [
       "Favour warm lighting and root foods",
       "Avoid groundbreaking and travel where possible",
@@ -490,7 +483,6 @@ const CORE_ARTICLES: Article[] = [
     cn: "清明",
     excerpt:
       "The clear-and-bright terms are the traditional window for honouring ancestors and airing out stagnant Wood chi.",
-    read: "5 min",
     points: [
       "Wash windows and launder heavy textiles",
       "Repot and prune plants in the East and Southeast",
@@ -540,7 +532,12 @@ const CORE_ARTICLES: Article[] = [
   },
 ];
 
-export const ARTICLES: Article[] = [...CORE_ARTICLES, ...ARTICLES_EXTRA, ...ARTICLES_SEARCH];
+export const ARTICLES: Article[] = [
+  ...CORE_ARTICLES,
+  ...ARTICLES_EXTRA,
+  ...ARTICLES_SEARCH,
+  ...ARTICLES_MORE,
+];
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);

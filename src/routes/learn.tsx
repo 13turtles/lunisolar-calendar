@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { KnowledgeHub } from "@/components/knowledge-hub";
 import { SITE_URL } from "@/lib/date-param";
+import { ARTICLES } from "@/lib/articles";
 
 const URL = `${SITE_URL}/learn/`;
 const TITLE = "Feng Shui Practice Library — Elements, Rooms & Jie Qi";
 const DESC =
-  "Short, practical lessons on the five elements, the Bagua map and chi flow, plus bedroom and desk placement guides and what to change at each of the 24 solar terms.";
+  "Searchable, practical Feng Shui guides: the five elements, Bagua, flying stars and Kua numbers, room-by-room placement, choosing an auspicious date and what to change at each solar term.";
 
 export const Route = createFileRoute("/learn")({
   head: () => ({
@@ -37,9 +38,26 @@ export const Route = createFileRoute("/learn")({
           description: DESC,
           url: URL,
           inLanguage: "en",
+          isPartOf: {
+            "@type": "WebSite",
+            name: "Xuan Kong Feng Shui Almanac",
+            url: `${SITE_URL}/`,
+          },
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: ARTICLES.length,
+            itemListElement: ARTICLES.map((a, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: a.title,
+              url: `${URL}${a.slug}/`,
+            })),
+          },
           about: [
             { "@type": "Thing", name: "Feng Shui basics" },
+            { "@type": "Thing", name: "Flying stars and Kua numbers" },
             { "@type": "Thing", name: "Room placement guides" },
+            { "@type": "Thing", name: "Auspicious date selection" },
             { "@type": "Thing", name: "24 solar terms (Jie Qi)" },
           ],
         }),

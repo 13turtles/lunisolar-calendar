@@ -12,7 +12,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "遷",
     excerpt:
       "Which day officers suit moving in, which ones to avoid, and how your own zodiac animal changes the answer.",
-    read: "5 min",
     points: [
       "Stable is the day officer the almanac lists for moving in and installing furniture",
       "Establish and Initiate days list moving house as a day to avoid",
@@ -67,7 +66,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "婚",
     excerpt:
       "Stable, Completion and Open days are the ones the almanac lists for weddings. Remove, Destruction and Close are the ones to skip.",
-    read: "5 min",
     points: [
       "Stable, Completion and Open list weddings as a good activity",
       "Remove, Destruction and Close list weddings as a day to avoid",
@@ -122,7 +120,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "卦",
     excerpt:
       "The Kua number comes from your birth year in the solar calendar and your gender. The calculation takes four steps.",
-    read: "4 min",
     points: [
       "Use your solar birth year: before Li Chun (about 4 February) use the previous year",
       "Reduce the last two digits to a single digit",
@@ -178,7 +175,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "開",
     excerpt:
       "Completion and Open are the day officers that list opening a business. Remove, Initiate, Destruction and Close are the ones to skip.",
-    read: "5 min",
     points: [
       "Completion and Open list opening a business as a good activity",
       "Establish suits starting a new venture, but its energy is unstable",
@@ -234,7 +230,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "行",
     excerpt:
       "Establish, Full, Completion and Open list travel as good. Stable, Initiate, Destruction, Danger and Close are the days to avoid.",
-    read: "4 min",
     points: [
       "Establish, Full, Completion and Open list travel as a good activity",
       "Stable, Initiate, Destruction, Danger and Close list travel as a day to avoid",
@@ -287,7 +282,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "約",
     excerpt:
       "Full and Completion list signing contracts, and Stable suits long-term agreements. Remove, Destruction and Danger are the days to avoid.",
-    read: "4 min",
     points: [
       "Full and Completion list signing contracts as a good activity",
       "Stable suits long-term agreements",
@@ -347,7 +341,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "修",
     excerpt:
       "Completion and Open list renovation, while Destruction lists demolition. Several days list groundbreaking as one to avoid.",
-    read: "5 min",
     points: [
       "Completion and Open list renovation as a good activity",
       "Destruction lists demolition as good, but lists renovation as a day to avoid",
@@ -404,7 +397,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "沖",
     excerpt:
       "Each of the twelve animals clashes with exactly one other. Here is the full list, how often a clash day comes round, and how to use it.",
-    read: "4 min",
     points: [
       "Each animal has exactly one clash animal, six positions away on the wheel",
       "The day's animal repeats every twelve days, so a clash day returns every twelve days",
@@ -461,7 +453,6 @@ export const ARTICLES_SEARCH: Article[] = [
     cn: "節",
     excerpt:
       "The Chinese almanac changes year at Li Chun and month at a solar term, not at the new moon. Here is the list of twelve and why it matters.",
-    read: "5 min",
     points: [
       "The Feng Shui year starts at Li Chun, around 4 February, not at the lunar new year",
       "Each Feng Shui month starts at one of twelve major solar terms",
