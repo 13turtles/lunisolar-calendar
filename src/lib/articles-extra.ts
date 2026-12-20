@@ -12,7 +12,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "陰陽",
     excerpt:
       "Every room is a ratio of stillness to activity. Learn to diagnose which way a space leans and how to nudge it back.",
-    read: "5 min",
     points: [
       "Yin is dark, soft, low, quiet; yang is bright, hard, tall, loud",
       "Match the ratio to the room's job, not to a universal ideal",
@@ -65,7 +64,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "八宅",
     excerpt:
       "Sitting and facing are the two numbers every other calculation hangs on. Here is how to establish them without guessing.",
-    read: "7 min",
     points: [
       "Facing is the active, yang side; sitting is the solid side behind it",
       "Measure from outside, standing back from the whole building",
@@ -113,7 +111,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "十二建除",
     excerpt:
       "Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Completion, Receive, Open, Close — a working translation.",
-    read: "8 min",
     points: [
       "Officers cycle daily and set the tone of the day",
       "Match the activity to the officer, not the other way round",
@@ -178,7 +175,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "沖合",
     excerpt:
       "Why a broadly auspicious day can still go badly for you — and how the six clashes and six harmonies explain it.",
-    read: "6 min",
     points: [
       "Each animal has exactly one clash animal, six positions away",
       "Clash days are for low-stakes work, not decisions",
@@ -227,7 +223,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "灶位",
     excerpt:
       "The stove governs health and the family's ability to sustain itself. Its position matters more than the worktop it sits on.",
-    read: "6 min",
     points: [
       "Never place Fire directly beside or opposite Water",
       "The cook should not stand with their back to the door",
@@ -281,7 +276,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "衛浴",
     excerpt:
       "A bathroom cannot be moved, but its draining effect on a sector can be contained with three cheap habits.",
-    read: "5 min",
     points: [
       "Closed door, closed lid, covered drains",
       "Add Wood and Earth to absorb excess Water",
@@ -329,7 +323,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "客廳",
     excerpt:
       "Why a room full of good furniture can still feel unrestful, and how the seating triangle fixes it.",
-    read: "6 min",
     points: [
       "The main sofa wants a solid wall and a view of the entrance",
       "Arrange seats in a soft triangle, never in a straight line",
@@ -377,7 +370,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "玄關",
     excerpt:
       "Long corridors and stairs facing the front door move energy too fast. Four interruptions bring the pace back.",
-    read: "5 min",
     points: [
       "Straight, long runs accelerate chi past the rooms that need it",
       "Break the line with light, texture, art and a change of level",
@@ -424,7 +416,6 @@ export const ARTICLES_EXTRA: Article[] = [
     category: "Room Guides",
     cn: "兒童房",
     excerpt: "One room has to do two opposite jobs. Zoning it properly is what makes both work.",
-    read: "6 min",
     points: [
       "Separate the sleep zone from the study zone, even in a small room",
       "Bed in command position, back to a solid wall, away from the door line",
@@ -477,7 +468,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "立秋",
     excerpt:
       "Beginning of Autumn shifts the year's dominant phase to Metal. What to finish, gather and put away.",
-    read: "5 min",
     points: [
       "Metal season favours completion, editing and collection",
       "Support the West and Northwest with Metal and Earth",
@@ -525,7 +515,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "夏至",
     excerpt:
       "At the summer solstice yang tips over and begins to decline. How to use maximum Fire without being burnt by it.",
-    read: "5 min",
     points: [
       "Peak yang means peak visibility — and peak overreach",
       "Cool the South with Earth and Water rather than more Fire",
@@ -573,7 +562,6 @@ export const ARTICLES_EXTRA: Article[] = [
     cn: "節氣換月",
     excerpt:
       "The Feng Shui month does not begin on the first of the calendar month. It begins at a solar term — and that is when the monthly stars change.",
-    read: "6 min",
     points: [
       "Monthly stars change at the major solar term, not on the 1st",
       "Twelve major terms open the twelve Feng Shui months",

@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { solarTermCalendar } from "@/lib/fengshui";
 import { useToday } from "@/hooks/use-today";
 import { ARTICLES } from "@/lib/articles";
+import { readingTime, searchArticles } from "@/lib/article-utils";
 
 const monthNames = [
   "Jan",
@@ -25,10 +27,40 @@ export function KnowledgeHub() {
   const year = useToday().getFullYear();
   const terms = solarTermCalendar(year);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
-  const shown = filter === "All" ? ARTICLES : ARTICLES.filter((a) => a.category === filter);
+  const [query, setQuery] = useState("");
+  const shown = useMemo(() => {
+    const inTopic = filter === "All" ? ARTICLES : ARTICLES.filter((a) => a.category === filter);
+    return searchArticles(query, inTopic);
+  }, [filter, query]);
+  const searching = query.trim().length > 0;
 
   return (
     <div className="space-y-6">
+      <div className="relative max-w-md">
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search guides: kitchen, moving house, solstice…"
+          aria-label="Search guides"
+          className="w-full rounded-full border border-border bg-background py-2 pl-9 pr-9 text-sm placeholder:text-muted-foreground/70 focus:border-gold focus:outline-none"
+        />
+        {searching ? (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        ) : null}
+      </div>
+
       <div role="group" aria-label="Filter guides by topic" className="flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button
@@ -46,6 +78,23 @@ export function KnowledgeHub() {
           </button>
         ))}
       </div>
+
+      <p role="status" aria-live="polite" className="text-xs text-muted-foreground">
+        {shown.length === 0
+          ? `No guides match “${query.trim()}”${filter === "All" ? "" : ` in ${filter}`}.`
+          : searching
+            ? `${shown.length} ${shown.length === 1 ? "guide" : "guides"} found`
+            : `${shown.length} guides`}
+        {shown.length === 0 && filter !== "All" ? (
+          <button
+            type="button"
+            onClick={() => setFilter("All")}
+            className="ml-2 font-semibold text-gold-ink hover:underline"
+          >
+            Search all topics
+          </button>
+        ) : null}
+      </p>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((a) => (
@@ -76,7 +125,7 @@ export function KnowledgeHub() {
               ))}
             </ul>
             <div className="mt-auto flex items-center justify-between pt-4">
-              <p className="label-caps text-[0.6rem] text-muted-foreground">{a.read} read</p>
+              <p className="label-caps text-[0.6rem] text-muted-foreground">{readingTime(a)}</p>
               <Link
                 to="/learn/$slug"
                 params={{ slug: a.slug }}

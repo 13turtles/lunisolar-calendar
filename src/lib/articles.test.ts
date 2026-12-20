@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ARTICLES } from "./articles";
 import { ARTICLE_FAQ } from "./article-faq";
 import { kuaNumber } from "./fengshui";
+import { readingMinutes, readingTime, relatedArticles, searchArticles } from "./article-utils";
 
 describe("articles", () => {
   it("has unique slugs", () => {
@@ -19,5 +21,47 @@ describe("articles", () => {
     expect(kuaNumber(1985, "male")).toBe(6);
     expect(kuaNumber(1990, "female")).toBe(8);
     expect(kuaNumber(2005, "male")).toBe(4);
+  });
+});
+
+describe("article utilities", () => {
+  it("computes a reading time for every guide, between 1 and 15 minutes", () => {
+    for (const a of ARTICLES) {
+      const m = readingMinutes(a);
+      expect(m, a.slug).toBeGreaterThanOrEqual(1);
+      expect(m, a.slug).toBeLessThanOrEqual(15);
+    }
+    expect(readingTime(ARTICLES[0]!)).toMatch(/^\d+ min read$/);
+  });
+
+  it("returns every guide for an empty query", () => {
+    expect(searchArticles("  ", ARTICLES)).toHaveLength(ARTICLES.length);
+  });
+
+  it("finds guides by topic, with the best title match first", () => {
+    expect(searchArticles("kitchen", ARTICLES)[0]?.slug).toBe("kitchen-stove-and-nourishment");
+    expect(searchArticles("moving house", ARTICLES)[0]?.slug).toBe("auspicious-day-to-move-house");
+    expect(searchArticles("winter solstice", ARTICLES).map((a) => a.slug)).toContain(
+      "dong-zhi-winter-solstice",
+    );
+  });
+
+  it("requires every word to match and returns nothing for gibberish", () => {
+    expect(searchArticles("kitchen zzzqqq", ARTICLES)).toHaveLength(0);
+  });
+
+  it("suggests three related guides that exclude the guide itself", () => {
+    for (const a of ARTICLES) {
+      const rel = relatedArticles(a, ARTICLES);
+      expect(rel, a.slug).toHaveLength(3);
+      expect(rel.some((r) => r.slug === a.slug)).toBe(false);
+    }
+  });
+});
+
+describe("published guide count", () => {
+  it("keeps the README's guide count in step with the library", () => {
+    const readme = readFileSync("README.md", "utf8");
+    expect(Number(/(\d+) practice guides/.exec(readme)?.[1])).toBe(ARTICLES.length);
   });
 });

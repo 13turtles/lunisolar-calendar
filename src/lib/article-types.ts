@@ -12,7 +12,6 @@ export type Article = {
   category: ArticleCategory;
   cn: string;
   excerpt: string;
-  read: string;
   points: string[];
   /** One-line promise used in social previews. */
   promise: string;

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { SITE_URL } from "@/lib/date-param";
 
 const URL = `${SITE_URL}/about/`;
@@ -7,11 +8,44 @@ const TITLE = "About & Method — How the Almanac Is Calculated";
 const DESC =
   "How Xuan Kong calculates lunar dates, the 24 solar terms, day pillars, day officers, flying stars and Kua numbers, what it can and cannot tell you, and where schools of Feng Shui disagree.";
 
-const SECTIONS: { heading: string; paragraphs: string[] }[] = [
+const linkCls = "font-semibold text-gold-ink underline";
+
+function Guide({ slug, children }: { slug: string; children: ReactNode }) {
+  return (
+    <Link to="/learn/$slug" params={{ slug }} className={linkCls}>
+      {children}
+    </Link>
+  );
+}
+
+const SECTIONS: { heading: string; paragraphs: ReactNode[] }[] = [
   {
     heading: "What this site is",
     paragraphs: [
-      "Xuan Kong is a free reference for the Chinese almanac (Tong Shu) and classical Feng Shui. It shows the almanac reading for any date from 1901 to 2100, a monthly auspicious-day calendar, flying star charts and Kua number directions, with short guides to the ideas behind them.",
+      <>
+        Xuan Kong is a free reference for the Chinese almanac (Tong Shu) and classical Feng Shui. It
+        shows the{" "}
+        <Link to="/today" className={linkCls}>
+          almanac reading for any date
+        </Link>{" "}
+        from 1901 to 2100, a{" "}
+        <Link to="/calendar" className={linkCls}>
+          monthly auspicious-day calendar
+        </Link>
+        ,{" "}
+        <Link to="/flying-stars" className={linkCls}>
+          flying star charts
+        </Link>{" "}
+        and{" "}
+        <Link to="/kua" className={linkCls}>
+          Kua number directions
+        </Link>
+        , with short{" "}
+        <Link to="/learn" className={linkCls}>
+          guides
+        </Link>{" "}
+        to the ideas behind them.
+      </>,
       "Everything is calculated in your browser. There are no accounts, nothing you enter is sent anywhere, and the only things saved on your device are your colour theme and the remedy checklist ticks.",
     ],
   },
@@ -19,11 +53,42 @@ const SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: "How each part is calculated",
     paragraphs: [
       "Lunar dates come from a compact table of lunar month lengths and leap months for 1900 to 2100. The tests check that every lunar month begins on the astronomical new moon in China time between 1901 and 2099.",
-      "The 24 solar terms are computed from the Sun's position using the algorithms in Jean Meeus, Astronomical Algorithms, with dates given in China Standard Time. Compared with a published table for 1930 to 2099, about 99.7% of the term dates match, and the rest differ by a single day when a term falls close to midnight.",
-      "Day and year pillars (the stem and branch pairs) follow the standard 60-day and 60-year cycles. The month pillar changes on the solar terms, not on the lunar new moon, and the year changes at Li Chun, the start of spring in early February.",
-      "The day officer (the twelve officers from Establish to Close) comes from the classical rule that links the officer to the day's branch and the current solar month. The good and bad activities listed for each officer are summaries of common almanac wording.",
-      "Flying stars use the standard nine-palace Lo Shu order. Annual and monthly charts follow the usual Xuan Kong rules. The daily star uses the solstice method, which is one of several schools, so another almanac may show a different star for the same day.",
-      "The Kua number uses the common formula based on the last two digits of the birth year, with a separate rule for births before and after the year 2000, and it switches year at Li Chun.",
+      <>
+        The 24 solar terms are computed from the Sun's position using the algorithms in Jean Meeus,
+        Astronomical Algorithms, with dates given in China Standard Time. Compared with a published
+        table for 1930 to 2099, about 99.7% of the term dates match, and the rest differ by a single
+        day when a term falls close to midnight. See{" "}
+        <Guide slug="feng-shui-month-vs-lunar-month">Feng Shui month vs lunar month</Guide> for why
+        the solar terms, not the moon, set the year and month.
+      </>,
+      <>
+        Day and year pillars (the stem and branch pairs) follow the standard 60-day and 60-year
+        cycles. The month pillar changes on the solar terms, not on the lunar new moon, and the year
+        changes at Li Chun, the start of spring in early February (see{" "}
+        <Guide slug="li-chun-annual-star-reset">Li Chun: reset your annual stars</Guide>).
+      </>,
+      <>
+        The day officer (the twelve officers from Establish to Close) comes from the classical rule
+        that links the officer to the day's branch and the current solar month. The good and bad
+        activities listed for each officer are summaries of common almanac wording. The{" "}
+        <Guide slug="twelve-day-officers-guide">twelve day officers guide</Guide> explains each one,
+        and <Guide slug="zodiac-clash-and-harmony">zodiac clash and harmony</Guide> covers clash
+        days.
+      </>,
+      <>
+        Flying stars use the standard nine-palace Lo Shu order. Annual and monthly charts follow the
+        usual Xuan Kong rules. The daily star uses the solstice method, which is one of several
+        schools, so another almanac may show a different star for the same day. New to the charts?
+        Start with{" "}
+        <Guide slug="how-to-read-a-flying-star-chart">how to read a flying star chart</Guide>.
+      </>,
+      <>
+        The Kua number uses the common formula based on the last two digits of the birth year, with
+        a separate rule for births before and after the year 2000, and it switches year at Li Chun.
+        See <Guide slug="what-is-my-kua-number">what is my Kua number</Guide> for worked examples
+        and <Guide slug="eight-mansions-house-sitting">Eight Mansions house sitting</Guide> for
+        using the directions.
+      </>,
     ],
   },
   {
@@ -38,10 +103,45 @@ const SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: "Where schools of Feng Shui disagree",
     paragraphs: [
       "Feng Shui is a living tradition with many schools, and they differ on real details: how to compute the daily flying star, which activities suit which day officer, where the year changes, and how to read the eight directions for a person.",
-      "Where this site follows one convention, it says so in the guides. If your teacher or almanac says something different, that is not necessarily an error on either side.",
+      <>
+        Where this site follows one convention, it says so in the{" "}
+        <Link to="/learn" className={linkCls}>
+          guides
+        </Link>
+        . If your teacher or almanac says something different, that is not necessarily an error on
+        either side.
+      </>,
     ],
   },
 ];
+
+const EXPLORE = [
+  {
+    to: "/today",
+    title: "Today's almanac",
+    text: "Pillar, officer, best hours and remedies for any date.",
+  },
+  { to: "/calendar", title: "Calendar", text: "A month of auspicious, neutral and caution days." },
+  {
+    to: "/flying-stars",
+    title: "Flying stars",
+    text: "Annual and monthly Lo Shu charts by sector.",
+  },
+  { to: "/kua", title: "Kua calculator", text: "Your Kua number and eight personal directions." },
+  {
+    to: "/learn",
+    title: "Practice guides",
+    text: "Searchable guides to elements, rooms, dates and seasons.",
+  },
+] as const;
+
+const START_GUIDES = [
+  ["five-elements-cycles", "The five elements and their cycles"],
+  ["bagua-map-floor-plan", "Placing the Bagua map on a floor plan"],
+  ["twelve-day-officers-guide", "The twelve day officers"],
+  ["how-to-read-a-flying-star-chart", "How to read a flying star chart"],
+  ["feng-shui-month-vs-lunar-month", "Feng Shui month vs lunar month"],
+] as const;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -66,6 +166,15 @@ export const Route = createFileRoute("/about")({
           description: DESC,
           url: URL,
           inLanguage: "en",
+          isPartOf: {
+            "@type": "WebSite",
+            name: "Xuan Kong Feng Shui Almanac",
+            url: `${SITE_URL}/`,
+          },
+          about: { "@type": "Thing", name: "Chinese almanac (Tong Shu) and Feng Shui calculation" },
+          license: "https://opensource.org/licenses/MIT",
+          codeRepository: REPO,
+          significantLink: EXPLORE.map((e) => `${SITE_URL}${e.to}/`),
         }),
       },
       {
@@ -99,8 +208,8 @@ function AboutPage() {
       {SECTIONS.map((s) => (
         <section key={s.heading} className="space-y-3">
           <h2 className="font-display text-2xl leading-tight">{s.heading}</h2>
-          {s.paragraphs.map((p) => (
-            <p key={p} className="text-sm leading-relaxed text-foreground/85">
+          {s.paragraphs.map((p, i) => (
+            <p key={i} className="text-sm leading-relaxed text-foreground/85">
               {p}
             </p>
           ))}
@@ -117,17 +226,35 @@ function AboutPage() {
           </a>
           .
         </p>
-        <p className="text-sm text-muted-foreground">
-          Next: read the{" "}
-          <Link to="/learn" className="font-semibold text-gold-ink underline">
-            practice guides
-          </Link>{" "}
-          or try{" "}
-          <Link to="/today" className="font-semibold text-gold-ink underline">
-            today's reading
-          </Link>
-          .
-        </p>
+      </section>
+
+      <section aria-labelledby="explore-heading" className="space-y-3">
+        <h2 id="explore-heading" className="font-display text-2xl leading-tight">
+          Explore the almanac
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {EXPLORE.map((e) => (
+            <li key={e.to} className="surface-scroll rounded-xl p-4">
+              <Link to={e.to} className="font-display text-lg leading-snug hover:text-gold-ink">
+                {e.title} →
+              </Link>
+              <p className="mt-1 text-xs text-muted-foreground">{e.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="start-heading" className="space-y-3">
+        <h2 id="start-heading" className="font-display text-2xl leading-tight">
+          Where to start reading
+        </h2>
+        <ul className="space-y-2 rounded-xl bg-secondary/60 p-4">
+          {START_GUIDES.map(([slug, label]) => (
+            <li key={slug} className="text-sm">
+              <Guide slug={slug}>{label}</Guide>
+            </li>
+          ))}
+        </ul>
       </section>
     </article>
   );

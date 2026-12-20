@@ -422,4 +422,78 @@ export const ARTICLE_FAQ: Record<string, Faq[]> = {
       a: "Use the previous year if you were born before Li Chun, because the solar year has not started yet.",
     },
   ],
+  "how-to-read-a-flying-star-chart": [
+    {
+      q: "How do I find the centre star for the year?",
+      a: "The annual centre star drops by one each year, returning to nine after one, and it changes at Li Chun. The Flying Stars page shows the current chart so you do not need to calculate it.",
+    },
+    {
+      q: "In what order do the stars fly through the grid?",
+      a: "From the centre they go to the Northwest, West, Northeast, South, North, Southwest, East and Southeast, increasing by one each step and returning to one after nine.",
+    },
+    {
+      q: "Which stars are the difficult ones?",
+      a: "Star five is the most volatile, star two is linked with illness, star three with quarrels and star seven with leaks and theft. Place a cure in those sectors first.",
+    },
+    {
+      q: "Should I use the annual chart or the monthly chart?",
+      a: "Use the annual chart for the year's main cures and the monthly chart for short adjustments. The monthly chart changes at each major solar term.",
+    },
+  ],
+  "chun-fen-qiu-fen-equinox-balance": [
+    {
+      q: "When are Chun Fen and Qiu Fen?",
+      a: "Chun Fen, the spring equinox, falls around 20 March, and Qiu Fen, the autumn equinox, around 22 or 23 September. The exact day changes slightly from year to year.",
+    },
+    {
+      q: "What is the difference between the two equinoxes?",
+      a: "Chun Fen is the height of Wood, centred on the East and on growth. Qiu Fen is the height of Metal, centred on the West and on harvest, sorting and finishing.",
+    },
+    {
+      q: "Are the equinoxes good days to start something new?",
+      a: "They are balanced days rather than launch days. They suit review and repair, and the day officer of the exact date should decide whether it suits a start.",
+    },
+  ],
+  "lunar-new-year-home-preparation": [
+    {
+      q: "Should I clean my home before or after Lunar New Year?",
+      a: "Before. The custom is to finish the cleaning in the days leading up to the festival and avoid sweeping on the first days, so that the new year's luck is not swept out.",
+    },
+    {
+      q: "Is Lunar New Year the start of the Feng Shui year?",
+      a: "No. The Feng Shui year begins at Li Chun, around 4 February. Lunar New Year is a lunar festival that can fall before or after it.",
+    },
+    {
+      q: "What decorations are traditional?",
+      a: "Red couplets on the door frame, a bowl of tangerines or oranges, fresh flowers such as plum or peach blossom, and bright lights at the entrance.",
+    },
+  ],
+  "dining-room-table-and-abundance": [
+    {
+      q: "What is the best shape for a dining table?",
+      a: "A round or oval table is preferred because it has no corners. A rectangular table with rounded corners is also good if there is room to walk around it.",
+    },
+    {
+      q: "Where should I sit at the dining table?",
+      a: "Place the main seat so it has a view of the doorway without being directly in line with it, and avoid any sharp corner or beam pointing at a chair.",
+    },
+    {
+      q: "Is a mirror in the dining room good Feng Shui?",
+      a: "Traditionally, a mirror that reflects the table is said to double the food and abundance on it. Make sure it reflects the table and people, not clutter or the front door.",
+    },
+  ],
+  "feng-shui-for-renters-and-small-apartments": [
+    {
+      q: "Can I do Feng Shui if I rent my home?",
+      a: "Yes. Most remedies work through furniture placement, light, plants and clutter, none of which needs permission to change.",
+    },
+    {
+      q: "Where should the bed go in a studio apartment?",
+      a: "Put the headboard against a solid wall with a view of the door, and not in direct line with it. Use a screen or low shelf to separate it from the work and living areas.",
+    },
+    {
+      q: "How do I separate work and sleep in one room?",
+      a: "Use a bookcase, folding screen or curtain to divide zones, and face the desk away from the bed. Close or cover the work area at night.",
+    },
+  ],
 };

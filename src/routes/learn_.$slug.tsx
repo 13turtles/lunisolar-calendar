@@ -2,6 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ARTICLES, getArticle, type Article } from "@/lib/articles";
 import { SITE_URL } from "@/lib/date-param";
 import { ARTICLE_FAQ } from "@/lib/article-faq";
+import { readingMinutes, wordTotal } from "@/lib/article-utils";
+import { readingTime, relatedArticles } from "@/lib/article-utils";
+
+const ORG = {
+  "@type": "Organization",
+  name: "Xuan Kong Feng Shui Almanac",
+  url: `${SITE_URL}/`,
+};
 
 export const Route = createFileRoute("/learn_/$slug")({
   loader: ({ params }) => {
@@ -38,6 +46,12 @@ export const Route = createFileRoute("/learn_/$slug")({
             articleSection: article.category,
             url,
             inLanguage: "en",
+            image: `${SITE_URL}/og-image.png`,
+            wordCount: wordTotal(article),
+            timeRequired: `PT${readingMinutes(article)}M`,
+            author: ORG,
+            publisher: ORG,
+            isPartOf: { "@type": "CollectionPage", name: "Learn", url: `${SITE_URL}/learn/` },
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             about: { "@type": "Thing", name: "Feng Shui" },
           }),
@@ -117,9 +131,7 @@ function ArticlePage() {
       }
     : TOOL_LINKS[article.category];
   const faq = ARTICLE_FAQ[article.slug] ?? [];
-  const related = ARTICLES.filter(
-    (a) => a.slug !== article.slug && a.category === article.category,
-  ).slice(0, 3);
+  const related = relatedArticles(article, ARTICLES);
 
   return (
     <article className="space-y-8">
@@ -138,7 +150,9 @@ function ArticlePage() {
         </div>
         <h1 className="mt-2 font-display text-4xl leading-tight">{article.title}</h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{article.intro}</p>
-        <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">{article.read} read</p>
+        <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">
+          {readingTime(article)}
+        </p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
@@ -193,6 +207,29 @@ function ArticlePage() {
             </Link>
             <p className="mt-1 text-sm text-muted-foreground">{tool.text}</p>
           </section>
+
+          {related.length > 0 ? (
+            <section aria-labelledby="related-heading" className="space-y-3">
+              <h2 id="related-heading" className="font-display text-2xl leading-tight">
+                Related guides
+              </h2>
+              <ul className="grid gap-3 sm:grid-cols-3">
+                {related.map((r) => (
+                  <li key={r.slug} className="surface-scroll rounded-xl p-4">
+                    <p className="label-caps text-[0.6rem] text-cinnabar-ink">{r.category}</p>
+                    <Link
+                      to="/learn/$slug"
+                      params={{ slug: r.slug }}
+                      className="mt-1 block font-display text-lg leading-snug hover:text-gold-ink"
+                    >
+                      {r.title}
+                    </Link>
+                    <p className="mt-1 text-xs text-muted-foreground">{readingTime(r)}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
 
         <aside className="space-y-6">
@@ -207,25 +244,6 @@ function ArticlePage() {
               ))}
             </ul>
           </div>
-
-          {related.length > 0 ? (
-            <div className="surface-scroll rounded-xl p-5">
-              <p className="label-caps text-gold-ink">More in {article.category}</p>
-              <ul className="mt-3 space-y-3">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link
-                      to="/learn/$slug"
-                      params={{ slug: r.slug }}
-                      className="text-sm font-semibold leading-snug hover:text-gold-ink"
-                    >
-                      {r.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
 
           <Link
             to="/learn"
