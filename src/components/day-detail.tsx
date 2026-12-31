@@ -36,7 +36,7 @@ export function DayDetail({ date }: { date: Date }) {
             {reading.pillarElement} · Clashes with {reading.clash}
           </p>
         </div>
-        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${rank.cls}`}>
+        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${rank.cls}`}>
           {rank.label}
         </span>
       </div>
@@ -61,7 +61,7 @@ export function DayDetail({ date }: { date: Date }) {
                 <span className="text-muted-foreground">
                   {h.cn} {h.zodiac}
                 </span>
-                <p className="text-xs text-muted-foreground">{h.note}</p>
+                <p className="text-sm text-muted-foreground">{h.note}</p>
               </li>
             ))}
           </ul>
@@ -77,7 +77,7 @@ export function DayDetail({ date }: { date: Date }) {
                 <span className="text-muted-foreground">
                   {h.cn} {h.zodiac}
                 </span>
-                <p className="text-xs text-muted-foreground">{h.note}</p>
+                <p className="text-sm text-muted-foreground">{h.note}</p>
               </li>
             ))}
           </ul>
@@ -124,7 +124,7 @@ export function DayDetail({ date }: { date: Date }) {
         </p>
         <LearnMore slug="solar-terms-monthly-star-shifts" />
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         What does the clash with {reading.clash} mean? <LearnMore slug="zodiac-clash-and-harmony" />
       </p>
 

@@ -13,6 +13,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SITE_URL } from "../lib/date-param";
+import { SiteFooter } from "../components/site-footer";
 import { BottomNav, SiteHeader } from "../components/site-header";
 
 function NotFoundComponent() {
@@ -193,31 +194,11 @@ function RootComponent() {
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-24 sm:px-6 sm:pb-12"
+          className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-12 sm:px-6"
         >
           <PageContent />
         </main>
-        <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted-foreground sm:px-6">
-          <p>
-            Xuan Kong · Classical Feng Shui reference for daily practice. Calculations follow the
-            Tong Shu day-officer and Xuan Kong flying-star systems.
-          </p>
-          <p className="mt-2">
-            <Link to="/about" className="underline hover:text-foreground">
-              About & method
-            </Link>{" "}
-            ·{" "}
-            <Link to="/learn" className="underline hover:text-foreground">
-              Practice guides
-            </Link>
-          </p>
-          <p className="mt-2">
-            This site is for cultural and educational use only. Its calculations and content may
-            contain errors, and different schools of Feng Shui disagree on some details, so nothing
-            here is guaranteed to be correct or complete. It is not professional, medical or
-            financial advice.
-          </p>
-        </footer>
+        <SiteFooter />
         <BottomNav />
       </div>
     </>

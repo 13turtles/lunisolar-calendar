@@ -108,7 +108,7 @@ function CalendarPage() {
         <Link
           to="/today"
           search={{ date: formatDateParam(selected) }}
-          className="label-caps inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar-ink hover:underline"
+          className="label-caps inline-flex items-center gap-1.5 text-cinnabar-ink hover:underline"
         >
           Open the full reading for {longDate(selected)} <ArrowRight className="h-3.5 w-3.5" />
         </Link>

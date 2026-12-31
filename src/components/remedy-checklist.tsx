@@ -96,20 +96,25 @@ export function RemedyChecklist({ date }: { date: Date }) {
   const completed = items.filter((i) => done.includes(i.id)).length;
 
   return (
-    <section className="rounded-lg border border-gold/40 bg-card p-4 sm:p-5">
+    // The home page links here; the scroll margin keeps the heading clear of the sticky header.
+    <section
+      id="remedies"
+      aria-label="Remedy checklist"
+      className="scroll-mt-32 rounded-xl bg-imperial p-4 text-primary-foreground shadow-[var(--shadow-lift)] sm:p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="label-caps flex items-center gap-1.5 text-gold-ink">
-          <ListChecks className="h-3.5 w-3.5" /> Remedy checklist · 化解
+        <p className="label-caps flex items-center gap-1.5">
+          <ListChecks className="h-5 w-5 text-gold-soft" /> Remedy checklist · 化解
         </p>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+          <span className="text-sm font-semibold tabular-nums">
             {completed}/{items.length} done
           </span>
           {completed > 0 && (
             <button
               type="button"
               onClick={() => persist([])}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-cinnabar-ink"
+              className="inline-flex items-center gap-1 text-sm underline-offset-2 hover:underline focus-visible:outline-gold-soft!"
             >
               <RotateCcw className="h-3 w-3" /> Reset
             </button>
@@ -117,9 +122,9 @@ export function RemedyChecklist({ date }: { date: Date }) {
         </div>
       </div>
 
-      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-secondary">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-black/25">
         <div
-          className="h-full bg-jade-grad transition-all"
+          className="h-full bg-gold-soft transition-all"
           style={{ width: `${(completed / items.length) * 100}%` }}
         />
       </div>
@@ -133,13 +138,13 @@ export function RemedyChecklist({ date }: { date: Date }) {
                 type="button"
                 onClick={() => toggle(item.id)}
                 aria-pressed={checked}
-                className="flex w-full items-start gap-3 rounded-md border border-border/70 bg-background/60 p-3 text-left transition-colors hover:border-gold/60"
+                className="flex w-full items-start gap-3 rounded-md bg-card p-3 text-left text-card-foreground transition-shadow hover:ring-2 hover:ring-gold focus-visible:outline-gold-soft!"
               >
                 <span
                   className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border transition-colors ${
                     checked
                       ? "border-jade bg-jade-grad text-accent-foreground"
-                      : "border-border bg-card"
+                      : "border-muted-foreground bg-card"
                   }`}
                 >
                   {checked && <Check className="h-3.5 w-3.5" />}
@@ -152,7 +157,7 @@ export function RemedyChecklist({ date }: { date: Date }) {
                   >
                     {item.title}
                   </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">{item.detail}</span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">{item.detail}</span>
                 </span>
               </button>
             </li>

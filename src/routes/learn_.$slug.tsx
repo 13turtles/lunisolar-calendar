@@ -135,7 +135,7 @@ function ArticlePage() {
 
   return (
     <article className="space-y-8">
-      <nav className="label-caps text-[0.6rem] text-muted-foreground">
+      <nav className="label-caps text-muted-foreground">
         <Link to="/learn" className="hover:text-gold-ink">
           Learn
         </Link>
@@ -150,9 +150,7 @@ function ArticlePage() {
         </div>
         <h1 className="mt-2 font-display text-4xl leading-tight">{article.title}</h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{article.intro}</p>
-        <p className="label-caps mt-4 text-[0.6rem] text-muted-foreground">
-          {readingTime(article)}
-        </p>
+        <p className="label-caps mt-4 text-muted-foreground">{readingTime(article)}</p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
@@ -216,7 +214,7 @@ function ArticlePage() {
               <ul className="grid gap-3 sm:grid-cols-3">
                 {related.map((r) => (
                   <li key={r.slug} className="surface-scroll rounded-xl p-4">
-                    <p className="label-caps text-[0.6rem] text-cinnabar-ink">{r.category}</p>
+                    <p className="label-caps text-cinnabar-ink">{r.category}</p>
                     <Link
                       to="/learn/$slug"
                       params={{ slug: r.slug }}
@@ -224,7 +222,7 @@ function ArticlePage() {
                     >
                       {r.title}
                     </Link>
-                    <p className="mt-1 text-xs text-muted-foreground">{readingTime(r)}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{readingTime(r)}</p>
                   </li>
                 ))}
               </ul>
@@ -237,7 +235,7 @@ function ArticlePage() {
             <p className="label-caps text-gold-ink">Key points</p>
             <ul className="mt-3 space-y-2">
               {article.points.map((p) => (
-                <li key={p} className="flex items-start gap-2 text-xs text-foreground/80">
+                <li key={p} className="flex items-start gap-2 text-sm text-foreground/80">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cinnabar" />
                   {p}
                 </li>
@@ -247,7 +245,7 @@ function ArticlePage() {
 
           <Link
             to="/learn"
-            className="block rounded-xl border border-border px-4 py-3 text-center text-xs font-semibold hover:border-gold/60"
+            className="block rounded-xl border border-border px-4 py-3 text-center text-sm font-semibold hover:border-gold/60"
           >
             ← All practices
           </Link>
