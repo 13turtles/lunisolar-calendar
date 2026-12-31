@@ -9,17 +9,17 @@ No accounts, no tracking, no backend. Every calculation runs in your browser.
 
 ## What's inside
 
-| Page                             | What it does                                                                                                                                                                                                                                                     |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home** `/`                     | A snapshot of today: lunar date, day pillar, zodiac clash, solar term, day officer.                                                                                                                                                                              |
-| **Today's Almanac** `/today`     | Full daily reading for any date: pillar, officer, auspicious and inauspicious activities, best hours, hour-by-hour timing, daily flying star and a remedy checklist. Shareable via `?date=YYYY-MM-DD`.                                                           |
-| **Calendar** `/calendar`         | A month grid with lunar dates, day officers and auspicious / neutral / caution markers.                                                                                                                                                                          |
-| **Kua Calculator** `/kua`        | Your Kua number, East/West group and eight personal directions from birth year and gender.                                                                                                                                                                       |
-| **Flying Stars** `/flying-stars` | Annual and monthly Lo Shu charts with an explorer for each of the nine sectors.                                                                                                                                                                                  |
-| **About** `/about`               | How each part is calculated, what it cannot tell you and where schools disagree.                                                                                                                                                                                 |
-| **Learn** `/learn`               | 35 practice guides, each with a short FAQ: the five elements, the Bagua map, chi flow, flying stars, room-by-room placement, choosing a date and the rhythm of the 24 solar terms. The library has search, computed reading times and related-guide suggestions. |
+| Page                             | What it does                                                                                                                                                                                                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home** `/`                     | A snapshot of today: lunar date, day pillar, zodiac clash, solar term, day officer.                                                                                                                                                                                                   |
+| **Today's Almanac** `/today`     | Full daily reading for any date: pillar, officer, auspicious and inauspicious activities, best hours, hour-by-hour timing, daily flying star and a remedy checklist. Shareable via `?date=YYYY-MM-DD`.                                                                                |
+| **Calendar** `/calendar`         | A month grid with lunar dates, day officers and auspicious / neutral / caution markers.                                                                                                                                                                                               |
+| **Kua Calculator** `/kua`        | Your Kua number, East/West group and eight personal directions from birth year and gender.                                                                                                                                                                                            |
+| **Flying Stars** `/flying-stars` | Lo Shu charts for this year, next year and this month, with an explorer for each of the nine sectors.                                                                                                                                                                                 |
+| **About** `/about`               | How each part is calculated, what it cannot tell you and where schools disagree.                                                                                                                                                                                                      |
+| **Guides** `/learn`              | 44 practice guides, each with a short FAQ: Lunar New Year 2027, the five elements, the Bagua map, chi flow, flying stars, room-by-room placement, choosing a date and the rhythm of the 24 solar terms. The library has search, computed reading times and related-guide suggestions. |
 
-Also: light and dark themes (no flash on load), a responsive layout with mobile bottom navigation, offline
+Also: three colour palettes, each with a light and a dark theme (no flash on load), a responsive layout with mobile bottom navigation, offline
 support after the first visit, and an installable web manifest. Keyboard and screen-reader friendly: skip link,
 labelled calendar days, announced page changes and WCAG AA text contrast.
 
@@ -36,7 +36,8 @@ All of the maths lives in `src/lib` and is covered by unit tests.
   of midnight.
 - **Pillars** (`lunar.ts`) — year, month and day stems and branches (Ganzhi).
 - **Day officers, hourly timing, flying stars, Kua numbers** (`fengshui.ts`) — Tong Shu day-officer system,
-  Xuan Kong flying stars, and the Eight Mansions (Ba Zhai) Kua formula.
+  Xuan Kong flying stars, and the Eight Mansions (Ba Zhai) Kua formula. The Kua directions are tested against the
+  classical trigram rule, and the Kua numbers against a published table for 1929–2048.
 - **Daily flying star** — the solstice method: an ascending run from the Jia-Zi day nearest the winter
   solstice, a descending run from the one nearest the summer solstice. Other schools differ.
 
@@ -47,7 +48,6 @@ All of the maths lives in `src/lib` and is covered by unit tests.
 - Dates before 1929 use modern China Standard Time, not historical local time.
 - Different Feng Shui schools disagree on some details (notably the daily flying star). This site follows
   one common tradition and says so; it is not the only valid one.
-- The Kua direction tables have not been independently verified.
 - Content is for cultural and educational use, not professional, medical or financial advice.
 
 ## Tech stack
@@ -76,6 +76,7 @@ To preview the build under the same sub-path as GitHub Pages:
 
 ```sh
 BASE_PATH=/lunisolar-calendar/ npm run build
+BASE_PATH=/lunisolar-calendar/ npm run preview
 ```
 
 ## Project structure
@@ -89,11 +90,13 @@ src/
     lunar.ts       lunar calendar, pillars
     solar.ts       solar terms from the Sun's longitude
     fengshui.ts    day officers, flying stars, Kua, hourly readings
-    articles*.ts   the Learn library content
+    articles*.ts   the guides
+    sections.ts    the names of the main sections, used by every menu
+    theme.ts       the colour palettes (their colours are in styles.css)
     *.test.ts      unit tests
 public/          icons, manifest, share image, robots.txt, service worker, Search Console file
                  (sitemap.xml and llms.txt are generated at build time)
-scripts/         postbuild.mjs (Pages fixes), generate-icons.mjs, icon sources
+scripts/         postbuild.mjs (Pages fixes), preview.mjs, generate-icons.mjs, icon sources
 .github/         deploy and CI workflows, Dependabot
 ```
 
@@ -112,7 +115,7 @@ For a custom domain, set `BASE_PATH: /` and `VITE_SITE_URL: https://your-domain`
 
 ### How a static host serves this app
 
-The build prerenders every static page (home, Today, Calendar, Kua, Flying Stars, Learn and each guide) to its
+The build prerenders every static page (home, Today, Calendar, Kua, Flying Stars, Guides, About and each guide) to its
 own `…/index.html`, so each has its own title, description, canonical link and share tags in the HTML that
 search engines and link previews read, along with the page's text. Anything that depends on today's date or on
 saved data goes inside `<LiveContent>` (`src/components/page-info.tsx`) and renders in the browser only, because
@@ -132,6 +135,14 @@ includes the date.
   change a guide's content; it is shown on the page and used in `sitemap.xml`. Tests check the lengths (title
   60 characters, description 160).
 - Each guide's FAQ lives in `src/lib/article-faq.ts`; a test fails if a guide has fewer than three entries.
+
+### Yearly update
+
+Six guides, the home page banner (`src/components/new-year-banner.tsx`) and the solar-term guide are about 2027. Each autumn, write the next year's versions; `articles-new-year.test.ts` shows how their dates are checked
+against the almanac.
+
+The banner follows the date by itself (`src/lib/new-year.ts`): a countdown, the festival days, the rest of the
+year, and hidden from 26 January 2028.
 
 ## Offline support
 
@@ -167,5 +178,5 @@ Changes to the calendar maths should come with a test that cites an independent 
 
 [MIT](LICENSE) © 2026 13turtles.
 
-The Learn guides and site copy are part of the repository and covered by the same license. The software and
+The guides and site copy are part of the repository and covered by the same license. The software and
 its calculations are provided as is, with no guarantee of accuracy (see the disclaimer in the site footer).

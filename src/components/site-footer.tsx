@@ -1,6 +1,7 @@
 import { ClientOnly, Link } from "@tanstack/react-router";
 import { useToday } from "@/hooks/use-today";
 import { ISSUES_URL } from "@/lib/links";
+import { SECTIONS } from "@/lib/sections";
 
 const linkCls = "underline underline-offset-2 hover:text-foreground";
 
@@ -26,12 +27,12 @@ export function SiteFooter() {
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               <li>
                 <Link to="/about/" className={linkCls}>
-                  About & method
+                  {SECTIONS.about.name}
                 </Link>
               </li>
               <li>
                 <Link to="/learn/" className={linkCls}>
-                  Practice guides
+                  {SECTIONS.guides.name}
                 </Link>
               </li>
               <li>

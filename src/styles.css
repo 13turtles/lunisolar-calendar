@@ -52,6 +52,10 @@
   --color-cinnabar-ink: var(--cinnabar-ink);
   --color-gold-soft: var(--gold-soft);
   --color-ink: var(--ink);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-mid: var(--mid);
+  --color-mid-ink: var(--mid-ink);
   --color-paper: var(--paper);
   --color-caution: var(--caution);
 
@@ -78,13 +82,22 @@
   --cinnabar: oklch(0.505 0.163 29.5);
   --cinnabar-deep: oklch(0.42 0.14 27);
   --jade: oklch(0.34 0.056 168);
-  --jade-soft: oklch(0.55 0.075 168);
+  --jade-soft: oklch(0.49 0.075 168);
   --gold: oklch(0.755 0.122 86);
   /* Text-safe variants (WCAG AA on the page background); the plain colours are for fills only. */
   --gold-ink: oklch(0.52 0.1 82);
   --cinnabar-ink: var(--cinnabar);
-  --gold-soft: oklch(0.86 0.075 88);
+  --gold-soft: oklch(0.91 0.06 88);
   --caution: oklch(0.62 0.13 55);
+  /*
+   * Ratings keep their meaning in every palette: jade = auspicious, mid = neutral, bad = caution.
+   * Use these for anything that rates a day, hour, star or direction, never the brand colours.
+   */
+  --bad: oklch(0.505 0.163 29.5);
+  --bad-ink: var(--bad);
+  --mid: oklch(0.755 0.122 86);
+  --mid-ink: oklch(0.52 0.1 82);
+  --gradient-bad: linear-gradient(135deg, oklch(0.42 0.14 27), var(--bad));
 
   --background: var(--paper);
   --foreground: oklch(0.24 0.008 60);
@@ -140,8 +153,13 @@
   --gold: oklch(0.79 0.125 86);
   --gold-ink: var(--gold);
   --cinnabar-ink: oklch(0.68 0.16 29);
-  --gold-soft: oklch(0.88 0.08 88);
+  --gold-soft: oklch(0.91 0.06 88);
   --caution: oklch(0.7 0.13 60);
+  --bad: oklch(0.58 0.165 29);
+  --bad-ink: oklch(0.68 0.16 29);
+  --mid: oklch(0.79 0.125 86);
+  --mid-ink: var(--mid);
+  --gradient-bad: linear-gradient(135deg, oklch(0.4 0.13 27), oklch(0.53 0.165 29));
 
   --background: oklch(0.19 0.003 60);
   --foreground: oklch(0.94 0.008 85);
@@ -166,7 +184,7 @@
   --gradient-imperial: linear-gradient(
     135deg,
     oklch(0.32 0.11 27) 0%,
-    var(--cinnabar) 60%,
+    oklch(0.5 0.155 29) 60%,
     oklch(0.4 0.09 38) 100%
   );
   --gradient-jade: linear-gradient(140deg, oklch(0.3 0.05 168) 0%, var(--jade) 100%);
@@ -181,6 +199,120 @@
   --sidebar-accent-foreground: oklch(0.92 0.01 85);
   --sidebar-border: oklch(1 0 0 / 11%);
   --sidebar-ring: var(--gold);
+}
+
+/*
+ * Extra palettes, based on chinesecoloratlas.com/palettes. They replace the brand colours only.
+ * The atlas colours are used as they are for fills; text shades are darkened or lightened to keep
+ * WCAG AA contrast.
+ */
+
+/* Blue-and-White Porcelain: #065279 #4994C4 #C0EBD7 #D6ECF0 #50616D */
+[data-palette="porcelain"] {
+  --paper: #f7fbfc;
+  --ink: #14242e;
+  --cinnabar: #065279;
+  --cinnabar-deep: #043c59;
+  --cinnabar-ink: var(--cinnabar);
+  --gold: #4994c4;
+  --gold-ink: #27678f;
+  --gold-soft: #c0ebd7;
+  --foreground: #1b2a33;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary-foreground: #f7fbfc;
+  --secondary: #e6f3f5;
+  --secondary-foreground: #1f3a4a;
+  --muted: #e6f3f5;
+  --muted-foreground: #50616d;
+  --border: #cfe3e9;
+  --input: #cfe3e9;
+  --gradient-imperial: linear-gradient(
+    135deg,
+    var(--cinnabar-deep) 0%,
+    var(--cinnabar) 55%,
+    #1d6590 100%
+  );
+  --gradient-gold: linear-gradient(120deg, var(--gold) 0%, var(--gold-soft) 100%);
+  --shadow-lift: 0 18px 48px -20px rgb(6 82 121 / 0.3);
+}
+
+[data-palette="porcelain"].dark {
+  --cinnabar: #2a76a5;
+  --cinnabar-deep: #0a3a55;
+  --cinnabar-ink: #82bfe3;
+  --gold: #6fb3db;
+  --gold-ink: #8ccaea;
+  --background: #0f1a21;
+  --foreground: #e6f1f4;
+  --card: #15232c;
+  --popover: #15232c;
+  --secondary: #1d2f3a;
+  --secondary-foreground: #d6ecf0;
+  --muted: #1d2f3a;
+  --muted-foreground: #a0b5c0;
+  --border: rgb(214 236 240 / 0.14);
+  --input: rgb(214 236 240 / 0.2);
+  --gradient-imperial: linear-gradient(135deg, #0a3650 0%, #1b618b 60%, #1b5577 100%);
+  --shadow-lift: 0 20px 50px -22px rgb(0 0 0 / 0.7);
+}
+
+/* Dunhuang Silk Road: #955539 #F0C239 #5F7955 #7BCFA6 #50616D */
+[data-palette="dunhuang"] {
+  --paper: #fcf8ef;
+  --ink: #2b2018;
+  --cinnabar: #955539;
+  --cinnabar-deep: #6f3b25;
+  --cinnabar-ink: #8a4c31;
+  --jade: #4b6243;
+  --jade-soft: #556e4c;
+  --gold: #f0c239;
+  --gold-ink: #7d5a0a;
+  --gold-soft: #fbe9b4;
+  --foreground: #33271e;
+  --card: #fffdf8;
+  --card-foreground: var(--foreground);
+  --popover: #fffdf8;
+  --popover-foreground: var(--foreground);
+  --primary-foreground: #fffaf0;
+  --secondary: #f5eddc;
+  --secondary-foreground: #4a3527;
+  --muted: #f5eddc;
+  --muted-foreground: #50616d;
+  --border: #e5d8bf;
+  --input: #e5d8bf;
+  --gradient-imperial: linear-gradient(
+    135deg,
+    var(--cinnabar-deep) 0%,
+    var(--cinnabar) 60%,
+    #7f4a2c 100%
+  );
+  --gradient-jade: linear-gradient(140deg, #3f5338 0%, #5f7955 100%);
+  --gradient-gold: linear-gradient(120deg, var(--gold) 0%, var(--gold-soft) 100%);
+  --shadow-lift: 0 18px 48px -20px rgb(111 59 37 / 0.3);
+}
+
+[data-palette="dunhuang"].dark {
+  --cinnabar: #a35c3d;
+  --cinnabar-deep: #5e3220;
+  --cinnabar-ink: #e3a27e;
+  --jade: #5f7955;
+  --jade-soft: #7bcfa6;
+  --gold-ink: var(--gold);
+  --background: #1c1611;
+  --foreground: #f3eadb;
+  --card: #261e17;
+  --popover: #261e17;
+  --secondary: #32281f;
+  --secondary-foreground: #f0e3cd;
+  --muted: #32281f;
+  --muted-foreground: #bcae9b;
+  --border: rgb(243 234 219 / 0.13);
+  --input: rgb(243 234 219 / 0.19);
+  --gradient-imperial: linear-gradient(135deg, #54291a 0%, #955539 60%, #6f3f27 100%);
+  --shadow-lift: 0 20px 50px -22px rgb(0 0 0 / 0.7);
 }
 
 @layer base {
@@ -218,6 +350,10 @@
   background-image: var(--gradient-jade);
 }
 
+@utility bg-bad-grad {
+  background-image: var(--gradient-bad);
+}
+
 @utility text-gold-gradient {
   background-image: var(--gradient-gold);
   -webkit-background-clip: text;
@@ -234,8 +370,16 @@
     pointer-events: none;
     opacity: 0.5;
     background-image:
-      radial-gradient(circle at 20% 30%, oklch(0.755 0.122 86 / 0.08) 0, transparent 45%),
-      radial-gradient(circle at 82% 12%, oklch(0.505 0.163 29.5 / 0.07) 0, transparent 40%);
+      radial-gradient(
+        circle at 20% 30%,
+        color-mix(in oklab, var(--gold) 8%, transparent) 0,
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 82% 12%,
+        color-mix(in oklab, var(--cinnabar) 7%, transparent) 0,
+        transparent 40%
+      );
   }
 }
 

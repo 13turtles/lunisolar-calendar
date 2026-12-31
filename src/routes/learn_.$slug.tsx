@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ARTICLES, getArticle, type Article } from "@/lib/articles";
 import { SITE_URL } from "@/lib/date-param";
+import { SECTIONS } from "@/lib/sections";
 import { ARTICLE_FAQ } from "@/lib/article-faq";
 import { ARTICLE_SEO, TITLE_SUFFIX } from "@/lib/article-seo";
 import { readingMinutes, wordTotal } from "@/lib/article-utils";
@@ -57,7 +58,11 @@ export const Route = createFileRoute("/learn_/$slug")({
             timeRequired: `PT${readingMinutes(article)}M`,
             author: ORG,
             publisher: ORG,
-            isPartOf: { "@type": "CollectionPage", name: "Learn", url: `${SITE_URL}/learn/` },
+            isPartOf: {
+              "@type": "CollectionPage",
+              name: SECTIONS.guides.name,
+              url: `${SITE_URL}/learn/`,
+            },
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             about: { "@type": "Thing", name: "Feng Shui" },
           }),
@@ -85,7 +90,12 @@ export const Route = createFileRoute("/learn_/$slug")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Learn", item: `${SITE_URL}/learn/` },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: SECTIONS.guides.name,
+                item: `${SITE_URL}/learn/`,
+              },
               { "@type": "ListItem", position: 3, name: article.title, item: url },
             ],
           }),
@@ -97,7 +107,16 @@ export const Route = createFileRoute("/learn_/$slug")({
   component: ArticlePage,
 });
 
+const FIND_A_DATE = {
+  to: "/calendar/",
+  title: "Find a good date in the calendar",
+  text: "See every day's officer, pillar and rating for the month, then open a day for its best hours.",
+} as const;
+
+/** The tool each topic suggests at the end of its guides. */
 const TOOL_LINKS = {
+  "New Year": FIND_A_DATE,
+  "Date Selection": FIND_A_DATE,
   "Solar Terms": {
     to: "/calendar/",
     title: "Check the dates in the calendar",
@@ -115,17 +134,8 @@ const TOOL_LINKS = {
   },
 } as const;
 
-/** Guides about choosing a date: their "Try it" link goes to the calendar. */
-const DATE_GUIDES = new Set([
-  "auspicious-day-to-move-house",
-  "wedding-date-day-officers",
-  "auspicious-day-to-open-a-business",
-  "auspicious-day-to-travel",
-  "auspicious-day-to-sign-a-contract",
-  "auspicious-day-for-renovation",
-  "zodiac-clash-days-by-animal",
-  "twelve-day-officers-guide",
-]);
+/** New Year guides about directions in the home: they suggest the star chart, not the calendar. */
+const STAR_GUIDES = new Set(["feng-shui-2027-flying-stars", "tai-sui-three-killings-2027"]);
 
 /** Formats a YYYY-MM-DD date the same way in every time zone, so it matches the prerendered HTML. */
 const longDateUtc = (iso: string) =>
@@ -138,13 +148,7 @@ const longDateUtc = (iso: string) =>
 
 function ArticlePage() {
   const { article } = Route.useLoaderData() as { article: Article };
-  const tool = DATE_GUIDES.has(article.slug)
-    ? {
-        to: "/calendar/" as const,
-        title: "Find a good date in the calendar",
-        text: "See every day's officer, pillar and rating for the month, then open a day for its best hours.",
-      }
-    : TOOL_LINKS[article.category];
+  const tool = TOOL_LINKS[STAR_GUIDES.has(article.slug) ? "Basics" : article.category];
   const faq = ARTICLE_FAQ[article.slug] ?? [];
   const related = relatedArticles(article, ARTICLES);
   const { updated } = ARTICLE_SEO[article.slug]!;
@@ -153,7 +157,7 @@ function ArticlePage() {
     <article className="space-y-8">
       <nav className="label-caps text-muted-foreground">
         <Link to="/learn/" className="hover:text-gold-ink">
-          Learn
+          {SECTIONS.guides.name}
         </Link>
         <span className="px-2 text-gold-ink">/</span>
         <span>{article.category}</span>
@@ -265,7 +269,7 @@ function ArticlePage() {
             to="/learn/"
             className="block rounded-xl border border-border px-4 py-3 text-center text-sm font-semibold hover:border-gold/60"
           >
-            ← All practices
+            ← All guides
           </Link>
         </aside>
       </div>

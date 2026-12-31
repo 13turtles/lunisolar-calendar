@@ -178,11 +178,11 @@ export function KuaCalculator() {
                 </ul>
               </div>
               <div className="surface-scroll rounded-xl p-5">
-                <p className="label-caps text-cinnabar-ink">Four Inauspicious Directions</p>
+                <p className="label-caps text-bad-ink">Four Inauspicious Directions</p>
                 <ul className="mt-3 space-y-3">
                   {BAD_META.map((m, i) => (
                     <li key={m.key} className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cinnabar/40 text-sm font-bold text-cinnabar-ink">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-bad/40 text-sm font-bold text-bad-ink">
                         {badDirs[i]}
                       </span>
                       <span className="min-w-0">
@@ -218,13 +218,13 @@ export function KuaCalculator() {
                     >
                       <div
                         className={`w-20 rounded-lg border px-2 py-1.5 text-center ${
-                          isGood ? "border-jade/50 bg-jade/10" : "border-cinnabar/40 bg-cinnabar/5"
+                          isGood ? "border-jade/50 bg-jade/10" : "border-bad/40 bg-bad/5"
                         }`}
                       >
                         <p className="text-sm font-bold">{d}</p>
                         <p
                           className={`text-sm leading-tight ${
-                            isGood ? "text-jade-soft" : "text-cinnabar-ink"
+                            isGood ? "text-jade-soft" : "text-bad-ink"
                           }`}
                         >
                           {isGood ? GOOD_META[goodIdx]?.label : BAD_META[badIdx]?.label}

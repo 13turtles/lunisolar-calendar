@@ -4,9 +4,9 @@ import { LearnMore } from "@/components/learn-more";
 import { RemedyChecklist } from "@/components/remedy-checklist";
 
 const RANK_COPY = {
-  auspicious: { label: "Highly Auspicious", cls: "bg-jade-grad text-accent-foreground" },
+  auspicious: { label: "Auspicious Day", cls: "bg-jade-grad text-accent-foreground" },
   neutral: { label: "Neutral Day", cls: "bg-secondary text-secondary-foreground" },
-  caution: { label: "Exercise Caution", cls: "bg-imperial text-primary-foreground" },
+  caution: { label: "Caution Day", cls: "bg-bad-grad text-white" },
 } as const;
 
 export function DayDetail({ date }: { date: Date }) {
@@ -21,7 +21,7 @@ export function DayDetail({ date }: { date: Date }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="label-caps text-muted-foreground">
-            {reading.lunar.monthLabel} · {reading.lunar.dayLabel}
+            Lunar {reading.lunar.monthLabel}, {reading.lunar.dayLabel}
           </p>
           <h3 className="font-display text-2xl leading-tight">
             {date.toLocaleDateString("en-US", {
@@ -67,7 +67,7 @@ export function DayDetail({ date }: { date: Date }) {
           </ul>
         </div>
         <div className="surface-scroll rounded-lg p-4">
-          <p className="label-caps mb-3 flex items-center gap-1.5 text-cinnabar-ink">
+          <p className="label-caps mb-3 flex items-center gap-1.5 text-bad-ink">
             <ShieldAlert className="h-3.5 w-3.5" /> Inauspicious Hours
           </p>
           <ul className="space-y-2">
@@ -86,7 +86,7 @@ export function DayDetail({ date }: { date: Date }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <p className="label-caps mb-2 text-jade-soft">Suitable Today</p>
+          <p className="label-caps mb-2 text-jade-soft">Good for</p>
           <ul className="space-y-1.5">
             {reading.officer.good.map((a) => (
               <li key={a} className="flex items-start gap-2 text-sm">
@@ -97,7 +97,7 @@ export function DayDetail({ date }: { date: Date }) {
           </ul>
         </div>
         <div>
-          <p className="label-caps mb-2 text-cinnabar-ink">Avoid Today</p>
+          <p className="label-caps mb-2 text-bad-ink">Avoid</p>
           <ul className="space-y-1.5">
             {reading.officer.bad.map((a) => (
               <li key={a} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -119,7 +119,9 @@ export function DayDetail({ date }: { date: Date }) {
         </p>
         <p className="text-sm text-muted-foreground">{reading.dayStar.meaning}</p>
         <p className="mt-2 text-sm">
-          <span className="font-semibold text-jade-soft">Remedy: </span>
+          <span className="font-semibold text-jade-soft">
+            {reading.dayStar.nature === "auspicious" ? "Support it: " : "Remedy: "}
+          </span>
           {reading.dayStar.cure}
         </p>
         <LearnMore slug="solar-terms-monthly-star-shifts" />

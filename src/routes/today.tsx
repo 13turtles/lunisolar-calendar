@@ -6,6 +6,7 @@ import { AlmanacWidget } from "@/components/almanac-widget";
 import { DayDetail } from "@/components/day-detail";
 import { InfoSection, LiveContent } from "@/components/page-info";
 import { readDay } from "@/lib/fengshui";
+import { SECTIONS } from "@/lib/sections";
 import {
   SITE_URL,
   formatDateParam,
@@ -62,7 +63,7 @@ export const Route = createFileRoute("/today")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Daily almanac", item: URL },
+              { "@type": "ListItem", position: 2, name: SECTIONS.today.name, item: URL },
             ],
           }),
         },
@@ -90,7 +91,12 @@ function TodayPage() {
 
       <InfoSection
         title="How to read the almanac"
-        guides={["twelve-day-officers-guide", "zodiac-clash-and-harmony", "five-elements-cycles"]}
+        guides={[
+          "what-is-the-tong-shu",
+          "twelve-day-officers-guide",
+          "zodiac-clash-and-harmony",
+          "feng-shui-glossary",
+        ]}
       >
         <ul className="space-y-2">
           <li>

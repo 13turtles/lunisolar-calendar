@@ -107,7 +107,7 @@ export const ARTICLES_EXTRA: Article[] = [
   {
     slug: "twelve-day-officers-guide",
     title: "The Twelve Day Officers and What Each One Is Good For",
-    category: "Basics",
+    category: "Date Selection",
     cn: "十二建除",
     excerpt:
       "Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Completion, Receive, Open, Close — a working translation.",
@@ -129,7 +129,7 @@ export const ARTICLES_EXTRA: Article[] = [
         list: [
           "Establish (建) — first days and new ventures; unstable, so avoid digging, demolition and moving house",
           "Full (滿) — abundance, feasts, stocking up, warehousing; poor for medical procedures",
-          "Completion (成) — completions, signatures, moving in, marriage; broadly safe",
+          "Completion (成) — signatures, openings, renovation, marriage; broadly safe",
           "Open (開) — new ventures, travel, study, applications; avoid burials",
         ],
       },
@@ -141,7 +141,7 @@ export const ARTICLES_EXTRA: Article[] = [
         list: [
           "Remove (除) — clearing out, cleaning, treatment, ending contracts",
           "Balance (平) — routine work, paving, levelling, mediation, decorating",
-          "Stable (定) — settling in, planting, agreements meant to last; avoid disputes",
+          "Stable (定) — moving in, weddings, agreements meant to last; avoid travel and disputes",
           "Receive (收) — collecting debts, buying, storing, harvesting, saving",
         ],
       },
@@ -152,7 +152,7 @@ export const ARTICLES_EXTRA: Article[] = [
         ],
         list: [
           "Initiate (執) — hold what you have; adequate for routine, weak for beginnings",
-          "Destruction (破) — demolition, dentistry, breaking ground and little else",
+          "Destruction (破) — demolition, removing old fixtures and little else",
           "Danger (危) — caution, no travel, no heights, no risk-taking",
           "Close (閉) — sealing, plugging leaks, filing, ending; not for openings or surgery",
         ],
@@ -171,7 +171,7 @@ export const ARTICLES_EXTRA: Article[] = [
   {
     slug: "zodiac-clash-and-harmony",
     title: "Zodiac Clash, Harmony and Your Personal Day",
-    category: "Basics",
+    category: "Date Selection",
     cn: "沖合",
     excerpt:
       "Why a broadly auspicious day can still go badly for you — and how the six clashes and six harmonies explain it.",

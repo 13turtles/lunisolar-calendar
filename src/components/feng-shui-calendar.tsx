@@ -31,8 +31,8 @@ const RANK_LABEL = {
 
 const DOT = {
   auspicious: "bg-jade-soft",
-  neutral: "bg-gold",
-  caution: "bg-cinnabar",
+  neutral: "bg-mid",
+  caution: "bg-bad",
 } as const;
 
 type Props = {
@@ -176,9 +176,9 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
       </div>
 
       <div className="flex flex-wrap items-center gap-4 px-4 py-3 text-sm text-muted-foreground sm:px-6">
-        <Legend dot="bg-jade-soft" label="High auspiciousness" />
-        <Legend dot="bg-gold" label="Neutral" />
-        <Legend dot="bg-cinnabar" label="Caution" />
+        <Legend dot="bg-jade-soft" label="Auspicious" />
+        <Legend dot="bg-mid" label="Neutral" />
+        <Legend dot="bg-bad" label="Caution" />
       </div>
 
       <Dialog open={!!active} onOpenChange={(o) => !o && pick(null)}>

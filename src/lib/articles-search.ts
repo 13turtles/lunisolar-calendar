@@ -8,7 +8,7 @@ export const ARTICLES_SEARCH: Article[] = [
   {
     slug: "auspicious-day-to-move-house",
     title: "Choosing an Auspicious Day to Move House",
-    category: "Basics",
+    category: "Date Selection",
     cn: "遷",
     excerpt:
       "Which day officers suit moving in, which ones to avoid, and how your own zodiac animal changes the answer.",
@@ -62,7 +62,7 @@ export const ARTICLES_SEARCH: Article[] = [
   {
     slug: "wedding-date-day-officers",
     title: "Choosing a Wedding Date by the Day Officers",
-    category: "Basics",
+    category: "Date Selection",
     cn: "婚",
     excerpt:
       "Stable, Completion and Open days are the ones the almanac lists for weddings. Remove, Destruction and Close are the ones to skip.",
@@ -171,7 +171,7 @@ export const ARTICLES_SEARCH: Article[] = [
   {
     slug: "auspicious-day-to-open-a-business",
     title: "Choosing an Auspicious Day to Open a Business",
-    category: "Basics",
+    category: "Date Selection",
     cn: "開",
     excerpt:
       "Completion and Open are the day officers that list opening a business. Remove, Initiate, Destruction and Close are the ones to skip.",
@@ -226,7 +226,7 @@ export const ARTICLES_SEARCH: Article[] = [
   {
     slug: "auspicious-day-to-travel",
     title: "Choosing an Auspicious Day to Travel",
-    category: "Basics",
+    category: "Date Selection",
     cn: "行",
     excerpt:
       "Establish, Full, Completion and Open list travel as good. Stable, Initiate, Destruction, Danger and Close are the days to avoid.",
@@ -278,7 +278,7 @@ export const ARTICLES_SEARCH: Article[] = [
   {
     slug: "auspicious-day-to-sign-a-contract",
     title: "Choosing an Auspicious Day to Sign a Contract",
-    category: "Basics",
+    category: "Date Selection",
     cn: "約",
     excerpt:
       "Full and Completion list signing contracts, and Stable suits long-term agreements. Remove, Destruction and Danger are the days to avoid.",
@@ -337,7 +337,7 @@ export const ARTICLES_SEARCH: Article[] = [
   {
     slug: "auspicious-day-for-renovation",
     title: "Choosing an Auspicious Day to Start a Renovation",
-    category: "Basics",
+    category: "Date Selection",
     cn: "修",
     excerpt:
       "Completion and Open list renovation, while Destruction lists demolition. Several days list groundbreaking as one to avoid.",
@@ -393,7 +393,7 @@ export const ARTICLES_SEARCH: Article[] = [
   {
     slug: "zodiac-clash-days-by-animal",
     title: "Zodiac Clash Days: What Each Animal Should Watch",
-    category: "Basics",
+    category: "Date Selection",
     cn: "沖",
     excerpt:
       "Each of the twelve animals clashes with exactly one other. Here is the full list, how often a clash day comes round, and how to use it.",

@@ -134,7 +134,7 @@ export const ARTICLES_MORE: Article[] = [
   {
     slug: "lunar-new-year-home-preparation",
     title: "Preparing Your Home for Lunar New Year",
-    category: "Solar Terms",
+    category: "New Year",
     cn: "新年",
     excerpt:
       "Clean first, then decorate: a practical order of work for the weeks before the lunar festival, and what is traditionally left alone once it begins.",
@@ -146,13 +146,13 @@ export const ARTICLES_MORE: Article[] = [
     promise:
       "A checklist for the weeks before Lunar New Year: what to clean, what to decorate, and what to leave until the festival is over.",
     intro:
-      "Lunar New Year follows the moon and falls somewhere between late January and the middle of February. The customs around it are practical ones: finish the old year's work, make the house bright, and enter the festival with nothing left over.",
+      "Lunar New Year follows the moon and falls between 21 January and 20 February. The customs around it are practical ones: finish the old year's work, make the house bright, and enter the festival with nothing left over.",
     sections: [
       {
         heading: "Know which new year you are preparing for",
         paragraphs: [
           "Lunar New Year is a festival, not the start of the Feng Shui year. The year used for flying stars, pillars and Kua numbers begins at Li Chun, around 4 February, so in some years the festival comes first and in others it comes after. Prepare the home for the festival, then update the cures and stars at Li Chun.",
-          "In 2027, for example, the festival falls on 6 February, two days after Li Chun, so the two preparations can be done in a single fortnight.",
+          "In 2027 the festival falls on Saturday 6 February, two days after Li Chun, so both preparations fit into a single fortnight.",
         ],
       },
       {
@@ -189,9 +189,9 @@ export const ARTICLES_MORE: Article[] = [
         ],
       },
       {
-        heading: "Afterward: reset at Li Chun",
+        heading: "Li Chun: reset the stars",
         paragraphs: [
-          "When the festival is over, use Li Chun to put the practical Feng Shui in place. Remove last year's cures, place the new annual ones and set your intentions for the year.",
+          "Li Chun is the day for the practical Feng Shui: remove last year's cures, place the new annual ones and set your intentions for the year. In 2027 that is Thursday 4 February, just before the festival. In years when New Year comes early, do it once the festival is over.",
         ],
       },
     ],
