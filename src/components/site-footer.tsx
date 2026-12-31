@@ -25,12 +25,12 @@ export function SiteFooter() {
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               <li>
-                <Link to="/about" className={linkCls}>
+                <Link to="/about/" className={linkCls}>
                   About & method
                 </Link>
               </li>
               <li>
-                <Link to="/learn" className={linkCls}>
+                <Link to="/learn/" className={linkCls}>
                   Practice guides
                 </Link>
               </li>

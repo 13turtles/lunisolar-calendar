@@ -9,13 +9,7 @@ const RANK = {
   caution: { label: "Caution Day", tone: "text-cinnabar-ink", dot: "bg-cinnabar" },
 } as const;
 
-export function AlmanacWidget({
-  date,
-  headingLevel: Heading = "h2",
-}: {
-  date: Date;
-  headingLevel?: "h1" | "h2";
-}) {
+export function AlmanacWidget({ date }: { date: Date }) {
   const r = readDay(date);
   const term = currentSolarTerm(date);
   const hours = hourlyReadings(date);
@@ -28,9 +22,9 @@ export function AlmanacWidget({
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
           <div className="min-w-0">
             <p className="label-caps text-gold-soft">Today's Energy · 今日能量</p>
-            <Heading className="mt-1.5 font-display text-3xl leading-none tracking-tight sm:text-5xl">
+            <h2 className="mt-1.5 font-display text-3xl leading-none tracking-tight sm:text-5xl">
               {date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-            </Heading>
+            </h2>
             <p className="mt-2 text-sm text-primary-foreground/80">
               Lunar {r.lunar.monthLabel}, {r.lunar.dayLabel} · Year of the{" "}
               {
@@ -111,7 +105,7 @@ export function AlmanacWidget({
             <span className={`h-2 w-2 rounded-full ${rank.dot}`} /> {rank.label}
           </span>
           <Link
-            to="/calendar"
+            to="/calendar/"
             className="inline-flex items-center gap-1.5 rounded-full bg-imperial px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             <CalendarDays className="h-3.5 w-3.5" /> Full calendar

@@ -6,13 +6,13 @@ import { REPO_URL, ISSUES_URL } from "@/lib/links";
 const URL = `${SITE_URL}/about/`;
 const TITLE = "About & Method — How the Almanac Is Calculated";
 const DESC =
-  "How Xuan Kong calculates lunar dates, the 24 solar terms, day pillars, day officers, flying stars and Kua numbers, what it can and cannot tell you, and where schools of Feng Shui disagree.";
+  "How this Chinese almanac calculates lunar dates, solar terms, day officers, flying stars and Kua numbers, its limits, and where Feng Shui schools disagree.";
 
 const linkCls = "font-semibold text-gold-ink underline";
 
 function Guide({ slug, children }: { slug: string; children: ReactNode }) {
   return (
-    <Link to="/learn/$slug" params={{ slug }} className={linkCls}>
+    <Link to="/learn/$slug/" params={{ slug }} className={linkCls}>
       {children}
     </Link>
   );
@@ -25,23 +25,23 @@ const SECTIONS: { heading: string; paragraphs: ReactNode[] }[] = [
       <>
         Xuan Kong is a free reference for the Chinese almanac (Tong Shu) and classical Feng Shui. It
         shows the{" "}
-        <Link to="/today" className={linkCls}>
+        <Link to="/today/" className={linkCls}>
           almanac reading for any date
         </Link>{" "}
         from 1901 to 2100, a{" "}
-        <Link to="/calendar" className={linkCls}>
+        <Link to="/calendar/" className={linkCls}>
           monthly auspicious-day calendar
         </Link>
         ,{" "}
-        <Link to="/flying-stars" className={linkCls}>
+        <Link to="/flying-stars/" className={linkCls}>
           flying star charts
         </Link>{" "}
         and{" "}
-        <Link to="/kua" className={linkCls}>
+        <Link to="/kua/" className={linkCls}>
           Kua number directions
         </Link>
         , with short{" "}
-        <Link to="/learn" className={linkCls}>
+        <Link to="/learn/" className={linkCls}>
           guides
         </Link>{" "}
         to the ideas behind them.
@@ -105,7 +105,7 @@ const SECTIONS: { heading: string; paragraphs: ReactNode[] }[] = [
       "Feng Shui is a living tradition with many schools, and they differ on real details: how to compute the daily flying star, which activities suit which day officer, where the year changes, and how to read the eight directions for a person.",
       <>
         Where this site follows one convention, it says so in the{" "}
-        <Link to="/learn" className={linkCls}>
+        <Link to="/learn/" className={linkCls}>
           guides
         </Link>
         . If your teacher or almanac says something different, that is not necessarily an error on
@@ -117,19 +117,19 @@ const SECTIONS: { heading: string; paragraphs: ReactNode[] }[] = [
 
 const EXPLORE = [
   {
-    to: "/today",
+    to: "/today/",
     title: "Today's almanac",
     text: "Pillar, officer, best hours and remedies for any date.",
   },
-  { to: "/calendar", title: "Calendar", text: "A month of auspicious, neutral and caution days." },
+  { to: "/calendar/", title: "Calendar", text: "A month of auspicious, neutral and caution days." },
   {
-    to: "/flying-stars",
+    to: "/flying-stars/",
     title: "Flying stars",
     text: "Annual and monthly Lo Shu charts by sector.",
   },
-  { to: "/kua", title: "Kua calculator", text: "Your Kua number and eight personal directions." },
+  { to: "/kua/", title: "Kua calculator", text: "Your Kua number and eight personal directions." },
   {
-    to: "/learn",
+    to: "/learn/",
     title: "Practice guides",
     text: "Searchable guides to elements, rooms, dates and seasons.",
   },
@@ -174,7 +174,7 @@ export const Route = createFileRoute("/about")({
           about: { "@type": "Thing", name: "Chinese almanac (Tong Shu) and Feng Shui calculation" },
           license: "https://opensource.org/licenses/MIT",
           codeRepository: REPO_URL,
-          significantLink: EXPLORE.map((e) => `${SITE_URL}${e.to}/`),
+          significantLink: EXPLORE.map((e) => `${SITE_URL}${e.to}`),
         }),
       },
       {

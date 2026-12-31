@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { ClientOnly, Link } from "@tanstack/react-router";
 import { solarTermCalendar } from "@/lib/fengshui";
 import { useToday } from "@/hooks/use-today";
 import { ARTICLES } from "@/lib/articles";
@@ -108,7 +108,7 @@ export function KnowledgeHub() {
             </div>
             <h3 className="mt-2 font-display text-xl leading-tight">
               <Link
-                to="/learn/$slug"
+                to="/learn/$slug/"
                 params={{ slug: a.slug }}
                 className="transition-colors group-hover:text-gold-ink"
               >
@@ -127,7 +127,7 @@ export function KnowledgeHub() {
             <div className="mt-auto flex items-center justify-between pt-4">
               <p className="label-caps text-muted-foreground">{readingTime(a)}</p>
               <Link
-                to="/learn/$slug"
+                to="/learn/$slug/"
                 params={{ slug: a.slug }}
                 className="text-sm font-semibold text-gold-ink hover:underline"
               >
@@ -148,7 +148,12 @@ export function KnowledgeHub() {
                 <span className="text-gold-ink">{t.cn}</span> {t.name}
               </p>
               <p className="text-sm text-muted-foreground">
-                {t.label} · {monthNames[t.month - 1]} {t.day}
+                {t.label}
+                {/* Term dates move by a day between years, so the current year's are added live. */}
+                <ClientOnly fallback={null}>
+                  {" "}
+                  · {monthNames[t.month - 1]} {t.day}
+                </ClientOnly>
               </p>
             </div>
           ))}

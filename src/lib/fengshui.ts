@@ -30,7 +30,7 @@ export type DayOfficer = {
   bad: string[];
 };
 
-const OFFICERS: DayOfficer[] = [
+export const OFFICERS: DayOfficer[] = [
   {
     name: "Establish",
     cn: "建",

@@ -114,19 +114,23 @@ For a custom domain, set `BASE_PATH: /` and `VITE_SITE_URL: https://your-domain`
 
 The build prerenders every static page (home, Today, Calendar, Kua, Flying Stars, Learn and each guide) to its
 own `…/index.html`, so each has its own title, description, canonical link and share tags in the HTML that
-search engines and link previews read. The page content itself still renders in the browser. The list of pages
-is in `vite.config.ts`; add a new route there too. `scripts/postbuild.mjs` also copies the app shell to
+search engines and link previews read, along with the page's text. Anything that depends on today's date or on
+saved data goes inside `<LiveContent>` (`src/components/page-info.tsx`) and renders in the browser only, because
+the HTML is built once per deploy. The list of pages is in `vite.config.ts`; add a new route there too. `scripts/postbuild.mjs` also copies the app shell to
 `404.html`, so a link such as `/today?date=2026-02-17` still loads the app, and generates `sitemap.xml` from
-the prerendered pages. The undated `/today` page is prerendered with a generic title, since the build date
-would be stale the next day.
+the prerendered pages. Links use a trailing slash (`/today/`), which is the address GitHub Pages serves without
+a redirect. `/today/` and `/calendar/` answer every `?date=` from one HTML file, so their canonical link never
+includes the date.
 
 ## Search and AI crawlers
 
 - `robots.txt` allows search engines and link-preview bots and asks AI model-training crawlers (GPTBot,
   ClaudeBot, CCBot and others) not to fetch the site. It is a request, not enforcement.
 - `llms.txt` is generated from each page's own title and description.
-- Guide pages are prerendered with their full text and carry Article, FAQ and Breadcrumb structured data.
-  Pages that depend on today's date or on saved data render in the browser only.
+- Every page is prerendered with its text. Guides also carry Article, FAQ and Breadcrumb structured data.
+- Each guide's search title, description and dates live in `src/lib/article-seo.ts`. Change `updated` when you
+  change a guide's content; it is shown on the page and used in `sitemap.xml`. Tests check the lengths (title
+  60 characters, description 160).
 - Each guide's FAQ lives in `src/lib/article-faq.ts`; a test fails if a guide has fewer than three entries.
 
 ## Offline support

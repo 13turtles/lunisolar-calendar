@@ -66,9 +66,6 @@ const unescape = (text) =>
     .replaceAll("&quot;", '"')
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">");
-const STATIC_TEXT_PAGES = (page) =>
-  page === "about" || page === "learn" || page.startsWith("learn/");
-
 for (const page of pages) {
   const html = read(`${page ? `${page}/` : ""}index.html`);
   const where = `/${page}`;
@@ -80,13 +77,14 @@ for (const page of pages) {
     const t = unescape(title);
     if (titles.has(t)) fail(`${where}: same <title> as /${titles.get(t)}`);
     titles.set(t, page);
+    if (t.length > 60) fail(`${where}: <title> longer than 60 characters (${t.length})`);
   }
 
   const description = html.match(/<meta name="description" content="(.*?)"/s)?.[1];
   if (!description || description.length < 50) fail(`${where}: description missing or too short`);
   else {
     const d = unescape(description);
-    if (d.length > 320) fail(`${where}: description longer than 320 characters`);
+    if (d.length > 160) fail(`${where}: description longer than 160 characters (${d.length})`);
     if (descriptions.has(d)) fail(`${where}: same description as /${descriptions.get(d)}`);
     descriptions.set(d, page);
   }
@@ -105,6 +103,10 @@ for (const page of pages) {
   )) {
     try {
       JSON.parse(block[1]);
+      for (const [link] of block[1].matchAll(/https?:\/\/[^"\s]+/g)) {
+        if (link.startsWith(`${siteUrl}/`) && !link.endsWith(".png") && !sitemapUrls.includes(link))
+          fail(`${where}: structured data links to ${link}, which is not in sitemap.xml`);
+      }
     } catch {
       fail(`${where}: structured data is not valid JSON`);
     }
@@ -113,14 +115,19 @@ for (const page of pages) {
   if (/__SITE_URL__|__PRECACHE__|__BUILD__/.test(html)) fail(`${where}: unreplaced placeholder`);
   if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html)) fail(`${where}: loads Google Fonts`);
 
-  if (STATIC_TEXT_PAGES(page)) {
-    const main = html.match(/<main[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
-    const text = main
-      .replace(/<[^>]+>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (text.length < 500) fail(`${where}: page text missing from prerendered HTML`);
-    if ((main.match(/<h1[ >]/g) ?? []).length !== 1) fail(`${where}: needs exactly one <h1>`);
+  const main = html.match(/<main[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
+  const text = main
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length < 500) fail(`${where}: page text missing from prerendered HTML`);
+  if ((main.match(/<h1[ >]/g) ?? []).length !== 1) fail(`${where}: needs exactly one <h1>`);
+  // GitHub Pages redirects page links without a trailing slash.
+  for (const [, href] of main.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g)) {
+    if (!href.endsWith("/")) fail(`${where}: internal link without trailing slash: ${href}`);
+  }
+  if (page.startsWith("learn/") && !/"dateModified":"\d{4}-\d\d-\d\d"/.test(html)) {
+    fail(`${where}: guide has no dateModified`);
   }
 }
 

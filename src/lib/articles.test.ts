@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ARTICLES } from "./articles";
 import { ARTICLE_FAQ } from "./article-faq";
+import { ARTICLE_SEO, TITLE_SUFFIX } from "./article-seo";
 import { kuaNumber } from "./fengshui";
 import { readingMinutes, readingTime, relatedArticles, searchArticles } from "./article-utils";
 
@@ -15,6 +16,17 @@ describe("articles", () => {
     for (const a of ARTICLES) expect(ARTICLE_FAQ[a.slug]?.length ?? 0).toBeGreaterThanOrEqual(3);
     for (const slug of Object.keys(ARTICLE_FAQ))
       expect(ARTICLES.some((a) => a.slug === slug)).toBe(true);
+  });
+
+  it("gives every guide a search title, description and valid dates", () => {
+    expect(Object.keys(ARTICLE_SEO).sort()).toEqual(ARTICLES.map((a) => a.slug).sort());
+    for (const [slug, s] of Object.entries(ARTICLE_SEO)) {
+      expect((s.title + TITLE_SUFFIX).length, slug).toBeLessThanOrEqual(60);
+      expect(s.description.length, slug).toBeGreaterThanOrEqual(110);
+      expect(s.description.length, slug).toBeLessThanOrEqual(160);
+      for (const d of [s.published, s.updated]) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(s.updated >= s.published, slug).toBe(true);
+    }
   });
 
   it("keeps the Kua worked examples in the guide correct", () => {
