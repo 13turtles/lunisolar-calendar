@@ -40,8 +40,8 @@ export function FlyingStarGrid() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
-      <div className="surface-scroll rounded-xl p-5 sm:p-6">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+      <div className="surface-scroll rounded-xl p-3 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="label-caps text-gold-ink">Lo Shu Square · 洛書</p>
             <h2 className="font-display text-2xl leading-tight">
@@ -62,7 +62,7 @@ export function FlyingStarGrid() {
                 type="button"
                 onClick={() => setMode(m)}
                 aria-pressed={mode === m}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition-colors ${
+                className={`rounded-full px-3 py-1.5 text-sm font-semibold capitalize transition-colors ${
                   mode === m ? "bg-imperial text-primary-foreground" : "text-muted-foreground"
                 }`}
               >
@@ -72,7 +72,7 @@ export function FlyingStarGrid() {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="mt-5 grid grid-cols-3 gap-1.5 sm:gap-3">
           {grid.map(({ sector, star: n }) => {
             const info = STARS[n]!;
             const tone = NATURE[info.nature];
@@ -84,30 +84,29 @@ export function FlyingStarGrid() {
                 onClick={() => setActive(sector.key)}
                 aria-pressed={isActive}
                 aria-label={`${sector.key} sector, ${sector.lifeArea}: star ${n}, ${info.element}, ${tone.label}`}
-                className={`rounded-lg border p-2.5 text-left transition-all sm:p-4 ${tone.cell} ${
+                className={`rounded-lg border p-1.5 text-left transition-all sm:p-4 ${tone.cell} ${
                   isActive ? "ring-2 ring-gold" : ""
                 }`}
               >
                 <div className="flex items-start justify-between gap-1">
-                  <span className="label-caps text-[0.55rem] text-muted-foreground">
-                    {sector.key}
-                  </span>
+                  <span className="label-caps text-muted-foreground">{sector.key}</span>
                   <span className="font-display text-base text-muted-foreground">{sector.cn}</span>
                 </div>
                 <p className={`mt-1 font-display text-3xl leading-none sm:text-4xl ${tone.text}`}>
                   {n}
                 </p>
-                <p className="mt-1 truncate text-[0.65rem] font-medium text-foreground/75">
-                  {info.element} · {tone.label}
+                <p className="mt-1 text-sm font-medium leading-snug text-foreground/75">
+                  <span className="block">{info.element}</span>
+                  <span className="block tracking-tight sm:tracking-normal">{tone.label}</span>
                 </p>
-                <p className="hidden truncate text-[0.65rem] text-muted-foreground sm:block">
+                <p className="hidden truncate text-sm text-muted-foreground sm:block">
                   {sector.lifeArea}
                 </p>
               </button>
             );
           })}
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">
+        <p className="mt-4 text-sm text-muted-foreground">
           Orient the grid with South at the top, as in classical Chinese cartography. Tap a sector
           for its life area, active star and remedy.
         </p>
@@ -155,7 +154,7 @@ function SectorDetail({ sector, starNumber }: { sector: Sector; starNumber: numb
         <LearnMore slug="solar-terms-monthly-star-shifts" />
       </div>
 
-      <div className="mt-4 space-y-1.5 text-xs text-muted-foreground">
+      <div className="mt-4 space-y-1.5 text-sm text-muted-foreground">
         {SECTORS.map((s) => (
           <p key={s.key}>
             <span className="font-semibold text-foreground/80">{s.key}</span> — {s.lifeArea}

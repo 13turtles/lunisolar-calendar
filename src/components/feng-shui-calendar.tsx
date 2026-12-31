@@ -96,9 +96,7 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
           <h2 aria-live="polite" className="truncate font-display text-2xl leading-tight">
             {cursor.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
           </h2>
-          <p className="label-caps text-[0.6rem] text-muted-foreground">
-            Lunar {toLunar(cursor).monthLabel}
-          </p>
+          <p className="label-caps text-muted-foreground">Lunar {toLunar(cursor).monthLabel}</p>
         </div>
         <button
           type="button"
@@ -112,7 +110,7 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
 
       <div className="grid grid-cols-7 border-b border-border bg-secondary/50">
         {WEEKDAYS.map((d) => (
-          <div key={d} className="label-caps py-2 text-center text-[0.6rem] text-muted-foreground">
+          <div key={d} className="label-caps py-2 text-center text-muted-foreground">
             <span className="sr-only">{FULL_WEEKDAYS[WEEKDAYS.indexOf(d)]}</span>
             <span aria-hidden="true" className="hidden sm:inline">
               {d}
@@ -148,7 +146,7 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
               aria-label={`${longDate(d)}. Lunar ${r.lunar.monthLabel}, ${r.lunar.dayLabel}. ${r.officer.name} day officer. ${RANK_LABEL[r.rank]}.${isToday(d) ? " Today." : ""}`}
               aria-haspopup="dialog"
               aria-current={isToday(d) ? "date" : undefined}
-              className={`min-h-16 border-b border-r border-border/60 p-1.5 text-left transition-colors hover:bg-secondary sm:min-h-24 sm:p-2.5 ${
+              className={`min-h-16 border-b border-r border-border/60 p-1 text-left transition-colors hover:bg-secondary sm:min-h-24 sm:p-2.5 ${
                 isToday(d) ? "bg-gold/10 ring-1 ring-inset ring-gold" : ""
               } ${isActive ? "bg-cinnabar/10 ring-1 ring-inset ring-cinnabar" : ""}`}
             >
@@ -165,13 +163,11 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
                   className={`mt-0.5 h-2.5 w-5 shrink-0 rounded-full sm:w-7 ${DOT[r.rank]}`}
                 />
               </div>
-              <p className="mt-1 truncate text-[0.6rem] text-muted-foreground">
-                {r.lunar.dayLabel}
-              </p>
-              <p className="hidden truncate text-[0.65rem] font-medium text-foreground/70 sm:block">
+              <p className="mt-1 truncate text-sm text-muted-foreground">{r.lunar.dayLabel}</p>
+              <p className="hidden truncate text-sm font-medium text-foreground/70 lg:block">
                 {r.officer.cn} {r.officer.name}
               </p>
-              <p className="hidden truncate text-[0.6rem] text-muted-foreground sm:block">
+              <p className="hidden truncate text-sm text-muted-foreground lg:block">
                 {r.pillarCn} · {r.zodiac}
               </p>
             </button>
@@ -179,7 +175,7 @@ export function FengShuiCalendar({ selected = null, onSelect }: Props) {
         })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 px-4 py-3 text-xs text-muted-foreground sm:px-6">
+      <div className="flex flex-wrap items-center gap-4 px-4 py-3 text-sm text-muted-foreground sm:px-6">
         <Legend dot="bg-jade-soft" label="High auspiciousness" />
         <Legend dot="bg-gold" label="Neutral" />
         <Legend dot="bg-cinnabar" label="Caution" />

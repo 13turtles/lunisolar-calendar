@@ -68,7 +68,7 @@ export function KnowledgeHub() {
             type="button"
             onClick={() => setFilter(f)}
             aria-pressed={filter === f}
-            className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
               filter === f
                 ? "border-gold bg-gold/15 text-foreground"
                 : "border-border text-muted-foreground hover:border-gold/50"
@@ -79,7 +79,7 @@ export function KnowledgeHub() {
         ))}
       </div>
 
-      <p role="status" aria-live="polite" className="text-xs text-muted-foreground">
+      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
         {shown.length === 0
           ? `No guides match “${query.trim()}”${filter === "All" ? "" : ` in ${filter}`}.`
           : searching
@@ -103,7 +103,7 @@ export function KnowledgeHub() {
             className="surface-scroll group flex flex-col rounded-xl p-5 transition-shadow hover:shadow-[var(--shadow-lift)]"
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="label-caps text-[0.6rem] text-cinnabar-ink">{a.category}</span>
+              <span className="label-caps text-cinnabar-ink">{a.category}</span>
               <span className="font-display text-2xl text-gold-ink/70">{a.cn}</span>
             </div>
             <h3 className="mt-2 font-display text-xl leading-tight">
@@ -118,18 +118,18 @@ export function KnowledgeHub() {
             <p className="mt-2 text-sm text-muted-foreground">{a.excerpt}</p>
             <ul className="mt-4 space-y-1.5">
               {a.points.map((p) => (
-                <li key={p} className="flex items-start gap-2 text-xs text-foreground/80">
+                <li key={p} className="flex items-start gap-2 text-sm text-foreground/80">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-jade-soft" />
                   {p}
                 </li>
               ))}
             </ul>
             <div className="mt-auto flex items-center justify-between pt-4">
-              <p className="label-caps text-[0.6rem] text-muted-foreground">{readingTime(a)}</p>
+              <p className="label-caps text-muted-foreground">{readingTime(a)}</p>
               <Link
                 to="/learn/$slug"
                 params={{ slug: a.slug }}
-                className="text-xs font-semibold text-gold-ink hover:underline"
+                className="text-sm font-semibold text-gold-ink hover:underline"
               >
                 Read article →
               </Link>
@@ -147,7 +147,7 @@ export function KnowledgeHub() {
               <p className="text-sm font-semibold">
                 <span className="text-gold-ink">{t.cn}</span> {t.name}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t.label} · {monthNames[t.month - 1]} {t.day}
               </p>
             </div>

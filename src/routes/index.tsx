@@ -195,7 +195,7 @@ function Home() {
             </p>
             <Link
               to="/today"
-              className="label-caps mt-3 inline-flex items-center gap-1.5 text-[0.65rem] text-cinnabar-ink hover:underline"
+              className="label-caps mt-3 inline-flex items-center gap-1.5 text-cinnabar-ink hover:underline"
             >
               Full reading & remedy checklist <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -217,9 +217,9 @@ function Home() {
                 <s.icon className="h-5 w-5 shrink-0 text-cinnabar-ink" />
                 <span className="font-display text-xl leading-none">{s.title}</span>
               </span>
-              <span className="label-caps text-[0.6rem] text-gold-ink">{s.cn}</span>
+              <span className="label-caps text-gold-ink">{s.cn}</span>
               <span className="text-sm text-muted-foreground">{s.copy}</span>
-              <span className="label-caps mt-auto inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar-ink">
+              <span className="label-caps mt-auto inline-flex items-center gap-1.5 text-cinnabar-ink">
                 Open{" "}
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
               </span>
@@ -228,15 +228,25 @@ function Home() {
         </div>
       </section>
 
-      <section className="grid gap-4 rounded-xl bg-imperial p-6 text-primary-foreground sm:grid-cols-[auto_1fr] sm:items-center sm:p-8">
-        <ListChecks className="h-9 w-9 shrink-0 text-gold-soft" />
-        <div className="min-w-0">
-          <h2 className="font-display text-2xl leading-tight">A daily remedy checklist</h2>
-          <p className="mt-1.5 text-sm text-primary-foreground/80">
-            Each day's reading now comes with tickable remedies — cures for the day star, the right
-            hours to act, and the sign to handle gently. Progress is kept per date on your device.
-          </p>
-        </div>
+      <section>
+        <Link
+          to="/today"
+          hash="remedies"
+          className="group grid gap-4 rounded-xl bg-imperial p-6 text-primary-foreground transition-shadow hover:shadow-[var(--shadow-lift)] hover:ring-2 hover:ring-gold sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-8"
+        >
+          <ListChecks className="h-9 w-9 shrink-0 text-gold-soft" />
+          <div className="min-w-0">
+            <h2 className="font-display text-2xl leading-tight">A daily remedy checklist</h2>
+            <p className="mt-1.5 text-sm text-primary-foreground/80">
+              Each day's reading comes with tickable remedies — cures for the day star, the right
+              hours to act, and the sign to handle gently. Progress is kept per date on your device.
+            </p>
+          </div>
+          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-semibold text-foreground">
+            Open today's checklist
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
       </section>
     </div>
   );
@@ -245,8 +255,8 @@ function Home() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="label-caps text-[0.55rem] text-muted-foreground">{label}</dt>
-      <dd className="truncate font-semibold">{value}</dd>
+      <dt className="label-caps text-muted-foreground">{label}</dt>
+      <dd className="font-semibold">{value}</dd>
     </div>
   );
 }

@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { SITE_URL } from "@/lib/date-param";
+import { REPO_URL, ISSUES_URL } from "@/lib/links";
 
 const URL = `${SITE_URL}/about/`;
-const REPO = "https://github.com/13turtles/lunisolar-calendar";
 const TITLE = "About & Method — How the Almanac Is Calculated";
 const DESC =
   "How Xuan Kong calculates lunar dates, the 24 solar terms, day pillars, day officers, flying stars and Kua numbers, what it can and cannot tell you, and where schools of Feng Shui disagree.";
@@ -173,7 +173,7 @@ export const Route = createFileRoute("/about")({
           },
           about: { "@type": "Thing", name: "Chinese almanac (Tong Shu) and Feng Shui calculation" },
           license: "https://opensource.org/licenses/MIT",
-          codeRepository: REPO,
+          codeRepository: REPO_URL,
           significantLink: EXPLORE.map((e) => `${SITE_URL}${e.to}/`),
         }),
       },
@@ -219,12 +219,15 @@ function AboutPage() {
       <section className="surface-scroll space-y-3 rounded-xl p-5">
         <h2 className="font-display text-2xl leading-tight">Source code and corrections</h2>
         <p className="text-sm leading-relaxed text-foreground/85">
-          The code is open source under the MIT licence. If you spot a wrong date or a mistake in a
-          guide, please open an issue on{" "}
-          <a className="font-semibold text-gold-ink underline" href={REPO}>
-            GitHub
+          If you spot a wrong date or a mistake in a guide, please{" "}
+          <a className={linkCls} href={ISSUES_URL} target="_blank" rel="noreferrer">
+            report the error on GitHub<span className="sr-only"> (opens in a new tab)</span>
           </a>
-          .
+          . You need a free GitHub account, and reports are public. The{" "}
+          <a className={linkCls} href={REPO_URL}>
+            source code
+          </a>{" "}
+          is open under the MIT licence.
         </p>
       </section>
 
@@ -238,7 +241,7 @@ function AboutPage() {
               <Link to={e.to} className="font-display text-lg leading-snug hover:text-gold-ink">
                 {e.title} →
               </Link>
-              <p className="mt-1 text-xs text-muted-foreground">{e.text}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{e.text}</p>
             </li>
           ))}
         </ul>

@@ -157,7 +157,7 @@ function TodayPage() {
             <Link
               to="/today"
               search={{}}
-              className="label-caps rounded-full border border-border px-3 py-1.5 text-[0.6rem] transition-colors hover:border-gold hover:text-gold-ink"
+              className="label-caps rounded-full border border-border px-3 py-1.5 transition-colors hover:border-gold hover:text-gold-ink"
             >
               Back to today
             </Link>
@@ -166,7 +166,7 @@ function TodayPage() {
         <Link
           to="/calendar"
           search={{ date: formatDateParam(date) }}
-          className="label-caps inline-flex items-center gap-1.5 text-[0.6rem] text-cinnabar-ink hover:underline"
+          className="label-caps inline-flex items-center gap-1.5 text-cinnabar-ink hover:underline"
         >
           <CalendarDays className="h-3.5 w-3.5" /> See this day in the calendar
         </Link>

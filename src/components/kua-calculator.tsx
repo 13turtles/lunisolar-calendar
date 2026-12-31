@@ -137,7 +137,7 @@ export function KuaCalculator() {
               <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full bg-imperial text-primary-foreground">
                 <div className="text-center">
                   <p className="font-display text-4xl leading-none">{result}</p>
-                  <p className="label-caps text-[0.5rem] text-gold-soft">Kua</p>
+                  <p className="label-caps text-gold-soft">Kua</p>
                 </div>
               </div>
               <div className="min-w-0">
@@ -169,7 +169,7 @@ export function KuaCalculator() {
                         <span className="block truncate text-sm font-semibold">
                           {goodDirs[i]} · {m.label}
                         </span>
-                        <span className="block truncate text-xs text-muted-foreground">
+                        <span className="block truncate text-sm text-muted-foreground">
                           {m.sub}
                         </span>
                       </span>
@@ -182,12 +182,12 @@ export function KuaCalculator() {
                 <ul className="mt-3 space-y-3">
                   {BAD_META.map((m, i) => (
                     <li key={m.key} className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cinnabar/40 text-xs font-bold text-cinnabar-ink">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cinnabar/40 text-sm font-bold text-cinnabar-ink">
                         {badDirs[i]}
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold">{m.label}</span>
-                        <span className="block truncate text-xs text-muted-foreground">
+                        <span className="block truncate text-sm text-muted-foreground">
                           {m.sub}
                         </span>
                       </span>
@@ -223,7 +223,7 @@ export function KuaCalculator() {
                       >
                         <p className="text-sm font-bold">{d}</p>
                         <p
-                          className={`text-[0.6rem] leading-tight ${
+                          className={`text-sm leading-tight ${
                             isGood ? "text-jade-soft" : "text-cinnabar-ink"
                           }`}
                         >

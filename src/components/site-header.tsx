@@ -28,9 +28,7 @@ export function SiteHeader() {
             <span className="block truncate font-display text-xl leading-none tracking-tight">
               Xuan Kong
             </span>
-            <span className="label-caps block text-[0.6rem] text-muted-foreground">
-              Feng Shui Almanac
-            </span>
+            <span className="label-caps block text-muted-foreground">Feng Shui Almanac</span>
           </span>
         </Link>
 
@@ -61,7 +59,7 @@ export function SiteHeader() {
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors data-[status=active]:bg-secondary data-[status=active]:text-cinnabar-ink"
+              className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors data-[status=active]:bg-secondary data-[status=active]:text-cinnabar-ink"
             >
               <item.icon className="h-3.5 w-3.5" />
               {item.label}
@@ -83,7 +81,7 @@ export function BottomNav() {
               <Link
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className="flex flex-col items-center gap-1 py-2.5 text-[0.65rem] font-medium text-muted-foreground data-[status=active]:text-cinnabar-ink"
+                className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium text-muted-foreground data-[status=active]:text-cinnabar-ink"
               >
                 <item.icon className="h-5 w-5" />
                 <span className="truncate">{item.label.replace("Today's ", "")}</span>
@@ -93,7 +91,7 @@ export function BottomNav() {
           <li>
             <Link
               to="/flying-stars"
-              className="flex flex-col items-center gap-1 py-2.5 text-[0.65rem] font-medium text-muted-foreground data-[status=active]:text-cinnabar-ink"
+              className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium text-muted-foreground data-[status=active]:text-cinnabar-ink"
             >
               <Sparkles className="h-5 w-5" />
               <span>Stars</span>
