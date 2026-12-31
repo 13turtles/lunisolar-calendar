@@ -1,7 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-
-const KEY = "fs-theme";
+import { THEME_KEY as KEY } from "@/lib/theme";
 
 // The source of truth is the `dark` class on <html>; components subscribe to changes of it.
 const listeners = new Set<() => void>();
@@ -48,7 +47,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle colour theme"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-gold hover:text-gold-ink"
     >
       {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}

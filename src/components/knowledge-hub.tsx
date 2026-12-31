@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import { LearnMore } from "@/components/learn-more";
 import { ClientOnly, Link } from "@tanstack/react-router";
 import { solarTermCalendar } from "@/lib/fengshui";
 import { useToday } from "@/hooks/use-today";
 import { ARTICLES } from "@/lib/articles";
+import { ARTICLE_CATEGORIES } from "@/lib/article-types";
 import { readingTime, searchArticles } from "@/lib/article-utils";
 
 const monthNames = [
@@ -21,7 +23,7 @@ const monthNames = [
   "Dec",
 ];
 
-const FILTERS = ["All", "Basics", "Room Guides", "Solar Terms"] as const;
+const FILTERS = ["All", ...ARTICLE_CATEGORIES] as const;
 
 export function KnowledgeHub() {
   const year = useToday().getFullYear();
@@ -45,7 +47,7 @@ export function KnowledgeHub() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search guides: kitchen, moving house, solstice…"
+          placeholder="Search guides: new year, kitchen, wedding…"
           aria-label="Search guides"
           className="w-full rounded-full border border-border bg-background py-2 pl-9 pr-9 text-sm placeholder:text-muted-foreground/70 focus:border-gold focus:outline-none"
         />
@@ -131,7 +133,7 @@ export function KnowledgeHub() {
                 params={{ slug: a.slug }}
                 className="text-sm font-semibold text-gold-ink hover:underline"
               >
-                Read article →
+                Read guide →
               </Link>
             </div>
           </article>
@@ -140,7 +142,12 @@ export function KnowledgeHub() {
 
       <div className="surface-scroll rounded-xl p-5 sm:p-6">
         <p className="label-caps text-gold-ink">The 24 Solar Terms · 二十四節氣</p>
-        <h3 className="mt-1 font-display text-2xl">The year's energetic checkpoints</h3>
+        <h3 className="mt-1 font-display text-2xl">The sun's calendar</h3>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          The solar terms divide the year by the position of the sun, about 15 days each. Every
+          second one opens a new Feng Shui month.
+        </p>
+        <LearnMore slug="24-solar-terms-2027" />
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {terms.map((t) => (
             <div key={t.name} className="rounded-lg bg-secondary/60 px-3 py-2">

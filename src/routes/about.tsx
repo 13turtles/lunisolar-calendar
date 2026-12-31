@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { SITE_URL } from "@/lib/date-param";
 import { REPO_URL, ISSUES_URL } from "@/lib/links";
+import { SECTIONS as SITE } from "@/lib/sections";
 
 const URL = `${SITE_URL}/about/`;
 const TITLE = "About & Method — How the Almanac Is Calculated";
@@ -46,7 +47,7 @@ const SECTIONS: { heading: string; paragraphs: ReactNode[] }[] = [
         </Link>{" "}
         to the ideas behind them.
       </>,
-      "Everything is calculated in your browser. There are no accounts, nothing you enter is sent anywhere, and the only things saved on your device are your colour theme and the remedy checklist ticks.",
+      "Everything is calculated in your browser. There are no accounts, nothing you enter is sent anywhere, and the only things saved on your device are your colour choices and the remedy checklist ticks.",
     ],
   },
   {
@@ -118,24 +119,30 @@ const SECTIONS: { heading: string; paragraphs: ReactNode[] }[] = [
 const EXPLORE = [
   {
     to: "/today/",
-    title: "Today's almanac",
+    title: SITE.today.name,
     text: "Pillar, officer, best hours and remedies for any date.",
   },
-  { to: "/calendar/", title: "Calendar", text: "A month of auspicious, neutral and caution days." },
+  {
+    to: "/calendar/",
+    title: SITE.calendar.name,
+    text: "A month of auspicious, neutral and caution days.",
+  },
   {
     to: "/flying-stars/",
-    title: "Flying stars",
+    title: SITE.stars.name,
     text: "Annual and monthly Lo Shu charts by sector.",
   },
-  { to: "/kua/", title: "Kua calculator", text: "Your Kua number and eight personal directions." },
+  { to: "/kua/", title: SITE.kua.name, text: "Your Kua number and eight personal directions." },
   {
     to: "/learn/",
-    title: "Practice guides",
+    title: SITE.guides.name,
     text: "Searchable guides to elements, rooms, dates and seasons.",
   },
 ] as const;
 
 const START_GUIDES = [
+  ["what-is-the-tong-shu", "What is the Tong Shu?"],
+  ["feng-shui-glossary", "Glossary of terms"],
   ["five-elements-cycles", "The five elements and their cycles"],
   ["bagua-map-floor-plan", "Placing the Bagua map on a floor plan"],
   ["twelve-day-officers-guide", "The twelve day officers"],

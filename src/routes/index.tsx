@@ -9,11 +9,14 @@ import {
   Sun,
 } from "lucide-react";
 import { BaguaMark } from "@/components/bagua-mark";
+import { LearnMore } from "@/components/learn-more";
+import { NewYearBanner } from "@/components/new-year-banner";
 import { InfoSection, LiveContent } from "@/components/page-info";
 import { useToday } from "@/hooks/use-today";
 import { SITE_URL } from "@/lib/date-param";
 import { currentSolarTerm, readDay } from "@/lib/fengshui";
-import { pillarCn, solarYear } from "@/lib/lunar";
+import { ZODIAC, pillarCn, solarYear } from "@/lib/lunar";
+import { SECTIONS } from "@/lib/sections";
 
 const URL = `${SITE_URL}/`;
 const TITLE = "Chinese Almanac & Feng Shui Calendar | Xuan Kong";
@@ -64,23 +67,12 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "Sections of the Xuan Kong almanac",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Today's almanac", url: `${URL}today/` },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Interactive calendar",
-              url: `${URL}calendar/`,
-            },
-            { "@type": "ListItem", position: 3, name: "Kua calculator", url: `${URL}kua/` },
-            { "@type": "ListItem", position: 4, name: "Flying stars", url: `${URL}flying-stars/` },
-            {
-              "@type": "ListItem",
-              position: 5,
-              name: "Practices & knowledge",
-              url: `${URL}learn/`,
-            },
-          ],
+          itemListElement: CARDS.map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: s.name,
+            url: `${SITE_URL}${s.to}`,
+          })),
         }),
       },
     ],
@@ -90,45 +82,40 @@ export const Route = createFileRoute("/")({
 
 const RANK_TONE = {
   auspicious: "text-jade-soft",
-  neutral: "text-gold-ink",
-  caution: "text-cinnabar-ink",
+  neutral: "text-mid-ink",
+  caution: "text-bad-ink",
 } as const;
 
-const SECTIONS = [
+const CARDS = [
   {
-    to: "/today/",
+    ...SECTIONS.today,
     icon: Sun,
-    title: "Today's Almanac",
     cn: "今日通書",
-    copy: "The full Tong Shu reading for today — pillar, officer, hourly timing and remedies.",
+    copy: "What the day is good and bad for, its best hours, the zodiac clash and small remedies.",
   },
   {
-    to: "/calendar/",
+    ...SECTIONS.calendar,
     icon: CalendarDays,
-    title: "Interactive Calendar",
     cn: "通書曆",
-    copy: "Scan the month for auspicious, neutral and caution days before you commit to a date.",
+    copy: "Compare the auspicious, neutral and caution days of a month before you fix a date.",
   },
   {
-    to: "/kua/",
+    ...SECTIONS.kua,
     icon: Compass,
-    title: "Kua Calculator",
     cn: "本命卦",
-    copy: "Your personal number, trigram group and eight compass directions from your birth year.",
+    copy: "Your personal number and your four good and four bad directions, from your birth year.",
   },
   {
-    to: "/flying-stars/",
+    ...SECTIONS.stars,
     icon: Grid3x3,
-    title: "Flying Stars",
     cn: "玄空飛星",
-    copy: "Annual and monthly Lo Shu charts showing which sector of your home needs attention.",
+    copy: "Which parts of your home to use more this year, and which to keep quiet.",
   },
   {
-    to: "/learn/",
+    ...SECTIONS.guides,
     icon: GraduationCap,
-    title: "Practices & Knowledge",
     cn: "學習",
-    copy: "Foundations, room-by-room placement guides and the rhythm of the 24 solar terms.",
+    copy: "Lunar New Year, the basics, choosing a date, room by room and the 24 solar terms.",
   },
 ] as const;
 
@@ -169,11 +156,13 @@ function Home() {
         </div>
       </section>
 
+      <NewYearBanner />
+
       <section>
         <p className="label-caps text-gold-ink">Explore · 探索</p>
         <h2 className="font-display text-3xl leading-tight">Everything in the almanac</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SECTIONS.map((s) => (
+          {CARDS.map((s) => (
             <Link
               key={s.to}
               to={s.to}
@@ -181,7 +170,7 @@ function Home() {
             >
               <span className="flex items-center gap-2.5">
                 <s.icon className="h-5 w-5 shrink-0 text-cinnabar-ink" />
-                <span className="font-display text-xl leading-none">{s.title}</span>
+                <span className="font-display text-xl leading-none">{s.name}</span>
               </span>
               <span className="label-caps text-gold-ink">{s.cn}</span>
               <span className="text-sm text-muted-foreground">{s.copy}</span>
@@ -203,7 +192,7 @@ function Home() {
           <ListChecks className="h-9 w-9 shrink-0 text-gold-soft" />
           <div className="min-w-0">
             <h2 className="font-display text-2xl leading-tight">A daily remedy checklist</h2>
-            <p className="mt-1.5 text-sm text-primary-foreground/80">
+            <p className="mt-1.5 text-sm text-primary-foreground/90">
               Each day's reading comes with tickable remedies — cures for the day star, the right
               hours to act, and the sign to handle gently. Progress is kept per date on your device.
             </p>
@@ -218,7 +207,7 @@ function Home() {
       <div className="grid gap-8 lg:grid-cols-2">
         <InfoSection
           title="What is the Chinese almanac?"
-          guides={["twelve-day-officers-guide", "feng-shui-month-vs-lunar-month"]}
+          guides={["what-is-the-tong-shu", "twelve-day-officers-guide", "feng-shui-glossary"]}
         >
           <p>
             The Chinese almanac, or Tong Shu (通書), is a calendar that says what each day is good
@@ -274,12 +263,12 @@ function TodayCard() {
         </span>
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-        <Stat label="Lunar" value={`${r.lunar.monthLabel} ${r.lunar.dayLabel}`} />
+        <Stat label="Lunar date" value={`${r.lunar.monthLabel}, ${r.lunar.dayLabel}`} />
         <Stat label="Day pillar" value={`${r.pillarLabel} (${r.pillarCn})`} />
-        <Stat label="Zodiac" value={`${r.zodiac} · clashes ${r.clash}`} />
+        <Stat label="Zodiac day" value={`${r.zodiac} · clashes ${r.clash}`} />
         <Stat label="Solar term" value={`${term.cn} ${term.name}`} />
         <Stat label="Day officer" value={`${r.officer.cn} ${r.officer.name}`} />
-        <Stat label={`Year ${year}`} value={pillarCn(r.year)} />
+        <Stat label={`Year ${year}`} value={`${ZODIAC[r.year.branch]} (${pillarCn(r.year)})`} />
       </dl>
       <p className={`mt-4 text-sm font-semibold ${RANK_TONE[r.rank]}`}>
         {r.rank === "auspicious"
@@ -294,6 +283,9 @@ function TodayCard() {
       >
         Full reading & remedy checklist <ArrowRight className="h-3.5 w-3.5" />
       </Link>
+      <div>
+        <LearnMore slug="feng-shui-glossary" label="What do these terms mean?" />
+      </div>
     </div>
   );
 }

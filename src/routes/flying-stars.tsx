@@ -3,6 +3,7 @@ import { FlyingStarGrid } from "@/components/flying-star-grid";
 import { InfoSection, LiveContent } from "@/components/page-info";
 import { STARS } from "@/lib/fengshui";
 import { SITE_URL } from "@/lib/date-param";
+import { SECTIONS } from "@/lib/sections";
 
 const URL = `${SITE_URL}/flying-stars/`;
 const TITLE = "Flying Star Chart: Annual & Monthly Feng Shui";
@@ -50,7 +51,7 @@ export const Route = createFileRoute("/flying-stars")({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Flying stars", item: URL },
+            { "@type": "ListItem", position: 2, name: SECTIONS.stars.name, item: URL },
           ],
         }),
       },
@@ -84,6 +85,8 @@ function FlyingStarsPage() {
       <InfoSection
         title="How to use the chart"
         guides={[
+          "feng-shui-2027-flying-stars",
+          "tai-sui-three-killings-2027",
           "how-to-read-a-flying-star-chart",
           "li-chun-annual-star-reset",
           "solar-terms-monthly-star-shifts",
@@ -96,8 +99,9 @@ function FlyingStarsPage() {
         </p>
         <p>
           The annual chart changes at Li Chun, around 4 February, and the monthly chart at the solar
-          term that opens each Feng Shui month. Deal with the afflicted sectors first, above all
-          star 5, by keeping them quiet and free of renovation work.
+          term that opens each Feng Shui month. A sector is called afflicted when a difficult star
+          sits there. Deal with these first, above all star 5, by keeping them quiet and free of
+          renovation work.
         </p>
       </InfoSection>
 

@@ -59,21 +59,7 @@ export const ZODIAC = [
   "Pig",
 ];
 
-const LUNAR_MONTHS_CN = [
-  "Zheng",
-  "Er",
-  "San",
-  "Si",
-  "Wu",
-  "Liu",
-  "Qi",
-  "Ba",
-  "Jiu",
-  "Shi",
-  "Dong",
-  "La",
-];
-const LUNAR_DAYS_CN = [
+const ORDINALS = [
   "1st",
   "2nd",
   "3rd",
@@ -184,8 +170,8 @@ export function toLunar(date: Date): LunarDate {
     month,
     day,
     isLeapMonth: isLeap,
-    monthLabel: `${isLeap ? "Leap " : ""}${LUNAR_MONTHS_CN[month - 1]} Month`,
-    dayLabel: LUNAR_DAYS_CN[day - 1] ?? `${day}`,
+    monthLabel: `${isLeap ? "leap " : ""}${ORDINALS[month - 1]} month`,
+    dayLabel: ORDINALS[day - 1] ?? `${day}`,
   };
 }
 

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { FengShuiCalendar } from "@/components/feng-shui-calendar";
 import { InfoSection, LiveContent } from "@/components/page-info";
 import { OFFICERS } from "@/lib/fengshui";
+import { SECTIONS } from "@/lib/sections";
 import {
   SITE_URL,
   formatDateParam,
@@ -58,7 +59,7 @@ export const Route = createFileRoute("/calendar")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Calendar", item: URL },
+              { "@type": "ListItem", position: 2, name: SECTIONS.calendar.name, item: URL },
             ],
           }),
         },
@@ -84,7 +85,7 @@ function CalendarPage() {
           Chinese lunar calendar & auspicious days
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Each cell carries its lunar date, day pillar and Day Officer. Select a day for hourly
+          Each cell carries its lunar date, day pillar and day officer. Select a day for hourly
           auspicious timing, its flying star energy and the recommended remedies — the address bar
           updates so any date is shareable.
         </p>
@@ -122,6 +123,7 @@ function CalendarPage() {
       <InfoSection
         title="Choose a date for your plans"
         guides={[
+          "auspicious-dates-2027",
           "wedding-date-day-officers",
           "auspicious-day-to-move-house",
           "auspicious-day-to-open-a-business",
@@ -136,11 +138,14 @@ function CalendarPage() {
         </p>
       </InfoSection>
 
-      <InfoSection title="Lunar dates and solar terms" guides={["feng-shui-month-vs-lunar-month"]}>
+      <InfoSection
+        title="Lunar dates and solar terms"
+        guides={["chinese-new-year-2027", "24-solar-terms-2027", "feng-shui-month-vs-lunar-month"]}
+      >
         <p>
           The lunar date in each cell counts from the new moon and sets festivals such as Lunar New
-          Year, which falls between late January and late February. The pillars and day officers
-          follow the solar terms instead, so their year starts at Li Chun, around 4 February.
+          Year, which falls between 21 January and 20 February. The pillars and day officers follow
+          the solar terms instead, so their year starts at Li Chun, around 4 February.
         </p>
       </InfoSection>
     </div>

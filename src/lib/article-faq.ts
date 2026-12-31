@@ -2,6 +2,136 @@ export type Faq = { q: string; a: string };
 
 /** Short questions and answers shown at the end of each guide (and as FAQ structured data). */
 export const ARTICLE_FAQ: Record<string, Faq[]> = {
+  "chinese-new-year-2027": [
+    {
+      q: "When is Chinese New Year 2027?",
+      a: "Chinese New Year 2027 is on Saturday 6 February 2027. New Year's Eve, with the reunion dinner, is Friday 5 February, and the festival ends with the Lantern Festival on Saturday 20 February.",
+    },
+    {
+      q: "What animal is Chinese New Year 2027?",
+      a: "2027 is the Year of the Goat, in full the Fire Goat (Ding Wei). It is also called the Year of the Sheep or the Ram.",
+    },
+    {
+      q: "How long is the Chinese New Year holiday in 2027?",
+      a: "The festival itself lasts 15 days. The official public holiday in mainland China is nine days, from 5 to 13 February 2027.",
+    },
+    {
+      q: "When is the next Chinese New Year after 2027?",
+      a: "The Year of the Monkey begins on 26 January 2028.",
+    },
+  ],
+  "year-of-the-goat-2027": [
+    {
+      q: "Is 2027 the Year of the Goat or the Sheep?",
+      a: "Both. The Chinese word yang covers goats, sheep and rams, so Year of the Goat, Year of the Sheep and Year of the Ram are the same year.",
+    },
+    {
+      q: "Which years are Goat years?",
+      a: "Goat years include 1943, 1955, 1967, 1979, 1991, 2003, 2015 and 2027. The lunar year starts in late January or February, so check the exact date if your birthday is early in the year.",
+    },
+    {
+      q: "Is a baby born in January 2027 a Goat?",
+      a: "No. Until 4 February 2027 both the lunar calendar and the almanac count the birth as the Year of the Horse. The Goat begins on 4 February by the almanac and on 6 February by the lunar calendar.",
+    },
+  ],
+  "feng-shui-2027-flying-stars": [
+    {
+      q: "Where is the wealth star in 2027?",
+      a: "Star 8, the White Wealth Star, is in the Southeast in 2027. Star 9, which stands for future prosperity, is in the centre.",
+    },
+    {
+      q: "Where is the Five Yellow in 2027?",
+      a: "Star 5, the Yellow Misfortune Star, is in the North from 4 February 2027 to 3 February 2028. Keep the area quiet, avoid renovation there and place metal.",
+    },
+    {
+      q: "When do the 2027 flying stars start?",
+      a: "They start at Li Chun, on 4 February 2027, two days before Lunar New Year. Move your annual cures on that day or soon after.",
+    },
+  ],
+  "tai-sui-three-killings-2027": [
+    {
+      q: "Which zodiac signs offend the Tai Sui in 2027?",
+      a: "Goat, Ox, Dog and Rat. The Goat is in its own zodiac year, the Ox is in direct clash, the Dog has a punishment relationship and the Rat a harm relationship with the year.",
+    },
+    {
+      q: "Where is the Tai Sui in 2027?",
+      a: "In the Southwest, the direction of the Goat. The Sui Po, or Year Breaker, is opposite in the Northeast, and the Three Killings are in the West.",
+    },
+    {
+      q: "Can I renovate in the Southwest in 2027?",
+      a: "Tradition advises against digging, drilling and demolition in the Southwest, Northeast and West in 2027. If the work cannot wait, start it from another part of the home, pick a favourable day and keep it short.",
+    },
+  ],
+  "lunar-new-year-customs-day-by-day": [
+    {
+      q: "What should you not do on the first day of Lunar New Year?",
+      a: "Common taboos are sweeping, taking out the rubbish, washing your hair, using scissors or knives, breaking things and lending money. Each stands for losing the new year's luck.",
+    },
+    {
+      q: "Why do people stay at home on the third day?",
+      a: "The third day is called Red Mouth day. Arguments are said to come easily, so many families rest instead of visiting. In 2027 it is Monday 8 February.",
+    },
+    {
+      q: "When does Lunar New Year end?",
+      a: "It ends on the 15th day with the Lantern Festival, which is Saturday 20 February in 2027.",
+    },
+  ],
+  "auspicious-dates-2027": [
+    {
+      q: "What are good wedding dates in 2027?",
+      a: "By the day officers, good weekend dates include 14 and 20 February, 21 March, 11 and 17 April, 30 May, 5, 6 and 12 June, 11, 25 and 31 July and 11 and 25 September. Skip any day that clashes with your own or your partner's sign.",
+    },
+    {
+      q: "Is 2027 a widow year?",
+      a: "The lunar Year of the Goat contains no Li Chun, which is popularly called a blind or widow year. It is a feature of the calendar and the day officers take no account of it, but some families prefer to marry before 6 February 2027 or from 26 January 2028.",
+    },
+    {
+      q: "What does the animal in brackets mean?",
+      a: "It is the zodiac sign that clashes with the day. People born under that sign should pick another date.",
+    },
+  ],
+  "what-is-the-tong-shu": [
+    {
+      q: "What is the Tong Shu used for?",
+      a: "It is used to choose a good day for weddings, moving house, travel, contracts and business openings, and to see which activities to avoid on a given day.",
+    },
+    {
+      q: "Is Tong Shu the same as Tong Sheng and Huang Li?",
+      a: "Yes. Tong Shu and Tong Sheng are two names for the same almanac, and Huang Li, the yellow calendar, is the usual name in mainland China.",
+    },
+    {
+      q: "Do I need a printed almanac?",
+      a: "No. The daily reading and the calendar on this site give the lunar date, day officer, clash, best hours and flying star for any date from 1901 to 2100. A printed almanac contains more layers.",
+    },
+  ],
+  "feng-shui-glossary": [
+    {
+      q: "What is a day pillar?",
+      a: "It is the pair of Chinese characters, one heavenly stem and one earthly branch, that names the day in a repeating cycle of 60. The branch gives the day its zodiac animal.",
+    },
+    {
+      q: "What does afflicted mean in Feng Shui?",
+      a: "An afflicted sector is a part of the home that holds a difficult flying star for the year or month. The usual advice is to keep it quiet, avoid renovation and use a remedy.",
+    },
+    {
+      q: "What is the difference between Kua and Gua?",
+      a: "None. Both are spellings of the same Chinese word for trigram. This site writes Kua.",
+    },
+  ],
+  "24-solar-terms-2027": [
+    {
+      q: "When does each solar term change?",
+      a: "About every 15 days, when the sun has moved another 15 degrees. Each term falls on nearly the same date every year.",
+    },
+    {
+      q: "Which solar term starts the Chinese solar year?",
+      a: "Li Chun, the Start of Spring, on 4 February 2027. It opens the Feng Shui year, which is different from Lunar New Year on 6 February.",
+    },
+    {
+      q: "When are the solstices and equinoxes in 2027?",
+      a: "In China Standard Time the spring equinox (Chun Fen) is on 21 March, the summer solstice (Xia Zhi) on 21 June, the autumn equinox (Qiu Fen) on 23 September and the winter solstice (Dong Zhi) on 22 December 2027.",
+    },
+  ],
   "five-elements-cycles": [
     {
       q: "What is the order of the five elements?",

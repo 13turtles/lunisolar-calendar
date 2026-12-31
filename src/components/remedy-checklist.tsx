@@ -35,7 +35,7 @@ export function RemedyChecklist({ date }: { date: Date }) {
     return [
       {
         id: "star",
-        title: `Cure the #${r.dayStar.number} ${r.dayStar.name} star`,
+        title: `${r.dayStar.nature === "auspicious" ? "Support" : "Calm"} the #${r.dayStar.number} ${r.dayStar.name}`,
         detail: r.dayStar.cure,
       },
       {
@@ -45,8 +45,8 @@ export function RemedyChecklist({ date }: { date: Date }) {
       },
       {
         id: "officer",
-        title: `Use the ${r.officer.name} officer`,
-        detail: `Favourable today: ${r.officer.good.slice(0, 2).join(", ").toLowerCase()}.`,
+        title: `Use the ${r.officer.name} day officer`,
+        detail: `Good for ${r.officer.good.slice(0, 2).join(", ").toLowerCase()}.`,
       },
       ...(best
         ? [
@@ -69,7 +69,7 @@ export function RemedyChecklist({ date }: { date: Date }) {
       {
         id: "clash",
         title: `Take care around the ${r.clash}`,
-        detail: `${r.zodiac} clashes with ${r.clash} today — postpone friction-prone meetings with that sign.`,
+        detail: `${r.zodiac} clashes with ${r.clash} on this day — postpone friction-prone meetings with that sign.`,
       },
     ];
   }, [date]);

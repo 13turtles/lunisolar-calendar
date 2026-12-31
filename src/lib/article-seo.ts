@@ -20,6 +20,51 @@ const seo = (
 ): ArticleSeo => ({ title, description, published, updated });
 
 export const ARTICLE_SEO: Record<string, ArticleSeo> = {
+  "chinese-new-year-2027": seo(
+    "Chinese New Year 2027: Date & Key Days",
+    "Chinese New Year 2027 is on Saturday 6 February and starts the Year of the Goat. See New Year's Eve, Li Chun, the Lantern Festival and the public holidays.",
+    "2026-12-31",
+  ),
+  "year-of-the-goat-2027": seo(
+    "Year of the Goat 2027: Fire Goat or Sheep?",
+    "2027 is the Year of the Fire Goat, also called Sheep or Ram. Its meaning, all Goat birth years, and which animal you are if born in January or February.",
+    "2026-12-31",
+  ),
+  "feng-shui-2027-flying-stars": seo(
+    "Feng Shui 2027: Flying Star Chart & Cures",
+    "The 2027 flying star chart sector by sector: wealth star 8 in the Southeast, star 5 in the North, star 2 in the West, with cures to place on 4 February.",
+    "2026-12-31",
+  ),
+  "tai-sui-three-killings-2027": seo(
+    "Tai Sui 2027: Signs, Direction & Remedies",
+    "Tai Sui 2027 is in the Southwest and the Three Killings in the West. See why Goat, Ox, Dog and Rat meet the Tai Sui this year and what you can do about it.",
+    "2026-12-31",
+  ),
+  "lunar-new-year-customs-day-by-day": seo(
+    "Lunar New Year Customs & Taboos by Day",
+    "What to do on each of the 15 days of Lunar New Year, from the reunion dinner to the Lantern Festival, with taboos, their meaning and all dates for 2027.",
+    "2026-12-31",
+  ),
+  "auspicious-dates-2027": seo(
+    "Auspicious Dates 2027: Wedding & Moving",
+    "Auspicious dates in 2027 from the Chinese almanac: weekend wedding dates, days to move house and days to open a business, each with its zodiac clash.",
+    "2026-12-31",
+  ),
+  "what-is-the-tong-shu": seo(
+    "What Is the Tong Shu? Chinese Almanac Guide",
+    "The Tong Shu, Tong Sheng or Huang Li is the Chinese almanac. Learn what it contains, how to read a day's entry and how to choose a good date in five steps.",
+    "2026-12-31",
+  ),
+  "feng-shui-glossary": seo(
+    "Feng Shui Glossary: Terms Explained",
+    "Plain definitions of Feng Shui and Chinese almanac terms: Bagua, chi, day officer, pillar, flying stars, Kua number, Li Chun, Tai Sui and Three Killings.",
+    "2026-12-31",
+  ),
+  "24-solar-terms-2027": seo(
+    "24 Solar Terms 2027: Dates & Meanings",
+    "All 24 Chinese solar terms (Jie Qi) with their 2027 dates and meanings, from Li Chun on 4 February to Da Han, and the twelve that open a Feng Shui month.",
+    "2026-12-31",
+  ),
   "five-elements-cycles": seo(
     "Five Elements in Feng Shui: Cycles & Colours",
     "How Wood, Fire, Earth, Metal and Water feed and control each other in Feng Shui, and how to match each element to shapes, colours and materials at home.",
@@ -69,6 +114,8 @@ export const ARTICLE_SEO: Record<string, ArticleSeo> = {
   "twelve-day-officers-guide": seo(
     "12 Day Officers of the Chinese Almanac",
     "What each of the twelve day officers in the Tong Shu means, from Establish and Remove to Open and Close, and which activities suit or do not suit each day.",
+    "2026-12-19",
+    "2026-12-31",
   ),
   "zodiac-clash-and-harmony": seo(
     "Chinese Zodiac Clash & Harmony Explained",
@@ -156,6 +203,7 @@ export const ARTICLE_SEO: Record<string, ArticleSeo> = {
     "Lunar New Year Cleaning & Decorating Guide",
     "How to prepare your home for Lunar New Year (Chinese New Year): when to clean, what to decorate with, and what to leave alone once the festival begins.",
     "2026-12-20",
+    "2026-12-31",
   ),
   "dining-room-table-and-abundance": seo(
     "Dining Room Feng Shui: Table & Seating",

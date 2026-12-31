@@ -7,6 +7,7 @@ import {
   STARS,
   annualCenterStar,
   monthlyCenterStar,
+  solarTermCalendar,
   starGrid,
   type Sector,
 } from "@/lib/fengshui";
@@ -18,21 +19,38 @@ const NATURE = {
     text: "text-jade-soft",
     label: "Auspicious",
   },
-  neutral: { cell: "border-border bg-secondary/50", text: "text-gold-ink", label: "Neutral" },
+  neutral: { cell: "border-border bg-secondary/50", text: "text-mid-ink", label: "Neutral" },
   inauspicious: {
-    cell: "border-cinnabar/40 bg-cinnabar/8 hover:bg-cinnabar/15",
-    text: "text-cinnabar-ink",
+    cell: "border-bad/40 bg-bad/8 hover:bg-bad/15",
+    text: "text-bad-ink",
     label: "Afflicted",
   },
 } as const;
 
+type Period = "year" | "next" | "month";
+
+/** The date Li Chun falls on, when the annual chart of that year takes over. */
+function liChun(year: number) {
+  const term = solarTermCalendar(year).find((t) => t.name === "Li Chun")!;
+  return new Date(year, term.month - 1, term.day).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
 export function FlyingStarGrid() {
   const today = useToday();
-  const [mode, setMode] = useState<"annual" | "monthly">("annual");
+  const [mode, setMode] = useState<Period>("year");
   const [active, setActive] = useState<string>("C");
 
-  const year = solarYear(today);
-  const center = mode === "annual" ? annualCenterStar(year) : monthlyCenterStar(today);
+  const year = solarYear(today) + (mode === "next" ? 1 : 0);
+  const center = mode === "month" ? monthlyCenterStar(today) : annualCenterStar(year);
+  const periods: { id: Period; label: string }[] = [
+    { id: "year", label: `${solarYear(today)}` },
+    { id: "next", label: `${solarYear(today) + 1}` },
+    { id: "month", label: "This month" },
+  ];
   const grid = starGrid(center);
   const current = grid.find((g) => g.sector.key === active) ?? grid[4]!;
   const star = STARS[current.star]!;
@@ -45,10 +63,13 @@ export function FlyingStarGrid() {
           <div className="min-w-0">
             <p className="label-caps text-gold-ink">Lo Shu Square · 洛書</p>
             <h2 className="font-display text-2xl leading-tight">
-              {mode === "annual" ? `${year} Annual Stars` : "This Month's Stars"}
+              {mode === "month" ? "This month's stars" : `Annual stars ${year}`}
             </h2>
             <p className="text-sm text-muted-foreground">
               Centre star #{center} · {STARS[center]?.name}
+              {mode === "next" && (
+                <span className="block">Applies from Li Chun, {liChun(year)}</span>
+              )}
             </p>
           </div>
           <div
@@ -56,17 +77,17 @@ export function FlyingStarGrid() {
             aria-label="Chart period"
             className="flex shrink-0 rounded-full border border-border p-1"
           >
-            {(["annual", "monthly"] as const).map((m) => (
+            {periods.map((p) => (
               <button
-                key={m}
+                key={p.id}
                 type="button"
-                onClick={() => setMode(m)}
-                aria-pressed={mode === m}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold capitalize transition-colors ${
-                  mode === m ? "bg-imperial text-primary-foreground" : "text-muted-foreground"
+                onClick={() => setMode(p.id)}
+                aria-pressed={mode === p.id}
+                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
+                  mode === p.id ? "bg-imperial text-primary-foreground" : "text-muted-foreground"
                 }`}
               >
-                {m}
+                {p.label}
               </button>
             ))}
           </div>
@@ -107,8 +128,8 @@ export function FlyingStarGrid() {
           })}
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Orient the grid with South at the top, as in classical Chinese cartography. Tap a sector
-          for its life area, active star and remedy.
+          Turn the grid with South at the top, as in classical Chinese cartography. Tap a sector for
+          its life area, active star and remedy.
         </p>
       </div>
 

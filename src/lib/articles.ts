@@ -1,3 +1,5 @@
+import { ARTICLES_NEW_YEAR } from "./articles-new-year";
+import { ARTICLES_REFERENCE } from "./articles-reference";
 import type { Article, ArticleCategory, ArticleSection } from "./article-types";
 import { ARTICLES_EXTRA } from "./articles-extra.ts";
 import { ARTICLES_SEARCH } from "./articles-search.ts";
@@ -533,6 +535,8 @@ const CORE_ARTICLES: Article[] = [
 ];
 
 export const ARTICLES: Article[] = [
+  ...ARTICLES_NEW_YEAR,
+  ...ARTICLES_REFERENCE,
   ...CORE_ARTICLES,
   ...ARTICLES_EXTRA,
   ...ARTICLES_SEARCH,

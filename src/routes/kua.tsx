@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { KuaCalculator } from "@/components/kua-calculator";
 import { InfoSection } from "@/components/page-info";
 import { SITE_URL } from "@/lib/date-param";
+import { SECTIONS } from "@/lib/sections";
 
 const URL = `${SITE_URL}/kua/`;
 const TITLE = "Kua Number Calculator: Your Lucky Directions";
@@ -66,7 +67,7 @@ export const Route = createFileRoute("/kua")({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Kua calculator", item: URL },
+            { "@type": "ListItem", position: 2, name: SECTIONS.kua.name, item: URL },
           ],
         }),
       },

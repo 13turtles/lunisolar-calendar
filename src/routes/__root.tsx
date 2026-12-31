@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SITE_URL } from "../lib/date-param";
+import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { SiteFooter } from "../components/site-footer";
 import { BottomNav, SiteHeader } from "../components/site-header";
 
@@ -29,7 +30,7 @@ function NotFoundComponent() {
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-imperial px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Return to today's almanac
+            Go to the home page
           </Link>
         </div>
       </div>
@@ -71,10 +72,6 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 const BASE = import.meta.env.BASE_URL;
-
-// Runs before first paint so dark-mode visitors never see a flash of the light theme.
-// Keep the storage key in sync with theme-toggle.tsx.
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("fs-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark")}catch(e){}})()`;
 
 export const Route = createRootRoute({
   head: () => ({
