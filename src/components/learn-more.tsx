@@ -8,7 +8,7 @@ export function LearnMore({ slug, label }: { slug: string; label?: string }) {
   if (!article) return null;
   return (
     <Link
-      to="/learn/$slug"
+      to="/learn/$slug/"
       params={{ slug }}
       className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-gold-ink hover:underline"
     >

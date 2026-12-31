@@ -14,10 +14,11 @@ export default defineConfig({
   plugins: [
     tanstackStart({
       // SPA mode: unknown URLs (e.g. /today?date=…) are served the app shell via 404.html.
-      spa: { enabled: true },
+      // The shell needs an address of its own: with the default ("/") it replaces the home page.
+      spa: { enabled: true, maskPath: "/?shell" },
       router: { basepath: base },
       // Prerender every static page so each one has its own HTML file with its own
-      // title, description and social-share tags. Page content still renders in the browser.
+      // title, description, share tags and page text. Date-dependent parts render in the browser.
       pages: [
         { path: "/" },
         { path: "/today" },

@@ -5,11 +5,11 @@ import { ThemeToggle } from "./theme-toggle";
 
 const NAV = [
   { to: "/", label: "Home", icon: Home },
-  { to: "/today", label: "Today's Almanac", icon: Sun },
-  { to: "/calendar", label: "Calendar", icon: CalendarDays },
-  { to: "/kua", label: "Kua Calculator", icon: Compass },
-  { to: "/flying-stars", label: "Flying Stars", icon: Grid3x3 },
-  { to: "/learn", label: "Learn", icon: GraduationCap },
+  { to: "/today/", label: "Today's Almanac", icon: Sun },
+  { to: "/calendar/", label: "Calendar", icon: CalendarDays },
+  { to: "/kua/", label: "Kua Calculator", icon: Compass },
+  { to: "/flying-stars/", label: "Flying Stars", icon: Grid3x3 },
+  { to: "/learn/", label: "Learn", icon: GraduationCap },
 ] as const;
 
 // The prerendered shell is built for "/", so link active-states in it would be wrong on every
@@ -90,7 +90,7 @@ export function BottomNav() {
           ))}
           <li>
             <Link
-              to="/flying-stars"
+              to="/flying-stars/"
               className="flex flex-col items-center gap-1 py-2.5 text-sm font-medium text-muted-foreground data-[status=active]:text-cinnabar-ink"
             >
               <Sparkles className="h-5 w-5" />

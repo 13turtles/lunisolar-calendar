@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/date-param";
 import { ARTICLES } from "@/lib/articles";
 
 const URL = `${SITE_URL}/learn/`;
-const TITLE = "Feng Shui Practice Library — Elements, Rooms & Jie Qi";
+const TITLE = "Feng Shui Guides: Rooms, Elements & Lucky Dates";
 const DESC =
-  "Searchable, practical Feng Shui guides: the five elements, Bagua, flying stars and Kua numbers, room-by-room placement, choosing an auspicious date and what to change at each solar term.";
+  "Free, practical Feng Shui guides: bedroom, kitchen and front door layout, the Bagua map, five elements, flying stars, auspicious dates and the 24 solar terms.";
 
 export const Route = createFileRoute("/learn")({
   head: () => ({
@@ -84,7 +84,7 @@ function LearnPage() {
     <div className="space-y-6">
       <header>
         <p className="label-caps text-gold-ink">Practices & Knowledge · 學習</p>
-        <h1 className="font-display text-4xl leading-tight">Learn the practice</h1>
+        <h1 className="font-display text-4xl leading-tight">Feng Shui guides</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           Foundations, room-by-room placement and the seasonal rhythm of the 24 solar terms.
         </p>

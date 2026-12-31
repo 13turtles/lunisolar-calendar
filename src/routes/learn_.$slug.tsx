@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ARTICLES, getArticle, type Article } from "@/lib/articles";
 import { SITE_URL } from "@/lib/date-param";
 import { ARTICLE_FAQ } from "@/lib/article-faq";
+import { ARTICLE_SEO, TITLE_SUFFIX } from "@/lib/article-seo";
 import { readingMinutes, wordTotal } from "@/lib/article-utils";
 import { readingTime, relatedArticles } from "@/lib/article-utils";
 
@@ -22,14 +23,17 @@ export const Route = createFileRoute("/learn_/$slug")({
     const article = loaderData?.article;
     if (!article) return {};
     const url = `${SITE_URL}/learn/${article.slug}/`;
+    const seo = ARTICLE_SEO[article.slug]!;
     return {
       meta: [
-        { title: `${article.title} — Feng Shui Practice` },
-        { name: "description", content: article.excerpt },
+        { title: `${seo.title}${TITLE_SUFFIX}` },
+        { name: "description", content: seo.description },
         { property: "og:title", content: article.title },
         { property: "og:description", content: article.promise },
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
+        { property: "article:published_time", content: seo.published },
+        { property: "article:modified_time", content: seo.updated },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: `${article.cn} · ${article.title}` },
         { name: "twitter:description", content: article.promise },
@@ -42,7 +46,9 @@ export const Route = createFileRoute("/learn_/$slug")({
             "@context": "https://schema.org",
             "@type": "Article",
             headline: article.title,
-            description: article.excerpt,
+            description: seo.description,
+            datePublished: seo.published,
+            dateModified: seo.updated,
             articleSection: article.category,
             url,
             inLanguage: "en",
@@ -93,17 +99,17 @@ export const Route = createFileRoute("/learn_/$slug")({
 
 const TOOL_LINKS = {
   "Solar Terms": {
-    to: "/calendar",
+    to: "/calendar/",
     title: "Check the dates in the calendar",
     text: "See each day's officer, pillar and rating for the month before you plan.",
   },
   "Room Guides": {
-    to: "/kua",
+    to: "/kua/",
     title: "Find your personal directions",
     text: "Your Kua number shows which compass directions suit your bed and desk.",
   },
   Basics: {
-    to: "/flying-stars",
+    to: "/flying-stars/",
     title: "See this year's flying stars",
     text: "Explore the nine sectors of the annual and monthly Lo Shu chart.",
   },
@@ -121,22 +127,32 @@ const DATE_GUIDES = new Set([
   "twelve-day-officers-guide",
 ]);
 
+/** Formats a YYYY-MM-DD date the same way in every time zone, so it matches the prerendered HTML. */
+const longDateUtc = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
 function ArticlePage() {
   const { article } = Route.useLoaderData() as { article: Article };
   const tool = DATE_GUIDES.has(article.slug)
     ? {
-        to: "/calendar" as const,
+        to: "/calendar/" as const,
         title: "Find a good date in the calendar",
         text: "See every day's officer, pillar and rating for the month, then open a day for its best hours.",
       }
     : TOOL_LINKS[article.category];
   const faq = ARTICLE_FAQ[article.slug] ?? [];
   const related = relatedArticles(article, ARTICLES);
+  const { updated } = ARTICLE_SEO[article.slug]!;
 
   return (
     <article className="space-y-8">
       <nav className="label-caps text-muted-foreground">
-        <Link to="/learn" className="hover:text-gold-ink">
+        <Link to="/learn/" className="hover:text-gold-ink">
           Learn
         </Link>
         <span className="px-2 text-gold-ink">/</span>
@@ -150,7 +166,9 @@ function ArticlePage() {
         </div>
         <h1 className="mt-2 font-display text-4xl leading-tight">{article.title}</h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{article.intro}</p>
-        <p className="label-caps mt-4 text-muted-foreground">{readingTime(article)}</p>
+        <p className="mt-4 text-sm text-muted-foreground">
+          {readingTime(article)} · Updated <time dateTime={updated}>{longDateUtc(updated)}</time>
+        </p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
@@ -216,7 +234,7 @@ function ArticlePage() {
                   <li key={r.slug} className="surface-scroll rounded-xl p-4">
                     <p className="label-caps text-cinnabar-ink">{r.category}</p>
                     <Link
-                      to="/learn/$slug"
+                      to="/learn/$slug/"
                       params={{ slug: r.slug }}
                       className="mt-1 block font-display text-lg leading-snug hover:text-gold-ink"
                     >
@@ -244,7 +262,7 @@ function ArticlePage() {
           </div>
 
           <Link
-            to="/learn"
+            to="/learn/"
             className="block rounded-xl border border-border px-4 py-3 text-center text-sm font-semibold hover:border-gold/60"
           >
             ← All practices

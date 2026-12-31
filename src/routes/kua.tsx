@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { KuaCalculator } from "@/components/kua-calculator";
+import { InfoSection } from "@/components/page-info";
 import { SITE_URL } from "@/lib/date-param";
 
 const URL = `${SITE_URL}/kua/`;
-const TITLE = "Kua Number Calculator — Your Eight Personal Directions";
+const TITLE = "Kua Number Calculator: Your Lucky Directions";
 const DESC =
-  "Enter a birth year and gender to get your Kua number, trigram, East or West group membership, and the four directions that support you plus the four that drain you.";
+  "Free Kua number calculator: enter your birth year and gender to find your Feng Shui Kua number, East or West group, and your best and worst compass directions.";
 
 export const Route = createFileRoute("/kua")({
   head: () => ({
@@ -77,16 +78,62 @@ export const Route = createFileRoute("/kua")({
 
 function KuaPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header>
         <p className="label-caps text-gold-ink">Personal Chart · 本命卦</p>
-        <h1 className="font-display text-4xl leading-tight">Kua number & zodiac calculator</h1>
+        <h1 className="font-display text-4xl leading-tight">Kua number calculator</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           Your Kua number places you in the East or West group and fixes eight personal directions —
           four that nourish you and four that drain you.
         </p>
       </header>
       <KuaCalculator />
+
+      <InfoSection title="What a Kua number tells you" guides={["what-is-my-kua-number"]}>
+        <p>
+          The Kua (or Gua) number comes from Eight Mansions Feng Shui, known as Ba Zhai. It is a
+          number from 1 to 9, worked out from your birth year and gender. There is no Kua 5: men use
+          2 instead and women use 8.
+        </p>
+        <p>
+          <strong>East group:</strong> 1, 3, 4 and 9. <strong>West group:</strong> 2, 6, 7 and 8.
+          People in the same group share the same four good directions, in a different order.
+        </p>
+        <p>
+          The Feng Shui year starts at Li Chun, around 4 February, and not on 1 January or at Lunar
+          New Year. If you were born in January or early February, tick the box for births before Li
+          Chun so that the right year is used.
+        </p>
+      </InfoSection>
+
+      <InfoSection
+        title="How to use your directions"
+        guides={[
+          "desk-position-focus-authority",
+          "bedroom-layout-deep-rest",
+          "eight-mansions-house-sitting",
+        ]}
+      >
+        <ul className="space-y-1.5">
+          <li>
+            <strong>Sheng Chi:</strong> wealth and success. A good direction to face at work.
+          </li>
+          <li>
+            <strong>Tian Yi:</strong> health and vitality.
+          </li>
+          <li>
+            <strong>Yan Nian:</strong> love and relationships.
+          </li>
+          <li>
+            <strong>Fu Wei:</strong> personal growth and a settled mind.
+          </li>
+        </ul>
+        <p>
+          Sleep with the top of your head pointing to one of your good directions and face one when
+          you sit at your desk. If the room does not allow it, a solid wall behind you and a view of
+          the door come first.
+        </p>
+      </InfoSection>
     </div>
   );
 }

@@ -14,10 +14,9 @@ const dir = "dist/client";
 const shell = `${dir}/_shell.html`;
 if (!existsSync(shell)) throw new Error(`${shell} not found — did the build succeed?`);
 copyFileSync(shell, `${dir}/404.html`);
-// The home page is the SPA shell itself (the build does not write a separate prerender for "/").
-if (!existsSync(`${dir}/index.html`)) copyFileSync(shell, `${dir}/index.html`);
+if (!existsSync(`${dir}/index.html`)) throw new Error("the home page was not prerendered");
 writeFileSync(`${dir}/.nojekyll`, "");
-console.log("postbuild: wrote 404.html, index.html, .nojekyll");
+console.log("postbuild: wrote 404.html, .nojekyll");
 
 // robots.txt and sitemap.xml need absolute URLs: fill in the real site address.
 const siteUrl = (
@@ -47,7 +46,11 @@ const SITEMAP_META = {
 const paths = ["", ...pagePaths().sort()];
 const urls = paths.map((path) => {
   const m = SITEMAP_META[path] ?? { changefreq: "yearly", priority: "0.6" };
-  const lastmod = m.lastmod ? `<lastmod>${m.lastmod}</lastmod>` : "";
+  // Guides carry their own "last updated" date; it is read back from the built page.
+  const updated = path.startsWith("learn/")
+    ? readFileSync(`${dir}/${path}/index.html`, "utf8").match(/"dateModified":"([\d-]+)"/)?.[1]
+    : m.lastmod;
+  const lastmod = updated ? `<lastmod>${updated}</lastmod>` : "";
   return `  <url><loc>${siteUrl}/${path ? `${path}/` : ""}</loc>${lastmod}<changefreq>${m.changefreq}</changefreq><priority>${m.priority}</priority></url>`;
 });
 writeFileSync(
